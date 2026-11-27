@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>ZXB Core CMS - 作品集管理控制台</title>
+  <meta name="theme-color" content="#fcf8f8" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link href="assets/fonts/fonts.css" rel="stylesheet" />
+  <link href="assets/css/site.css" rel="stylesheet" />
+  <script src="assets/vendor/tailwind.js"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <script defer src="assets/vendor/supabase.js"></script>
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/supabase-client.js"></script>
+  <script defer src="data/content.js"></script>
+  <script defer src="assets/js/content-store.js"></script>
+  <script defer src="assets/js/site-shell.js"></script>
+  <script defer src="assets/js/avatar-uploader.js"></script>
+  <script defer src="assets/js/admin.js"></script>
+</head>
+
+<body class="bg-surface font-body-default text-body-default text-on-surface antialiased">
+
+  <!-- ==================== 登录门禁 ==================== -->
+  <div id="auth-gate"
+    class="fixed inset-0 z-[100] bg-surface flex items-center justify-center p-margin">
+    <div class="w-full max-w-md">
+      <div class="flex items-center gap-space-sm mb-space-lg">
+        <span class="font-headline-sm text-headline-sm uppercase tracking-tight">ZXB CORE</span>
+        <span
+          class="font-label-code text-label-code text-primary bg-primary-fixed px-space-xs py-0.5 rounded-DEFAULT font-semibold">CMS</span>
+        <span class="font-label-code text-label-code text-on-surface-variant">/ PRIVATE CONSOLE</span>
+      </div>
+
+      <div class="bg-surface-container-lowest border border-outline-variant/60 p-space-lg space-y-space-md">
+        <div class="space-y-space-xs">
+          <h1 class="font-headline-md text-headline-md">本人登录</h1>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">
+            该后台仅限站点所有者使用。访客访问公开页面时无需登录，且无法进行任何编辑。
+          </p>
+        </div>
+
+        <form id="auth-form" class="space-y-space-md" novalidate>
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1"
+              for="auth-email">邮箱 / EMAIL</label>
+            <input id="auth-email" type="email" autocomplete="username" required
+              class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low text-on-surface font-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary"
+              placeholder="you@example.com" />
+          </div>
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1"
+              for="auth-password">密码 / PASSWORD</label>
+            <input id="auth-password" type="password" autocomplete="current-password" required
+              class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low text-on-surface font-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary"
+              placeholder="••••••••" />
+          </div>
+          <button id="auth-submit" type="submit"
+            class="w-full inline-flex items-center justify-center gap-space-xs px-space-md py-2.5 bg-primary text-on-primary font-label-code text-label-code font-bold hover:bg-primary-container transition-colors">
+            <span class="material-symbols-outlined text-[18px]">login</span>
+            <span>登录控制台</span>
+          </button>
+          <p id="auth-error" class="hidden font-label-code text-label-code text-error"></p>
+        </form>
+
+        <div id="auth-notice"
+          class="hidden p-space-sm bg-surface-container-low border-l-4 border-primary font-body-sm text-body-sm text-on-surface-variant">
+        </div>
+
+        <a href="index.html"
+          class="inline-flex items-center gap-space-xs font-label-code text-label-code text-on-surface-variant hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+          <span>返回公开主页</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 后台主体 ==================== -->
+  <div id="admin-shell" class="hidden">
+    <!-- 侧栏 -->
+    <aside
+      class="hidden lg:flex fixed left-0 top-0 h-full w-64 bg-surface-container-low z-50 flex-col justify-between p-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+      <div class="space-y-space-lg">
+        <div class="flex items-center gap-space-sm px-space-xs">
+          <span class="font-headline-sm text-headline-sm uppercase text-on-surface">ZXB CORE</span>
+          <span
+            class="font-label-code text-label-code text-primary bg-primary-fixed px-space-xs py-0.5 rounded-DEFAULT font-semibold">CMS</span>
+        </div>
+        <nav class="flex flex-col gap-space-xs" aria-label="后台导航">
+          <button type="button" data-tab="tab-profile"
+            class="cms-nav-btn flex items-center gap-space-sm px-space-sm py-2 rounded-DEFAULT transition-colors text-left">
+            <span class="material-symbols-outlined text-[20px]">badge</span><span>基本信息</span>
+          </button>
+          <button type="button" data-tab="tab-projects"
+            class="cms-nav-btn flex items-center gap-space-sm px-space-sm py-2 rounded-DEFAULT transition-colors text-left">
+            <span class="material-symbols-outlined text-[20px]">dataset</span><span>项目案例</span>
+          </button>
+          <button type="button" data-tab="tab-experience"
+            class="cms-nav-btn flex items-center gap-space-sm px-space-sm py-2 rounded-DEFAULT transition-colors text-left">
+            <span class="material-symbols-outlined text-[20px]">timeline</span><span>工作履历</span>
+          </button>
+          <button type="button" data-tab="tab-skills"
+            class="cms-nav-btn flex items-center gap-space-sm px-space-sm py-2 rounded-DEFAULT transition-colors text-left">
+            <span class="material-symbols-outlined text-[20px]">psychology</span><span>技能与认证</span>
+          </button>
+          <a href="index.html" target="_blank" rel="noopener"
+            class="flex items-center gap-space-sm px-space-sm py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-code text-label-code transition-colors">
+            <span class="material-symbols-outlined text-[20px]">visibility</span><span>查看公开主页</span>
+          </a>
+        </nav>
+      </div>
+      <div class="space-y-space-sm">
+        <div class="p-space-sm bg-surface-container rounded-DEFAULT space-y-space-xs">
+          <span class="font-label-caps text-label-caps text-on-surface-variant uppercase block">数据源</span>
+          <div class="flex items-center gap-space-xs">
+            <span id="source-dot" class="w-2 h-2 rounded-full bg-outline"></span>
+            <span id="source-label" class="font-label-code text-label-code text-on-surface font-medium">连接中…</span>
+          </div>
+        </div>
+        <button id="logout-btn" type="button"
+          class="w-full flex items-center gap-space-sm px-space-sm py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high hover:text-error font-label-code text-label-code transition-colors">
+          <span class="material-symbols-outlined text-[18px]">logout</span><span>退出登录</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="lg:pl-64">
+      <!-- 顶栏 -->
+      <header
+        class="fixed top-0 left-0 lg:left-64 right-0 h-16 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-margin lg:px-space-lg gap-space-sm">
+        <div class="flex items-center gap-space-sm min-w-0">
+          <span class="hidden sm:inline font-label-code text-label-code text-on-surface-variant">CONSOLE /</span>
+          <span id="breadcrumb" class="font-label-code text-label-code text-on-surface font-medium truncate">基本信息</span>
+        </div>
+        <div class="flex items-center gap-space-sm">
+          <a id="preview-link" href="index.html" target="_blank" rel="noopener"
+            class="hidden sm:inline-flex items-center gap-space-xs px-space-sm py-1.5 rounded-DEFAULT bg-surface-container text-on-surface hover:bg-surface-container-high font-label-code text-label-code transition-colors">
+            <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+            <span>前台预览</span>
+          </a>
+          <button id="quick-add-project" type="button"
+            class="inline-flex items-center gap-space-xs px-space-sm py-1.5 rounded-DEFAULT bg-primary text-on-primary font-label-code text-label-code hover:bg-primary-container transition-colors">
+            <span class="material-symbols-outlined text-[16px]">add</span>
+            <span class="hidden sm:inline">新增项目</span>
+          </button>
+          <img id="top-avatar" src="assets/img/avatar-placeholder.svg"
+            class="w-8 h-8 rounded-full object-cover border border-outline-variant bg-surface-container" alt="头像"
+            width="32" height="32" />
+        </div>
+      </header>
+
+      <main class="pt-16 min-h-screen">
+        <!-- 移动端页签 -->
+        <div class="lg:hidden sticky top-16 z-30 bg-surface-container-lowest border-b border-outline-variant overflow-x-auto">
+          <div class="flex items-center gap-space-xs p-space-sm min-w-max">
+            <button type="button" data-tab="tab-profile"
+              class="cms-nav-btn px-space-sm py-1.5 rounded-DEFAULT font-label-code text-label-code">基本信息</button>
+            <button type="button" data-tab="tab-projects"
+              class="cms-nav-btn px-space-sm py-1.5 rounded-DEFAULT font-label-code text-label-code">项目案例</button>
+            <button type="button" data-tab="tab-experience"
+              class="cms-nav-btn px-space-sm py-1.5 rounded-DEFAULT font-label-code text-label-code">工作履历</button>
+            <button type="button" data-tab="tab-skills"
+              class="cms-nav-btn px-space-sm py-1.5 rounded-DEFAULT font-label-code text-label-code">技能认证</button>
+          </div>
+        </div>
+
+        <!-- 概览 -->
+        <div class="px-margin lg:px-space-lg py-space-md bg-surface-container-low">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-space-md">
+            <div class="p-space-sm bg-surface-container-lowest rounded-DEFAULT flex items-center justify-between">
+              <div>
+                <span class="font-label-caps text-label-caps text-on-surface-variant block uppercase">项目案例</span>
+                <span id="stat-projects" class="font-headline-md text-headline-md text-primary">—</span>
+              </div>
+              <span class="material-symbols-outlined text-primary/40 text-[28px]">folder_special</span>
+            </div>
+            <div class="p-space-sm bg-surface-container-lowest rounded-DEFAULT flex items-center justify-between">
+              <div>
+                <span class="font-label-caps text-label-caps text-on-surface-variant block uppercase">职场履历</span>
+                <span id="stat-experiences" class="font-headline-md text-headline-md text-on-surface">—</span>
+              </div>
+              <span class="material-symbols-outlined text-on-surface-variant/40 text-[28px]">timeline</span>
+            </div>
+            <div class="p-space-sm bg-surface-container-lowest rounded-DEFAULT flex items-center justify-between">
+              <div>
+                <span class="font-label-caps text-label-caps text-on-surface-variant block uppercase">技能条目</span>
+                <span id="stat-skills" class="font-headline-md text-headline-md text-secondary">—</span>
+              </div>
+              <span class="material-symbols-outlined text-secondary/40 text-[28px]">psychology</span>
+            </div>
+            <div class="p-space-sm bg-surface-container-lowest rounded-DEFAULT flex items-center justify-between">
+              <div>
+                <span class="font-label-caps text-label-caps text-on-surface-variant block uppercase">数据同步</span>
+                <span id="stat-sync" class="font-headline-md text-headline-md text-on-surface">—</span>
+              </div>
+              <span class="material-symbols-outlined text-primary text-[28px]">cloud_done</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="cms-body" class="px-margin lg:px-space-lg py-space-lg space-y-space-lg">
+
+          <!-- ========== TAB 1 基本信息 ========== -->
+          <section class="cms-tab-panel space-y-space-lg" id="tab-profile">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+              <div class="lg:col-span-8 bg-surface-container-lowest p-space-lg space-y-space-md">
+                <div class="flex items-center justify-between pb-space-xs">
+                  <div>
+                    <span class="font-label-caps text-label-caps text-primary uppercase">Core Identity</span>
+                    <h2 class="font-headline-md text-headline-md">基本信息与职业宣言</h2>
+                  </div>
+                  <span id="profile-saved-at" class="font-label-code text-label-code text-on-surface-variant">—</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+                  <div>
+                    <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">姓名</label>
+                    <input data-field="name" type="text"
+                      class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low font-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+                  </div>
+                  <div>
+                    <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">英文标识</label>
+                    <input data-field="name_en" type="text"
+                      class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low font-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+                  </div>
+                  <div>
+                    <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">职位头衔</label>
+                    <input data-field="role" type="text"
+                      class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low font-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+                  </div>
+                  <div>
+                    <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">所在城市</label>
+                    <input data-field="location" type="text"
+                      class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low font-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+                  </div>
+                  <div>
+                    <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">邮箱</label>
+                    <input data-field="email" type="email"
+                      class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low font-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+                  </div>
+                  <div>
+                    <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">电话</label>
+                    <input data-field="phone" type="text"
+                      class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low font-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+                  </div>
+                  <div>
+                    <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">生日标注</label>
+                    <input data-field="birthday" type="text" placeholder="2002.04"
+                      class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low font-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+                  </div>
+                  <div>
+                    <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">求职状态文案</label>
+                    <input data-field="status_text" type="text"
+                      class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low font-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+                  </div>
+                  <div>
+                    <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">状态颜色</label>
+                    <select data-field="status_tone"
+                      class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low font-body-default focus:outline-none focus:ring-2 focus:ring-primary">
+                      <option value="emerald">绿色（可到岗）</option>
+                      <option value="primary">钴蓝（考虑机会）</option>
+                      <option value="neutral">灰色（暂不看机会）</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Hero 徽标文案</label>
+                    <input data-field="availability" type="text" placeholder="AVAILABLE FOR HIRE (2026)"
+                      class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low font-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+                  </div>
+                </div>
+
+                <div class="space-y-space-xs pt-space-xs">
+                  <label class="block font-label-code text-label-code text-on-surface-variant uppercase">职业宣言</label>
+                  <textarea data-field="slogan" rows="3"
+                    class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low font-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+                    <div>
+                      <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">宣言中高亮的词句</label>
+                      <input data-field="slogan_highlight" type="text"
+                        class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low font-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+                    </div>
+                    <div>
+                      <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">简历 PDF 链接</label>
+                      <input data-field="resume_url" type="text" placeholder="assets/resume.pdf 或外部链接"
+                        class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low font-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="space-y-space-xs">
+                  <label class="block font-label-code text-label-code text-on-surface-variant uppercase">页脚脱敏说明</label>
+                  <textarea data-field="footer_note" rows="2"
+                    class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low font-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                </div>
+
+                <details class="border-t border-outline-variant pt-space-md">
+                  <summary class="cursor-pointer font-label-caps text-label-caps text-primary uppercase">
+                    English content（英文模式）
+                  </summary>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
+                    英文留空的字段会自动回退为上面的中文内容，不会出现空白页。
+                  </p>
+
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md mt-space-md">
+                    <div>
+                      <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Name (display)</label>
+                      <input data-field="name_intl" type="text" placeholder="Zhang Xiaobin"
+                        class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+                    </div>
+                    <div>
+                      <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Role</label>
+                      <input data-field="role_en" type="text" placeholder="E-commerce Data Analyst"
+                        class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+                    </div>
+                    <div>
+                      <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Location</label>
+                      <input data-field="location_en" type="text" placeholder="Quanzhou, China"
+                        class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+                    </div>
+                    <div>
+                      <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Availability badge</label>
+                      <input data-field="availability_en" type="text" placeholder="AVAILABLE FOR HIRE (2026)"
+                        class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+                    </div>
+                    <div>
+                      <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Status text</label>
+                      <input data-field="status_text_en" type="text" placeholder="Open to work"
+                        class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+                    </div>
+                    <div>
+                      <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Slogan highlight</label>
+                      <input data-field="slogan_highlight_en" type="text" placeholder="how GMV actually grew"
+                        class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+                    </div>
+                    <div class="md:col-span-2">
+                      <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Slogan</label>
+                      <textarea data-field="slogan_en" rows="3"
+                        class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                    </div>
+                    <div>
+                      <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">School</label>
+                      <input data-field="education_en.school" type="text"
+                        class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+                    </div>
+                    <div>
+                      <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Major / degree</label>
+                      <input data-field="education_en.major" type="text"
+                        class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+                    </div>
+                    <div>
+                      <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Period</label>
+                      <input data-field="education_en.period" type="text" placeholder="2020.09 — 2024.06"
+                        class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+                    </div>
+                    <div>
+                      <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Education note</label>
+                      <input data-field="education_en.note" type="text" placeholder="Remote / on-site"
+                        class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+                    </div>
+                    <div>
+                      <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">CTA kicker</label>
+                      <input data-field="cta_en.kicker" type="text"
+                        class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+                    </div>
+                    <div class="md:col-span-2">
+                      <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">CTA title</label>
+                      <input data-field="cta_en.title" type="text"
+                        class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+                    </div>
+                    <div class="md:col-span-2">
+                      <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">CTA description</label>
+                      <textarea data-field="cta_en.desc" rows="2"
+                        class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                    </div>
+                    <div class="md:col-span-2">
+                      <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Footer note</label>
+                      <textarea data-field="footer_note_en" rows="2"
+                        class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                    </div>
+                  </div>
+
+                  <div class="mt-space-md space-y-space-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label-caps text-label-caps text-primary uppercase">Hero points (English)</span>
+                      <button id="point-add-en" type="button"
+                        class="font-label-code text-label-code text-primary hover:underline">+ Add</button>
+                    </div>
+                    <div id="points-editor-en" class="space-y-space-xs"></div>
+                  </div>
+
+                  <div class="mt-space-md space-y-space-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label-caps text-label-caps text-primary uppercase">KPIs (English)</span>
+                      <button id="kpi-add-en" type="button"
+                        class="font-label-code text-label-code text-primary hover:underline">+ Add</button>
+                    </div>
+                    <div id="kpi-editor-en" class="grid grid-cols-1 md:grid-cols-2 gap-space-md"></div>
+                  </div>
+                </details>
+
+                <div class="flex flex-wrap items-center gap-space-sm pt-space-xs">
+                  <button id="profile-save" type="button"
+                    class="inline-flex items-center gap-space-xs px-space-md py-2 bg-primary text-on-primary font-label-code text-label-code font-bold hover:bg-primary-container transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">cloud_done</span>
+                    <span>保存基本信息</span>
+                  </button>
+                  <button id="profile-reload" type="button"
+                    class="inline-flex items-center gap-space-xs px-space-sm py-2 bg-surface-container text-on-surface-variant hover:text-on-surface font-label-code text-label-code transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">refresh</span>
+                    <span>放弃修改并重新载入</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 头像卡 -->
+              <div class="lg:col-span-4 space-y-space-md">
+                <div class="bg-surface-container-lowest p-space-lg space-y-space-md">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label-caps text-label-caps text-primary uppercase">Avatar</span>
+                    <span class="font-label-code text-label-code text-on-surface-variant">存储：Supabase Storage</span>
+                  </div>
+                  <div class="flex items-center gap-space-md">
+                    <div class="relative w-24 h-24 shrink-0">
+                      <div class="avatar-halo"></div>
+                      <div
+                        class="relative w-24 h-24 rounded-full overflow-hidden border border-outline-variant bg-surface-container">
+                        <img id="profile-avatar" src="assets/img/avatar-placeholder.svg" class="w-full h-full object-cover" alt="当前头像" width="96"
+                          height="96" />
+                      </div>
+                      <span id="avatar-dot"
+                        class="avatar-status-dot absolute bottom-1 right-1 w-4 h-4 bg-emerald-500 border-2 border-surface-container-lowest rounded-full"></span>
+                    </div>
+                    <div class="flex-1 space-y-space-xs">
+                      <button id="avatar-pick" type="button"
+                        class="inline-flex items-center gap-space-xs px-space-sm py-1.5 bg-surface-container text-on-surface hover:bg-surface-container-high font-label-code text-label-code transition-colors">
+                        <span class="material-symbols-outlined text-[16px]">photo_camera</span>
+                        <span>选择图片</span>
+                      </button>
+                      <button id="avatar-remove" type="button"
+                        class="block font-label-code text-label-code text-on-surface-variant hover:text-error underline">
+                        移除头像
+                      </button>
+                      <p id="avatar-hint" class="font-body-sm text-body-sm text-on-surface-variant">
+                        支持 JPG / PNG / WebP，自动压缩至 512×512。
+                      </p>
+                    </div>
+                  </div>
+                  <input id="avatar-input" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+                  <div id="avatar-progress" class="hidden">
+                    <div class="h-1 bg-surface-container overflow-hidden">
+                      <div id="avatar-progress-bar" class="h-full bg-primary w-0 transition-all"></div>
+                    </div>
+                  </div>
+                  <div class="p-space-sm bg-surface-container-low border-l-4 border-primary font-body-sm text-body-sm text-on-surface-variant">
+                    头像上传后会立即生效：公开主页的圆形头像、认证角标与状态点同步更新，访客只能查看、无法替换。
+                  </div>
+                </div>
+
+                <div class="bg-surface-container-lowest p-space-lg space-y-space-md">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label-caps text-label-caps text-primary uppercase">Connection Check</span>
+                    <button id="conn-check" type="button"
+                      class="font-label-code text-label-code text-primary hover:underline">运行自检</button>
+                  </div>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">
+                    上传失败或无法保存时，先点这里：会逐项检查登录账号、写入白名单、头像存储桶与 profile 行。
+                  </p>
+                  <div id="conn-result" class="space-y-space-xs"></div>
+                </div>
+
+                <div class="bg-surface-container-lowest p-space-lg space-y-space-md">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label-caps text-label-caps text-primary uppercase">Hero 能力标签</span>
+                    <button id="point-add" type="button"
+                      class="font-label-code text-label-code text-primary hover:underline">+ 添加</button>
+                  </div>
+                  <div id="points-editor" class="space-y-space-xs"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- KPI -->
+            <div class="bg-surface-container-lowest p-space-lg space-y-space-md">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="font-label-caps text-label-caps text-primary uppercase">Scorecard</span>
+                  <h2 class="font-headline-md text-headline-md">首页量化指标（最多 4 项）</h2>
+                </div>
+                <button id="kpi-add" type="button"
+                  class="inline-flex items-center gap-space-xs px-space-sm py-1.5 bg-surface-container text-on-surface hover:bg-surface-container-high font-label-code text-label-code transition-colors">
+                  <span class="material-symbols-outlined text-[16px]">add</span><span>添加指标</span>
+                </button>
+              </div>
+              <div id="kpi-editor" class="grid grid-cols-1 md:grid-cols-2 gap-space-md"></div>
+            </div>
+
+            <!-- 教育 / CTA -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+              <div class="bg-surface-container-lowest p-space-lg space-y-space-md">
+                <span class="font-label-caps text-label-caps text-primary uppercase">Education</span>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+                  <div class="md:col-span-2">
+                    <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">学校</label>
+                    <input data-field="education.school" type="text"
+                      class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+                  </div>
+                  <div>
+                    <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">专业 / 学历</label>
+                    <input data-field="education.major" type="text"
+                      class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+                  </div>
+                  <div>
+                    <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">就读时间</label>
+                    <input data-field="education.period" type="text" placeholder="2020.09 — 2024.06"
+                      class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+                  </div>
+                  <div class="md:col-span-2">
+                    <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">补充说明</label>
+                    <input data-field="education.note" type="text" placeholder="可远程 / 可到岗"
+                      class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-surface-container-lowest p-space-lg space-y-space-md">
+                <span class="font-label-caps text-label-caps text-primary uppercase">Closing CTA</span>
+                <div class="space-y-space-md">
+                  <div>
+                    <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">顶部小标签</label>
+                    <input data-field="cta.kicker" type="text"
+                      class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+                  </div>
+                  <div>
+                    <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">大标题</label>
+                    <input data-field="cta.title" type="text"
+                      class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+                  </div>
+                  <div>
+                    <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">说明文案</label>
+                    <textarea data-field="cta.desc" rows="3"
+                      class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== TAB 2 项目 ========== -->
+          <section class="cms-tab-panel hidden space-y-space-lg" id="tab-projects">
+            <div class="bg-surface-container-lowest p-space-lg space-y-space-md">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+                <div>
+                  <span class="font-label-caps text-label-caps text-primary uppercase">Portfolio Roster</span>
+                  <h2 class="font-headline-md text-headline-md">项目案例管理</h2>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                    下架的案例不会出现在公开主页；专属页项目（01/02/03）点击打开对应静态详情页，新增项目自动套用通用模板页。
+                  </p>
+                </div>
+                <button id="project-add" type="button"
+                  class="inline-flex items-center gap-space-xs px-space-md py-2 bg-primary text-on-primary font-label-code text-label-code font-bold hover:bg-primary-container transition-colors">
+                  <span class="material-symbols-outlined text-[18px]">note_add</span><span>新增项目</span>
+                </button>
+              </div>
+              <div id="projects-list" class="space-y-space-sm"></div>
+            </div>
+          </section>
+
+          <!-- ========== TAB 3 履历 ========== -->
+          <section class="cms-tab-panel hidden space-y-space-lg" id="tab-experience">
+            <div class="bg-surface-container-lowest p-space-lg space-y-space-md">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+                <div>
+                  <span class="font-label-caps text-label-caps text-primary uppercase">Work History</span>
+                  <h2 class="font-headline-md text-headline-md">工作履历时间轴</h2>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">按排序值从小到大展示，最新的排在最上面。</p>
+                </div>
+                <button id="exp-add" type="button"
+                  class="inline-flex items-center gap-space-xs px-space-md py-2 bg-primary text-on-primary font-label-code text-label-code font-bold hover:bg-primary-container transition-colors">
+                  <span class="material-symbols-outlined text-[18px]">post_add</span><span>新增履历</span>
+                </button>
+              </div>
+              <div id="experiences-list" class="space-y-space-sm"></div>
+            </div>
+          </section>
+
+          <!-- ========== TAB 4 技能 ========== -->
+          <section class="cms-tab-panel hidden space-y-space-lg" id="tab-skills">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+              <div class="lg:col-span-8 bg-surface-container-lowest p-space-lg space-y-space-md">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <span class="font-label-caps text-label-caps text-primary uppercase">Competencies</span>
+                    <h2 class="font-headline-md text-headline-md">技能矩阵</h2>
+                  </div>
+                  <button id="skill-add" type="button"
+                    class="inline-flex items-center gap-space-xs px-space-sm py-1.5 bg-primary text-on-primary font-label-code text-label-code hover:bg-primary-container transition-colors">
+                    <span class="material-symbols-outlined text-[16px]">add</span><span>新增技能</span>
+                  </button>
+                </div>
+                <div id="skills-list" class="space-y-space-sm"></div>
+              </div>
+              <div class="lg:col-span-4 bg-surface-container-lowest p-space-lg space-y-space-md">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <span class="font-label-caps text-label-caps text-primary uppercase">Certificates</span>
+                    <h2 class="font-headline-md text-headline-md">证书 / 认证</h2>
+                  </div>
+                  <button id="cert-add" type="button"
+                    class="inline-flex items-center gap-space-xs px-space-sm py-1.5 bg-surface-container text-on-surface hover:bg-surface-container-high font-label-code text-label-code transition-colors">
+                    <span class="material-symbols-outlined text-[16px]">add</span>
+                  </button>
+                </div>
+                <div id="cert-list" class="space-y-space-sm"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 数据工具 -->
+        <div class="px-margin lg:px-space-lg pb-space-xl">
+          <div
+            class="flex flex-col md:flex-row md:items-center justify-between gap-space-md p-space-md bg-surface-container-low border border-outline-variant/60">
+            <div class="space-y-space-xs">
+              <span class="font-label-caps text-label-caps text-primary uppercase">Data Utilities</span>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">
+                导出当前全站内容为 JSON 备份；导入会用备份内容覆盖数据库中的对应数据，请谨慎操作。
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-space-sm">
+              <button id="export-btn" type="button"
+                class="inline-flex items-center gap-space-xs px-space-sm py-2 bg-surface-container-lowest text-on-surface hover:bg-surface-container-high font-label-code text-label-code transition-colors">
+                <span class="material-symbols-outlined text-[18px]">download</span><span>导出备份 JSON</span>
+              </button>
+              <button id="import-btn" type="button"
+                class="inline-flex items-center gap-space-xs px-space-sm py-2 bg-surface-container-lowest text-on-surface hover:bg-surface-container-high font-label-code text-label-code transition-colors">
+                <span class="material-symbols-outlined text-[18px]">file_upload</span><span>导入备份 JSON</span>
+              </button>
+              <input id="import-input" type="file" accept=".json,application/json" class="hidden" />
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== 项目编辑抽屉 ==================== -->
+  <div id="project-drawer" class="fixed inset-0 z-[80] hidden">
+    <div class="absolute inset-0 bg-inverse-surface/40 backdrop-blur-sm" data-close="project-drawer"></div>
+    <div
+      class="absolute right-0 top-0 h-full w-full max-w-2xl bg-surface shadow-2xl flex flex-col">
+      <div class="flex items-center justify-between p-space-md border-b border-outline-variant">
+        <div class="flex items-center gap-space-xs">
+          <span class="material-symbols-outlined text-primary">dataset</span>
+          <h3 id="project-drawer-title" class="font-headline-sm text-headline-sm">新增项目</h3>
+        </div>
+        <button type="button" data-close="project-drawer"
+          class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+            <div class="flex-1 overflow-y-auto p-space-md space-y-space-md" data-lang-scope>
+        <div class="flex items-center gap-space-xs pb-space-xs border-b border-outline-variant">
+          <button type="button" data-lang-tab="zh"
+            class="px-space-sm py-1 font-label-code text-label-code bg-primary text-on-primary">中文</button>
+          <button type="button" data-lang-tab="en"
+            class="px-space-sm py-1 font-label-code text-label-code text-on-surface-variant">English</button>
+          <span class="font-body-sm text-body-sm text-on-surface-variant ml-auto">英文留空会自动回退中文</span>
+        </div>
+
+        <!-- ===== 语言无关字段 ===== -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">URL 标识 (slug) *</label>
+            <input id="pf-slug" type="text" placeholder="cross-border-ltv"
+              class="w-full px-space-sm py-2 bg-surface-container-low font-label-code focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+            <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">仅小写字母、数字与连字符</p>
+          </div>
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">序号</label>
+            <input id="pf-idx" type="number" min="1" value="1"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+          </div>
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">年份</label>
+            <input id="pf-year" type="text" placeholder="2026"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+          </div>
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">周期标注</label>
+            <input id="pf-timeframe" type="text" placeholder="2025.12 - 2026.08"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+          </div>
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">排序值（越小越前）</label>
+            <input id="pf-order" type="number" value="10"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+          </div>
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">详情页类型</label>
+            <select id="pf-detail-type"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary">
+              <option value="template">通用模板（project.html?id=slug）</option>
+              <option value="static">专属静态页（指定 HTML 文件）</option>
+            </select>
+          </div>
+          <div id="pf-static-wrap">
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">专属页面文件名</label>
+            <input id="pf-static-file" type="text" placeholder="project-04.html"
+              class="w-full px-space-sm py-2 bg-surface-container-low font-label-code focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">线上原型外链（可选）</label>
+            <input id="pf-external" type="text" placeholder="https://"
+              class="w-full px-space-sm py-2 bg-surface-container-low font-label-code focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+          </div>
+          <div class="md:col-span-2 flex items-center gap-space-sm">
+            <input id="pf-published" type="checkbox" class="w-4 h-4 accent-primary" />
+            <label for="pf-published" class="font-body-sm text-body-sm text-on-surface">在公开主页展示（取消勾选即下架）</label>
+          </div>
+        </div>
+
+        <!-- ===== 中文 ===== -->
+        <div data-lang-pane="zh" class="space-y-space-md">
+          <div class="md:col-span-2">
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">项目标题 *</label>
+            <input id="pf-title" type="text"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+          </div>
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">一句话摘要 *</label>
+            <textarea id="pf-summary" rows="2"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+            <div>
+              <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">标签（逗号分隔）</label>
+              <input id="pf-tags" type="text" placeholder="归因分析, SQL, RFM 分层"
+                class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+            </div>
+            <div>
+              <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">成果一句话（可选）</label>
+              <input id="pf-outcome" type="text" placeholder="投放预算分配决策效率提升 40%"
+                class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+            </div>
+          </div>
+
+          <div class="border-t border-outline-variant pt-space-md space-y-space-md">
+            <div class="flex items-center justify-between">
+              <span class="font-label-caps text-label-caps text-primary uppercase">详情页内容（通用模板）</span>
+              <span class="font-label-code text-label-code text-on-surface-variant">按顺序渲染为章节</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+              <div>
+                <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">头图徽标（逗号分隔）</label>
+                <input id="pf-badges" type="text" placeholder="样本 12 万, 渠道 6 个"
+                  class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+              </div>
+              <div>
+                <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">导语结论</label>
+                <input id="pf-lead" type="text"
+                  class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+              </div>
+              <div>
+                <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">元数据 · 周期</label>
+                <input id="pf-meta-timeline" type="text" placeholder="2026.01 — 2026.06"
+                  class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+              </div>
+              <div>
+                <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">元数据 · 角色</label>
+                <input id="pf-meta-role" type="text" placeholder="看板负责人：指标定义 / 模块搭建"
+                  class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+              </div>
+              <div>
+                <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">元数据 · 工具栈</label>
+                <input id="pf-meta-stack" type="text" placeholder="SQL · Python · Power BI"
+                  class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+              </div>
+              <div>
+                <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">元数据 · 线上链接</label>
+                <input id="pf-meta-link" type="text" placeholder="https://"
+                  class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+              </div>
+            </div>
+            <div id="sections-editor" class="space-y-space-md"></div>
+            <button type="button" data-sections-add="zh"
+              class="inline-flex items-center gap-space-xs px-space-sm py-1.5 bg-surface-container text-on-surface hover:bg-surface-container-high font-label-code text-label-code transition-colors">
+              <span class="material-symbols-outlined text-[16px]">add</span><span>添加章节</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ===== English ===== -->
+        <div data-lang-pane="en" class="hidden space-y-space-md">
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Title</label>
+            <input id="pf-title-en" type="text"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" />
+          </div>
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Summary</label>
+            <textarea id="pf-summary-en" rows="2"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+            <div>
+              <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Tags (comma separated)</label>
+              <input id="pf-tags-en" type="text" placeholder="Attribution, SQL, RFM"
+                class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+            </div>
+            <div>
+              <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Outcome (optional)</label>
+              <input id="pf-outcome-en" type="text" placeholder="Ad budget decisions 40% faster"
+                class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+            </div>
+          </div>
+
+          <div class="border-t border-outline-variant pt-space-md space-y-space-md">
+            <div class="flex items-center justify-between">
+              <span class="font-label-caps text-label-caps text-primary uppercase">Case content (English)</span>
+              <span class="font-label-code text-label-code text-on-surface-variant">Rendered in English mode</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+              <div>
+                <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Badges</label>
+                <input id="pf-badges-en" type="text" placeholder="8 core metrics, 7 modules"
+                  class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+              </div>
+              <div>
+                <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Lead</label>
+                <input id="pf-lead-en" type="text"
+                  class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+              </div>
+              <div>
+                <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Meta · Timeline</label>
+                <input id="pf-meta-timeline-en" type="text"
+                  class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+              </div>
+              <div>
+                <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Meta · Role</label>
+                <input id="pf-meta-role-en" type="text"
+                  class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+              </div>
+              <div>
+                <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Meta · Stack</label>
+                <input id="pf-meta-stack-en" type="text"
+                  class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+              </div>
+              <div>
+                <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Meta · Link</label>
+                <input id="pf-meta-link-en" type="text" placeholder="https://"
+                  class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+              </div>
+            </div>
+            <div id="sections-editor-en" class="space-y-space-md"></div>
+            <button type="button" data-sections-add="en"
+              class="inline-flex items-center gap-space-xs px-space-sm py-1.5 bg-surface-container text-on-surface hover:bg-surface-container-high font-label-code text-label-code transition-colors">
+              <span class="material-symbols-outlined text-[16px]">add</span><span>Add section</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-space-md border-t border-outline-variant flex items-center justify-between gap-space-sm">
+        <button id="project-delete" type="button"
+          class="inline-flex items-center gap-space-xs px-space-sm py-2 text-error font-label-code text-label-code hover:bg-error-container/40 transition-colors">
+          <span class="material-symbols-outlined text-[18px]">delete</span><span>删除</span>
+        </button>
+        <div class="flex items-center gap-space-sm">
+          <button type="button" data-close="project-drawer"
+            class="px-space-md py-2 text-on-surface-variant font-label-code text-label-code hover:text-on-surface">取消</button>
+          <button id="project-save" type="button"
+            class="inline-flex items-center gap-space-xs px-space-md py-2 bg-primary text-on-primary font-label-code text-label-code font-bold hover:bg-primary-container transition-colors">
+            <span class="material-symbols-outlined text-[18px]">save</span><span>保存项目</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 履历编辑抽屉 ==================== -->
+  <div id="exp-drawer" class="fixed inset-0 z-[80] hidden">
+    <div class="absolute inset-0 bg-inverse-surface/40 backdrop-blur-sm" data-close="exp-drawer"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-lg bg-surface shadow-2xl flex flex-col">
+      <div class="flex items-center justify-between p-space-md border-b border-outline-variant">
+        <div class="flex items-center gap-space-xs">
+          <span class="material-symbols-outlined text-primary">history_edu</span>
+          <h3 id="exp-drawer-title" class="font-headline-sm text-headline-sm">新增履历</h3>
+        </div>
+        <button type="button" data-close="exp-drawer"
+          class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-space-md space-y-space-md" data-lang-scope>
+        <div class="flex items-center gap-space-xs pb-space-xs border-b border-outline-variant">
+          <button type="button" data-lang-tab="zh"
+            class="px-space-sm py-1 font-label-code text-label-code bg-primary text-on-primary">中文</button>
+          <button type="button" data-lang-tab="en"
+            class="px-space-sm py-1 font-label-code text-label-code text-on-surface-variant">English</button>
+          <span class="font-body-sm text-body-sm text-on-surface-variant ml-auto">英文留空会自动回退中文</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-space-md">
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">周期文案</label>
+            <input id="ef-period" type="text" placeholder="2025.12 — 2026.08"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+          </div>
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">排序值</label>
+            <input id="ef-order" type="number" value="10"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+          </div>
+        </div>
+
+        <div data-lang-pane="zh" class="space-y-space-md">
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">公司 / 团队 *</label>
+            <input id="ef-company" type="text"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+          </div>
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">职位 *</label>
+            <input id="ef-role" type="text"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+          </div>
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">职责与成果</label>
+            <textarea id="ef-description" rows="5"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+          </div>
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">要点分条（每行一条，可选）</label>
+            <textarea id="ef-bullets" rows="3"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+          </div>
+        </div>
+
+        <div data-lang-pane="en" class="hidden space-y-space-md">
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Company / Team</label>
+            <input id="ef-company-en" type="text"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+          </div>
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Role</label>
+            <input id="ef-role-en" type="text"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+          </div>
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Responsibilities &amp; results</label>
+            <textarea id="ef-description-en" rows="5"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+          </div>
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Bullets (one per line)</label>
+            <textarea id="ef-bullets-en" rows="3"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="p-space-md border-t border-outline-variant flex items-center justify-between">
+        <button id="exp-delete" type="button"
+          class="inline-flex items-center gap-space-xs px-space-sm py-2 text-error font-label-code text-label-code hover:bg-error-container/40">
+          <span class="material-symbols-outlined text-[18px]">delete</span><span>删除</span>
+        </button>
+        <div class="flex items-center gap-space-sm">
+          <button type="button" data-close="exp-drawer"
+            class="px-space-md py-2 text-on-surface-variant font-label-code text-label-code">取消</button>
+          <button id="exp-save" type="button"
+            class="px-space-md py-2 bg-primary text-on-primary font-label-code text-label-code font-bold hover:bg-primary-container">
+            保存履历
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 技能编辑抽屉 ==================== -->
+  <div id="skill-drawer" class="fixed inset-0 z-[80] hidden">
+    <div class="absolute inset-0 bg-inverse-surface/40 backdrop-blur-sm" data-close="skill-drawer"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-lg bg-surface shadow-2xl flex flex-col">
+      <div class="flex items-center justify-between p-space-md border-b border-outline-variant">
+        <div class="flex items-center gap-space-xs">
+          <span class="material-symbols-outlined text-primary">psychology</span>
+          <h3 id="skill-drawer-title" class="font-headline-sm text-headline-sm">新增技能</h3>
+        </div>
+        <button type="button" data-close="skill-drawer"
+          class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-space-md space-y-space-md" data-lang-scope>
+        <div class="flex items-center gap-space-xs pb-space-xs border-b border-outline-variant">
+          <button type="button" data-lang-tab="zh"
+            class="px-space-sm py-1 font-label-code text-label-code bg-primary text-on-primary">中文</button>
+          <button type="button" data-lang-tab="en"
+            class="px-space-sm py-1 font-label-code text-label-code text-on-surface-variant">English</button>
+          <span class="font-body-sm text-body-sm text-on-surface-variant ml-auto">英文留空会自动回退中文</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-space-md">
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">图标名（Material）</label>
+            <input id="sf-icon" type="text" placeholder="database"
+              class="w-full px-space-sm py-2 bg-surface-container-low font-label-code focus:outline-none focus:ring-2 focus:ring-primary" />
+          </div>
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">排序值</label>
+            <input id="sf-order" type="number" value="10"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+          </div>
+        </div>
+
+        <div data-lang-pane="zh" class="space-y-space-md">
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">分类标签 *</label>
+            <input id="sf-category" type="text" placeholder="取数 / DATA EXTRACT"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+          </div>
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">技能名 *</label>
+            <input id="sf-name" type="text" placeholder="SQL"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+          </div>
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">副标题</label>
+            <input id="sf-subtitle" type="text" placeholder="多表关联 · 窗口函数 · 千万级数据处理"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+          </div>
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">说明</label>
+            <textarea id="sf-description" rows="3"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+          </div>
+        </div>
+
+        <div data-lang-pane="en" class="hidden space-y-space-md">
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Category</label>
+            <input id="sf-category-en" type="text" placeholder="Data Extraction"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+          </div>
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Skill name</label>
+            <input id="sf-name-en" type="text" placeholder="SQL"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+          </div>
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Subtitle</label>
+            <input id="sf-subtitle-en" type="text" placeholder="Joins · Window functions · 10M+ rows"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary" />
+          </div>
+          <div>
+            <label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">Description</label>
+            <textarea id="sf-description-en" rows="3"
+              class="w-full px-space-sm py-2 bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="p-space-md border-t border-outline-variant flex items-center justify-between">
+        <button id="skill-delete" type="button"
+          class="inline-flex items-center gap-space-xs px-space-sm py-2 text-error font-label-code text-label-code hover:bg-error-container/40">
+          <span class="material-symbols-outlined text-[18px]">delete</span><span>删除</span>
+        </button>
+        <div class="flex items-center gap-space-sm">
+          <button type="button" data-close="skill-drawer"
+            class="px-space-md py-2 text-on-surface-variant font-label-code text-label-code">取消</button>
+          <button id="skill-save" type="button"
+            class="px-space-md py-2 bg-primary text-on-primary font-label-code text-label-code font-bold hover:bg-primary-container">
+            保存技能
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

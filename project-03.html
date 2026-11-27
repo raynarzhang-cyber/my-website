@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>电商业务数据分析与增长策略及流失预测 / 张晓斌</title>
+<meta name="description" content="10 万+ 条交易数据，从原始明细走到三项可执行建议。"/>
+<meta name="theme-color" content="#fcf8f8"/>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"/>
+  <link href="assets/fonts/fonts.css" rel="stylesheet" />
+  <link href="assets/css/site.css" rel="stylesheet"/>
+<script src="assets/vendor/tailwind.js"></script>
+<script src="assets/js/tailwind-config.js"></script>
+<script defer src="assets/vendor/supabase.js"></script>
+<script defer src="assets/js/config.js"></script>
+<script defer src="assets/js/supabase-client.js"></script>
+<script defer src="data/content.js"></script>
+  <script defer src="assets/js/content-store.js"></script>
+<script defer src="assets/js/i18n.js"></script>
+<script defer src="assets/js/site-shell.js"></script>
+</head><body id="top" data-case-slug="rfm-churn-prediction" class="bg-surface font-body-default text-body-default text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-7xl mx-auto px-margin lg:px-margin-desktop flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-md"><a class="flex items-center gap-space-sm group" data-path="portfolio-overview" href="index.html"><span class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-tight group-hover:text-primary transition-colors">张 晓 斌</span><span class="font-label-code text-label-code text-on-surface-variant font-medium" data-i18n="brand.tag">/ 2026 作品集</span></a><span class="hidden xl:inline-block font-label-caps text-label-caps uppercase px-space-xs py-0.5 bg-surface-container text-on-surface-variant rounded-DEFAULT" data-i18n="brand.badge">电商数据分析</span></div><nav class="hidden lg:flex items-center gap-space-sm" data-active-classes="bg-primary-container text-on-primary font-bold"><a class="px-space-sm py-1 font-label-code text-label-code uppercase tracking-wider text-on-surface-variant hover:text-on-surface rounded-DEFAULT transition-colors" data-path="projects" href="index.html#projects" data-i18n="nav.projects">项目</a><a class="px-space-sm py-1 font-label-code text-label-code uppercase tracking-wider text-on-surface-variant hover:text-on-surface rounded-DEFAULT transition-colors" data-path="skills" href="index.html#skills" data-i18n="nav.skills">技能</a><a class="px-space-sm py-1 font-label-code text-label-code uppercase tracking-wider text-on-surface-variant hover:text-on-surface rounded-DEFAULT transition-colors" data-path="experience" href="index.html#experience" data-i18n="nav.experience">经历</a><a class="px-space-sm py-1 font-label-code text-label-code uppercase tracking-wider text-on-surface-variant hover:text-on-surface rounded-DEFAULT transition-colors" data-path="contact" href="index.html#contact" data-i18n="nav.contact">联系</a></nav><div class="flex items-center gap-space-sm"><button type="button" data-lang-toggle class="px-space-sm py-1 font-label-code text-label-code text-on-surface-variant hover:text-primary border border-outline-variant rounded-DEFAULT transition-colors" aria-label="Switch to English">EN</button><a id="resume-link" class="inline-flex items-center gap-space-xs px-space-sm py-1.5 font-label-code text-label-code text-on-surface hover:text-primary transition-colors" data-path="resume-download" href="#" title="下载简历" data-i18n-title="nav.resumeTitle"><span class="font-medium" data-i18n="nav.resume">简历</span><span class="material-symbols-outlined text-[16px] text-primary">arrow_outward</span></a><a class="editable-only inline-flex items-center justify-center p-2 rounded-DEFAULT bg-surface-container-high hover:bg-primary-container hover:text-on-primary transition-colors text-on-surface-variant" data-path="data-management" href="admin.html" title="管理后台 / Edit Mode"><span class="material-symbols-outlined text-[18px]">edit_document</span></a><a class="avatar-trigger block ml-space-xs" href="#top" aria-label="查看头像大图"><img id="nav-avatar" src="assets/img/avatar-placeholder.svg" class="w-8 h-8 rounded-full object-cover border border-outline-variant bg-surface-container" alt="张晓斌头像" width="32" height="32"/></a></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- Top Progress & Context Indicator Bar -->
+<div class="w-full bg-surface-container-low px-margin lg:px-margin-desktop py-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<a class="inline-flex items-center gap-space-xs font-label-code text-label-code text-on-surface-variant hover:text-primary transition-colors group" href="#projects">
+<span class="material-symbols-outlined text-[16px] group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
+<span><span data-i18n="project.backToList">返回项目列表</span> / CASE_03</span>
+</a>
+<span class="text-outline-variant font-label-code text-label-code hidden sm:inline">|</span>
+<span class="font-label-caps text-label-caps uppercase text-primary font-bold hidden sm:inline tracking-wider">Algorithmic Growth &amp; Churn Engine</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-DEFAULT bg-surface-container-high text-on-surface-variant font-label-code text-[11px]">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span>VERIFIED CASE · DESENSITIZED</span>
+</span>
+</div>
+</div>
+<!-- Main Grid Canvas -->
+<div class="max-w-7xl mx-auto w-full px-margin lg:px-margin-desktop py-space-xl">
+<!-- Hero / Title Grid Row (12-column Swiss Matrix) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter lg:gap-gutter-desktop items-start pb-space-xl">
+<!-- Title & Manifesto (Col 1-8) -->
+<div class="lg:col-span-8 flex flex-col space-y-space-md">
+<div class="flex items-center gap-space-xs font-label-code text-label-code uppercase tracking-wider">
+<span class="text-primary font-bold">03</span>
+<span class="text-outline">/</span>
+<span class="text-on-surface-variant">项目案例 · 增长策略与算法建模</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg lg:text-[42px] lg:leading-[50px] font-bold text-on-surface tracking-tight">
+          电商业务数据分析与增长策略及流失预测
+        </h1>
+<p class="font-body-lead text-body-lead text-on-surface-variant max-w-3xl pt-space-xs">
+          10万+ 条电商交易数据与 90,400 名用户行为明细，从原始明细走到三项可执行的增长建议，中间是清洗、分层、漏斗和关联规则。
+        </p>
+<!-- Metadata Pill Badges -->
+<div class="flex flex-wrap items-center gap-space-xs pt-space-sm">
+<span class="px-2.5 py-1 rounded-DEFAULT bg-surface-container-high text-on-surface font-label-code text-[11px] font-medium tracking-wide">
+            10万+ 交易明细
+          </span>
+<span class="px-2.5 py-1 rounded-DEFAULT bg-surface-container-high text-on-surface font-label-code text-[11px] font-medium tracking-wide">
+            RFM 用户分层
+          </span>
+<span class="px-2.5 py-1 rounded-DEFAULT bg-surface-container-high text-on-surface font-label-code text-[11px] font-medium tracking-wide">
+            关联规则 Apriori
+          </span>
+<span class="px-2.5 py-1 rounded-DEFAULT bg-primary-container text-on-primary font-label-code text-[11px] font-semibold tracking-wide">
+            流失预警分类器 (AUC 0.78)
+          </span>
+</div>
+</div>
+<!-- Sticky Meta Sidebar (Col 9-12) -->
+<div class="lg:col-span-4 w-full bg-surface-container-low rounded-DEFAULT p-space-lg flex flex-col space-y-space-md shadow-sm">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-label-caps text-label-caps uppercase text-outline tracking-widest">Metadata / 档案信息</span>
+<span class="font-label-code text-[11px] text-primary font-semibold">ZXB-PRJ-2026-03</span>
+</div>
+<div class="space-y-space-sm text-body-sm">
+<div>
+<div class="font-label-caps text-label-caps text-outline uppercase tracking-wider mb-0.5">时间 / TIMELINE</div>
+<div class="font-label-code text-label-code text-on-surface font-medium">2025.10 — 2025.12 (延伸至 2026.08 预测模型)</div>
+</div>
+<div>
+<div class="font-label-caps text-label-caps text-outline uppercase tracking-wider mb-0.5">角色 / ROLE</div>
+<div class="text-on-surface font-medium leading-relaxed">独立完成取数、清洗、建模、可视化到报告输出</div>
+</div>
+<div>
+<div class="font-label-caps text-label-caps text-outline uppercase tracking-wider mb-0.5">工具栈 / STACK</div>
+<div class="font-label-code text-label-code text-primary font-medium tracking-tight">Python · SQL · Power BI · Git · Scikit-learn</div>
+</div>
+<div>
+<div class="font-label-caps text-label-caps text-outline uppercase tracking-wider mb-0.5">交付物 / DELIVERABLES</div>
+<div class="text-on-surface font-medium leading-relaxed">Power BI 交互看板 (12页) · 算法脚本与特征工程技术文档</div>
+</div>
+</div>
+<div class="pt-space-xs flex items-center gap-space-xs">
+<a class="w-full inline-flex items-center justify-center gap-space-xs py-2 px-3 rounded-DEFAULT bg-on-surface text-on-primary font-label-code text-label-code hover:bg-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>查看 BI 交互看板 DEMO</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Editorial Deep-Dive Body Matrix (2-Column Architecture) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter lg:gap-gutter-desktop pt-space-xl items-start">
+<!-- Left Column: Section Numbers / Sub-nav -->
+<div class="lg:col-span-3 flex lg:flex-col gap-space-sm text-on-surface-variant font-label-code text-label-code sticky top-24">
+<a class="hover:text-primary transition-colors py-1 flex items-center gap-2" href="#overview">
+<span class="text-primary font-bold">01</span>
+<span>项目概况 / OVERVIEW</span>
+</a>
+<a class="hover:text-primary transition-colors py-1 flex items-center gap-2" href="#execution">
+<span class="text-primary font-bold">02</span>
+<span>落地流程 / EXECUTION</span>
+</a>
+<a class="hover:text-primary transition-colors py-1 flex items-center gap-2" href="#findings">
+<span class="text-primary font-bold">03</span>
+<span>关键发现 / FINDINGS</span>
+</a>
+<a class="hover:text-primary transition-colors py-1 flex items-center gap-2" href="#strategy">
+<span class="text-primary font-bold">04</span>
+<span>行动策略 / STRATEGY</span>
+</a>
+<a class="hover:text-primary transition-colors py-1 flex items-center gap-2" href="#essence">
+<span class="text-primary font-bold">05</span>
+<span>分析精髓 / ESSENCE</span>
+</a>
+</div>
+<!-- Right Column: Continuous Editorial Layout (Col 4-12) -->
+<div class="lg:col-span-9 flex flex-col space-y-space-xl">
+<!-- SECTION 01: Overview & Challenges -->
+<section class="scroll-mt-24 space-y-space-md" id="overview">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest text-outline">01 / OVERVIEW &amp; OBJECTIVE</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">项目背景与业务卡点诊断</h2>
+<p class="font-body-default text-body-default text-on-surface leading-relaxed">
+            基于 <strong class="text-on-surface font-semibold">10 万+ 条电商交易数据</strong> 与 <strong class="text-on-surface font-semibold">90,400 名 APP/网站端用户信息</strong>（系统性涵盖首页、列表页、产品页、支付页、支付完成页 5 张核心页面行为表），搭建「数据获取 — 清洗治理 — 归因下钻 — 可视化大屏 — 算法预测分类」的全流程敏捷体系。
+          </p>
+<p class="font-body-default text-body-default text-on-surface-variant leading-relaxed">
+            项目的终极目标并非堆砌宽泛虚浮的宏观监控指标，而是定位业务在漏斗流转、客单定价和流失预警中真正卡顿的微观断点，用可被证实或证伪的数学规律指导资源调配。
+          </p>
+<!-- 3 Major Challenges Bento -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm pt-space-xs">
+<div class="bg-surface-container-low p-space-md rounded-DEFAULT flex flex-col justify-between space-y-space-sm">
+<span class="font-label-code text-[11px] text-primary font-bold tracking-wider">CHALLENGE 01</span>
+<p class="font-body-sm text-body-sm text-on-surface font-medium leading-snug">
+                全域用户跳失率高达 65%，流失的具体断点究竟卡在哪个页面？
+              </p>
+<div class="text-[11px] font-label-code text-on-surface-variant">定位核心主漏斗漏水瓶颈</div>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-DEFAULT flex flex-col justify-between space-y-space-sm">
+<span class="font-label-code text-[11px] text-primary font-bold tracking-wider">CHALLENGE 02</span>
+<p class="font-body-sm text-body-sm text-on-surface font-medium leading-snug">
+                海量 SKU 中如何抓出高置信度共购组合，重构客单连带率？
+              </p>
+<div class="text-[11px] font-label-code text-on-surface-variant">关联规则 Apriori 算法应用</div>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-DEFAULT flex flex-col justify-between space-y-space-sm">
+<span class="font-label-code text-[11px] text-primary font-bold tracking-wider">CHALLENGE 03</span>
+<p class="font-body-sm text-body-sm text-on-surface font-medium leading-snug">
+                在有限营销预算约束下，召回老客与拉新投放的边际 ROI 怎样平衡？
+              </p>
+<div class="text-[11px] font-label-code text-on-surface-variant">RFM 结构价值分层与归因</div>
+</div>
+</div>
+</section>
+<!-- SECTION 02: Execution & Architecture -->
+<section class="scroll-mt-24 space-y-space-md pt-space-md" id="execution">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest text-outline">02 / EXECUTION &amp; METHODOLOGY</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">我做了什么：五大模块工程拆解</h2>
+<div class="space-y-space-md">
+<!-- Step 1: Data Cleaning & Pipeline -->
+<div class="bg-surface-container-lowest p-space-lg rounded-DEFAULT shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="font-label-code text-primary text-label-code">02.1</span>
+                  数据清洗与行为表治理
+                </span>
+<span class="px-2 py-0.5 rounded-DEFAULT bg-surface-container font-label-code text-[11px] text-on-surface-variant">Python · Pandas · SQL</span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+                针对 90,400 名用户的点击流序列与 10万+ 交易明细，利用 Python 实施分布探索。通过业务规律建立条件推断填充算法补齐缺失值，剔除虚假重试流水与测试账号异常值；建立 Git 分支管理每次清洗逻辑的断言脚本（Unit Assertions），确保清洗后指标与财务入账明细对账误差归零。
+              </p>
+</div>
+<!-- Step 2: Funnel & Demographic Drill-down -->
+<div class="bg-surface-container-lowest p-space-lg rounded-DEFAULT shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="font-label-code text-primary text-label-code">02.2</span>
+                  全流程漏斗下钻与设备偏好定位
+                </span>
+<span class="px-2 py-0.5 rounded-DEFAULT bg-surface-container font-label-code text-[11px] text-on-surface-variant">Clickstream Analytics</span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+                从主页、列表页、产品页、支付网关到最终成功支付，绘制各层漏斗递减图。锁定核心漏水区为「产品页 → 支付页」（跳失达 68.1%）。结合用户维度多维交叉下钻：
+              </p>
+<!-- Micro Data Comparison Pill Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-xs pt-space-xs">
+<div class="p-3 bg-surface-container-low rounded-DEFAULT">
+<div class="font-label-caps text-label-caps text-outline">终端差异对比</div>
+<div class="font-headline-sm text-headline-sm text-on-surface pt-1">桌面端 35.6%</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">高于移动端 (31.2%) 支付转化</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-DEFAULT">
+<div class="font-label-caps text-label-caps text-outline">性别决策敏感度</div>
+<div class="font-headline-sm text-headline-sm text-primary pt-1">女性 38.6%</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">男性支付转化仅 21.0%</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-DEFAULT">
+<div class="font-label-caps text-label-caps text-outline">行为拐点发现</div>
+<div class="font-headline-sm text-headline-sm text-on-surface pt-1">8 次深度</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">单 session 浏览超 8 次成单激增</div>
+</div>
+</div>
+</div>
+<!-- Step 3: RFM Stratification -->
+<div class="bg-surface-container-lowest p-space-lg rounded-DEFAULT shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="font-label-code text-primary text-label-code">02.3</span>
+                  RFM 用户价值多维分层
+                </span>
+<span class="px-2 py-0.5 rounded-DEFAULT bg-surface-container font-label-code text-[11px] text-on-surface-variant">RFM Clustering</span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+                综合最后一次消费时效 (Recency)、消费频次 (Frequency) 与累计消费金额 (Monetary) 进行分位数切割与 K-Means 聚类校核。清晰刻画出「重要价值客户」、「潜力发展客户」与「濒死沉睡客群」，彻底厘清了贡献结构并推导边际召回效率。
+              </p>
+</div>
+<!-- Step 4: Market Basket Analysis -->
+<div class="bg-surface-container-lowest p-space-lg rounded-DEFAULT shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="font-label-code text-primary text-label-code">02.4</span>
+                  Apriori 关联规则挖掘与捆绑配对
+                </span>
+<span class="px-2 py-0.5 rounded-DEFAULT bg-surface-container font-label-code text-[11px] text-on-surface-variant">Apriori · Support · Confidence</span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+                采用 Apriori 算法扫描 10万+ 订单购物篮组合，设置 Support &gt; 0.02, Confidence &gt; 0.35 与 Lift &gt; 1.8 阈值过滤弱关联噪声，最终成功定位特定主力 SKU 与配件之间的天然协同关系（商品 A 与商品 B 共同购买率高达 42%）。
+              </p>
+</div>
+<!-- Step 5: Churn Machine Learning Classifier -->
+<div class="bg-surface-container-lowest p-space-lg rounded-DEFAULT shadow-sm space-y-space-md">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="font-label-code text-primary text-label-code">02.5</span>
+                  流失预警分类器横向测评与调优
+                </span>
+<span class="px-2 py-0.5 rounded-DEFAULT bg-primary-container text-on-primary font-label-code text-[11px]">Scikit-learn · Random Forest</span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+                针对只有约 2% 流失标签的极度不平衡业务样本集，采取 SMOTE 综合采样结合代价敏感权重微调。横向对比 Logic Regression、Decision Tree 与 Random Forest 三大基准模型：
+              </p>
+<!-- Inline Metric Comparison Table / Visual Matrix -->
+<div class="overflow-x-auto bg-surface-container-low rounded-DEFAULT p-space-sm">
+<table class="w-full text-left font-label-code text-label-code">
+<thead>
+<tr class="text-outline uppercase text-[11px] border-b-0">
+<th class="py-2 px-3 font-semibold">算法模型 / Model</th>
+<th class="py-2 px-3 font-semibold">精确率 Precision</th>
+<th class="py-2 px-3 font-semibold">召回率 Recall</th>
+<th class="py-2 px-3 font-semibold">F1-Score</th>
+<th class="py-2 px-3 font-semibold">ROC-AUC</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr class="text-on-surface-variant">
+<td class="py-2 px-3 font-medium">Logistic Regression</td>
+<td class="py-2 px-3">0.684</td>
+<td class="py-2 px-3">0.441</td>
+<td class="py-2 px-3">0.536</td>
+<td class="py-2 px-3">0.71</td>
+</tr>
+<tr class="text-on-surface-variant">
+<td class="py-2 px-3 font-medium">Decision Tree (CART)</td>
+<td class="py-2 px-3">0.702</td>
+<td class="py-2 px-3">0.485</td>
+<td class="py-2 px-3">0.573</td>
+<td class="py-2 px-3">0.73</td>
+</tr>
+<tr class="bg-surface-container-lowest font-bold text-primary">
+<td class="py-2 px-3 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px]">check_circle</span>
+<span>Random Forest (集成选定)</span>
+</td>
+<td class="py-2 px-3">0.760</td>
+<td class="py-2 px-3">0.526</td>
+<td class="py-2 px-3">0.622</td>
+<td class="py-2 px-3">0.78</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Feature Importance Vector Breakdown -->
+<div class="space-y-space-xs pt-space-xs">
+<span class="font-label-caps text-label-caps text-outline uppercase">特征重要性 (Feature Importance) Top 3 排行</span>
+<div class="space-y-2 pt-1">
+<div>
+<div class="flex justify-between font-label-code text-[11px] pb-1">
+<span class="text-on-surface font-medium">1. total_pages_visited (累计访问页面深度)</span>
+<span class="text-primary font-bold">48.3%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 48.3%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-code text-[11px] pb-1">
+<span class="text-on-surface font-medium">2. source_channel (获取渠道及拉新触点)</span>
+<span class="text-primary font-bold">29.1%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-secondary-container h-full rounded-full" style="width: 29.1%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-code text-[11px] pb-1">
+<span class="text-on-surface font-medium">3. session_dwell_time (单会话停留时长与回访间隔)</span>
+<span class="text-primary font-bold">14.6%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-outline h-full rounded-full" style="width: 14.6%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 03: Three Key Findings Scorecard -->
+<section class="scroll-mt-24 space-y-space-md pt-space-md" id="findings">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest text-outline">03 / THREE KEY FINDINGS</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">三个关键发现与量化数据</h2>
+<!-- Big Stat Scorecards (As defined in design system) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter bg-surface-container-lowest p-space-lg rounded-DEFAULT shadow-sm">
+<!-- Metric 01 -->
+<div class="space-y-space-xs pr-space-md">
+<div class="font-label-caps text-label-caps text-outline uppercase tracking-wider">01. 样本容量与清洗</div>
+<div class="font-metric-stat text-metric-stat text-on-surface font-bold tracking-tight">10万+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+                交易明细与 90,400 名用户全链路多张行为日志统一治理完成。
+              </p>
+</div>
+<!-- Metric 02 -->
+<div class="space-y-space-xs pr-space-md">
+<div class="font-label-caps text-label-caps text-outline uppercase tracking-wider">02. 核心大盘二八分布</div>
+<div class="font-metric-stat text-metric-stat text-primary font-bold tracking-tight">60%</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+                GMV 绝对集中在 15% 的高价值活跃用户，老客召回边际显著。
+              </p>
+</div>
+<!-- Metric 03 -->
+<div class="space-y-space-xs">
+<div class="font-label-caps text-label-caps text-outline uppercase tracking-wider">03. 核心断点漏水率</div>
+<div class="font-metric-stat text-metric-stat text-secondary-container font-bold tracking-tight">65%</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+                购物车到最后支付流失率居高不下，运费门槛与多端体验是主因。
+              </p>
+</div>
+</div>
+<!-- Micro Detail Findings List -->
+<div class="bg-surface-container-low p-space-md rounded-DEFAULT space-y-space-sm">
+<div class="flex items-start gap-space-sm">
+<span class="text-primary font-bold font-label-code text-label-code pt-0.5">—</span>
+<p class="font-body-default text-body-default text-on-surface">
+<strong class="font-semibold">用户结构高度集中：</strong> 15% 的高价值用户贡献了 60% 的 GMV，召回这批人的边际收益远高于粗放盲目的泛流量拉新。
+              </p>
+</div>
+<div class="flex items-start gap-space-sm">
+<span class="text-primary font-bold font-label-code text-label-code pt-0.5">—</span>
+<p class="font-body-default text-body-default text-on-surface">
+<strong class="font-semibold">购物车到下单流失 65%：</strong> 漏斗的主要漏水口在最后一步，运费是首要怀疑对象，测算优化运费策略可提升转化约 8%。
+              </p>
+</div>
+<div class="flex items-start gap-space-sm">
+<span class="text-primary font-bold font-label-code text-label-code pt-0.5">—</span>
+<p class="font-body-default text-body-default text-on-surface">
+<strong class="font-semibold">商品 A 与 B 共购率 42%：</strong> 存在明确的组合购买习惯，基于此定制捆绑销售策略预计可直接提振客单价约 15%。
+              </p>
+</div>
+</div>
+</section>
+<!-- SECTION 04: Three Strategic Actions -->
+<section class="scroll-mt-24 space-y-space-md pt-space-md" id="strategy">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest text-outline">04 / THREE STRATEGIC ACTIONS</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">三项落地的确定性行动建议</h2>
+<p class="font-body-default text-body-default text-on-surface-variant">
+            用户召回（针对高价值分层）、商品组合优化（针对 42% 共购对）、广告投放聚焦（把预算压到转化最高的核心入口）。每一条都对应一个具体动作和一个可验证的预期。
+          </p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
+<!-- Action Card 1 -->
+<div class="bg-surface-container-lowest p-space-md rounded-DEFAULT shadow-sm flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-code text-label-code text-primary font-bold">ACTION 01</span>
+<span class="material-symbols-outlined text-primary text-[20px]">person_check</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">精准用户召回策略</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                  重点对 RFM 中前 15% 贡献核心价值的流失倾向用户实施阶梯补贴，通过模型预测概率设定 7 天回访自动化 Push 触达，跑通召回 ROI。
+                </p>
+</div>
+<div class="pt-space-xs font-label-code text-[11px] text-primary font-semibold">
+                预期目标：高净值客群流失率压降 12%
+              </div>
+</div>
+<!-- Action Card 2 -->
+<div class="bg-surface-container-lowest p-space-md rounded-DEFAULT shadow-sm flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-code text-label-code text-primary font-bold">ACTION 02</span>
+<span class="material-symbols-outlined text-primary text-[20px]">shopping_bag</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">SKU 强关联组合推荐</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                  根据 Apriori 42% 的商品 A+B 共购规律，在购物车结算页嵌入「满折加购」组件，降低用户寻找副商品的搜寻成本，强化连带效应。
+                </p>
+</div>
+<div class="pt-space-xs font-label-code text-[11px] text-primary font-semibold">
+                预期目标：综合客单价提振约 15%
+              </div>
+</div>
+<!-- Action Card 3 -->
+<div class="bg-surface-container-lowest p-space-md rounded-DEFAULT shadow-sm flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-code text-label-code text-primary font-bold">ACTION 03</span>
+<span class="material-symbols-outlined text-primary text-[20px]">ads_click</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">投放聚焦与移动端优化</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                  预算向转化率更高的搜索核心词与女性偏好渠道收拢；同时联合产品团队对移动端支付流程做 4 个百分点的体验修复与免密快捷升级。
+                </p>
+</div>
+<div class="pt-space-xs font-label-code text-[11px] text-primary font-semibold">
+                预期目标：移动端支付转化拉平至 35%+
+              </div>
+</div>
+</div>
+</section>
+<!-- SECTION 05: Golden Takeaway Box -->
+<section class="scroll-mt-24 pt-space-sm" id="essence">
+<div class="bg-surface-container-low rounded-DEFAULT p-space-lg flex items-center justify-between shadow-sm relative overflow-hidden">
+<!-- Accent Left Electric Stroke -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="space-y-space-xs pl-space-sm">
+<div class="font-label-caps text-label-caps uppercase text-primary font-bold tracking-widest">
+                ANALYTICAL ESSENCE / 分析精髓
+              </div>
+<blockquote class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight leading-snug">
+                “分析报告的价值不在页数，而在有几条建议能被真的执行、并且事后能被验证是对是错。”
+              </blockquote>
+<p class="font-label-code text-[12px] text-on-surface-variant">
+                ZHANG XIAOBIN · E-COMMERCE DATA PORTFOLIO METHODOLOGY
+              </p>
+</div>
+<div class="hidden sm:flex items-center justify-center w-12 h-12 rounded-full bg-surface-container-high text-primary">
+<span class="material-symbols-outlined text-[28px]">format_quote</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Bottom Case Navigation Footer Bar -->
+<div class="w-full mt-space-xl pt-space-lg">
+<a class="group block w-full bg-surface-container-low hover:bg-surface-container-high transition-all duration-300 p-space-lg rounded-DEFAULT shadow-sm" href="project-01.html">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
+<div class="space-y-space-xs">
+<span class="font-label-code text-[11px] text-primary font-semibold uppercase tracking-wider block">
+              下一个案例 / NEXT CASE · CASE 01
+            </span>
+<div class="font-headline-lg text-headline-lg text-on-surface group-hover:text-primary transition-colors tracking-tight">
+              电商投放经营 BI 看板与指标口径治理
+            </div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              千万级年消耗大盘 · 6 大渠道多源异构整合 · 多维归因模型统一看板
+            </p>
+</div>
+<div class="w-12 h-12 rounded-full bg-surface-container-lowest group-hover:bg-primary group-hover:text-on-primary text-on-surface flex items-center justify-center transition-all duration-300 group-hover:translate-x-1 shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[24px]">arrow_forward</span>
+</div>
+</div>
+</a>
+</div>
+</div>
+</div></main><footer class="w-full bg-surface-container-lowest mt-space-xl"><div class="max-w-7xl mx-auto px-margin lg:px-margin-desktop py-space-xl"><div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter"><div class="space-y-space-xs"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm uppercase text-on-surface">张 晓 斌</span><span class="font-label-code text-label-code text-on-surface-variant">© 2026 <span data-i18n="footer.rights">版权所有</span></span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-2xl">数据规范与保密说明：本作品集所呈现项目指标均经过脱敏与指数化标准化转换处理（Desensitized &amp; Scaled Data），用以客观展示分析框架、归因模型及业务推导逻辑。</p></div><div class="flex items-center gap-space-md"><a class="inline-flex items-center gap-space-xs font-label-code text-label-code text-outline hover:text-primary transition-colors" href="admin.html" rel="nofollow"><span data-i18n="footer.admin">管理入口</span></a><a class="inline-flex items-center gap-space-xs font-label-code text-label-code text-on-surface-variant hover:text-primary transition-colors" href="#top"><span class="material-symbols-outlined text-[16px]">north</span><span data-i18n="footer.backToTop">返回顶部</span></a></div></div></div></footer>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.Shell) return;
+    Shell.initOwnerState();
+    Shell.initReveal();
+
+    var resume = document.getElementById('resume-link');
+    if (resume) {
+      resume.addEventListener('click', function (e) {
+        if (resume.getAttribute('href') === '#') {
+          e.preventDefault();
+          Shell.toast('简历文件尚未上传，可在后台「基本信息」中填写链接');
+        }
+      });
+    }
+
+    if (window.ContentStore) {
+      ContentStore.onChange(function (data) {
+        if (!data || !data.profile) return;
+        Shell.bindAvatar(document.getElementById('nav-avatar'), data.profile);
+      });
+      ContentStore.bootstrap();
+    }
+  });
+</script>
+</body></html>

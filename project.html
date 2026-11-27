@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>项目详情 / 张晓斌</title>
+  <meta name="description" content="张晓斌 · 电商数据分析项目案例详情" />
+  <meta name="theme-color" content="#fcf8f8" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link href="assets/fonts/fonts.css" rel="stylesheet" />
+  <link href="assets/css/site.css" rel="stylesheet" />
+  <script src="assets/vendor/tailwind.js"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <script defer src="assets/vendor/supabase.js"></script>
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/supabase-client.js"></script>
+  <script defer src="data/content.js"></script>
+  <script defer src="assets/js/content-store.js"></script>
+  <script defer src="assets/js/i18n.js"></script>
+  <script defer src="assets/js/site-shell.js"></script>
+  <script defer src="assets/js/project.js"></script>
+</head>
+
+<body id="top"
+  class="bg-surface font-body-default text-body-default text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <div class="h-16 max-w-7xl mx-auto px-margin lg:px-margin-desktop flex items-center justify-between gap-gutter">
+      <div class="flex items-center gap-space-md">
+        <a class="flex items-center gap-space-sm group" href="index.html">
+          <span data-brand-name
+            class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-tight group-hover:text-primary transition-colors">张晓斌</span>
+          <span class="font-label-code text-label-code text-on-surface-variant font-medium"
+            data-i18n="brand.tag">/ 2026 作品集</span>
+        </a>
+        <span
+          class="hidden xl:inline-block font-label-caps text-label-caps uppercase px-space-xs py-0.5 bg-surface-container text-on-surface-variant rounded-DEFAULT"
+          data-i18n="brand.badge">电商数据分析</span>
+      </div>
+      <nav class="hidden lg:flex items-center gap-space-sm" aria-label="页面章节"
+        data-i18n-aria="nav.pageSections">
+        <a class="px-space-sm py-1 uppercase tracking-wider rounded-DEFAULT transition-colors bg-primary-container text-on-primary font-bold"
+          href="index.html#projects" data-i18n="nav.projects">项目</a>
+        <a class="px-space-sm py-1 font-label-code text-label-code uppercase tracking-wider text-on-surface-variant hover:text-on-surface rounded-DEFAULT transition-colors"
+          href="index.html#skills" data-i18n="nav.skills">技能</a>
+        <a class="px-space-sm py-1 font-label-code text-label-code uppercase tracking-wider text-on-surface-variant hover:text-on-surface rounded-DEFAULT transition-colors"
+          href="index.html#experience" data-i18n="nav.experience">经历</a>
+        <a class="px-space-sm py-1 font-label-code text-label-code uppercase tracking-wider text-on-surface-variant hover:text-on-surface rounded-DEFAULT transition-colors"
+          href="index.html#contact" data-i18n="nav.contact">联系</a>
+      </nav>
+      <div class="flex items-center gap-space-sm">
+        <button type="button" data-lang-toggle
+          class="px-space-sm py-1 font-label-code text-label-code text-on-surface-variant hover:text-primary border border-outline-variant rounded-DEFAULT transition-colors"
+          aria-label="Switch to English">EN</button>
+        <a id="resume-link"
+          class="inline-flex items-center gap-space-xs px-space-sm py-1.5 font-label-code text-label-code text-on-surface hover:text-primary transition-colors"
+          href="#" title="下载简历" data-i18n-title="nav.resumeTitle">
+          <span class="font-medium" data-i18n="nav.resume">简历</span>
+          <span class="material-symbols-outlined text-[16px] text-primary">arrow_outward</span>
+        </a>
+        <a data-admin-link
+          class="editable-only inline-flex items-center justify-center p-2 rounded-DEFAULT bg-surface-container-high hover:bg-primary-container hover:text-on-primary transition-colors text-on-surface-variant"
+          href="admin.html" title="管理后台（仅本人可见）">
+          <span class="material-symbols-outlined text-[18px]">edit_document</span>
+        </a>
+        <a class="avatar-trigger block ml-space-xs" href="#top" aria-label="查看头像大图">
+          <img id="nav-avatar" src="assets/img/avatar-placeholder.svg" class="w-8 h-8 rounded-full object-cover border border-outline-variant bg-surface-container"
+            alt="张晓斌头像" width="32" height="32" />
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="w-full pt-16 bg-surface">
+    <div class="flex flex-col w-full">
+      <div class="max-w-7xl mx-auto px-margin lg:px-margin-desktop py-space-md lg:py-space-lg w-full">
+
+        <!-- 返回条 -->
+        <div class="flex items-center justify-between gap-gutter pb-space-lg">
+          <a class="group inline-flex items-center gap-space-xs font-label-code text-label-code uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors"
+            href="index.html#projects">
+            <span class="material-symbols-outlined text-[18px] transition-transform group-hover:-translate-x-1">cloud_upload</span>
+            <span data-i18n="project.backToList">返回项目列表</span>
+            <span class="text-outline-variant">/</span>
+            <span class="text-on-surface" id="crumb-case">CASE</span>
+          </a>
+          <a data-admin-link
+            class="editable-only items-center gap-space-xs px-space-sm py-1.5 rounded-DEFAULT bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary font-label-code text-label-code transition-colors"
+            href="admin.html#projects">
+            <span class="material-symbols-outlined text-[16px]">edit_note</span>
+            <span class="hidden sm:inline" data-i18n="project.edit">编辑此案例</span>
+          </a>
+        </div>
+
+        <!-- 加载 / 错误占位 -->
+        <div id="project-loading" class="space-y-space-md py-space-xl">
+          <div class="skeleton-line h-4 w-24 rounded"></div>
+          <div class="skeleton-line h-10 w-3/4 rounded"></div>
+          <div class="skeleton-line h-4 w-2/3 rounded"></div>
+          <div class="skeleton-line h-4 w-1/2 rounded"></div>
+        </div>
+
+        <div id="project-error" class="hidden py-space-xl">
+          <div class="p-space-lg bg-surface-container-low border-l-4 border-primary max-w-2xl">
+            <div class="font-label-code text-label-code text-primary uppercase font-bold mb-2"
+              data-i18n="project.notFoundKicker">未找到案例</div>
+            <h1 class="font-headline-md text-headline-md text-on-surface mb-2"
+              data-i18n="project.notFoundTitle">没有找到这个项目案例</h1>
+            <p class="font-body-default text-body-default text-on-surface-variant mb-4"
+              data-i18n="project.notFoundDesc">
+              该案例可能已被下架、链接有误，或尚未发布。你可以回到项目列表查看全部公开案例。
+            </p>
+            <a class="inline-flex items-center gap-space-xs px-space-md py-2 bg-primary text-on-primary font-label-code text-label-code hover:bg-primary-container transition-colors"
+              href="index.html#projects">
+              <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+              <span data-i18n="project.backToList">返回项目列表</span>
+            </a>
+          </div>
+        </div>
+
+        <div id="project-content" class="hidden">
+          <!-- 标题区 -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter lg:gap-gutter-desktop items-start pb-space-xl">
+            <div class="lg:col-span-8 space-y-space-md">
+              <div class="flex items-center gap-space-sm">
+                <span id="p-index" class="font-headline-sm text-headline-sm text-primary font-bold">01</span>
+                <span class="text-outline-variant font-label-code text-label-code">/</span>
+                <span id="p-kicker"
+                  class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant">项目案例</span>
+              </div>
+              <h1 id="p-title"
+                class="font-headline-lg text-headline-lg text-on-surface tracking-tight leading-tight"></h1>
+              <p id="p-lead"
+                class="font-body-lead text-body-lead text-on-surface-variant max-w-3xl leading-relaxed"></p>
+              <div id="p-badges" class="flex flex-wrap items-center gap-space-xs pt-space-xs"></div>
+            </div>
+
+            <div class="lg:col-span-4 bg-surface-container-lowest p-space-md lg:p-space-lg rounded-DEFAULT shadow-sm space-y-space-md">
+              <div class="flex items-center justify-between pb-space-xs">
+                <span class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                  data-i18n="project.metaTitle">项目元数据</span>
+                <span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+              </div>
+              <div id="p-meta" class="space-y-space-sm"></div>
+            </div>
+          </div>
+
+          <!-- 正文 -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter lg:gap-gutter-desktop items-start pb-space-xl">
+            <aside class="hidden lg:block lg:col-span-3 sticky top-24 space-y-space-md">
+              <div class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant"
+                data-i18n="project.deepDive">案例深度解析</div>
+              <nav id="p-toc" class="space-y-space-xs font-label-code text-label-code"></nav>
+            </aside>
+            <div id="p-sections" class="lg:col-span-9 space-y-space-xl"></div>
+          </div>
+
+          <!-- 上一个 / 下一个 -->
+          <div id="p-pager" class="grid grid-cols-1 md:grid-cols-2 gap-space-md pt-space-lg"></div>
+        </div>
+      </div>
+
+      <footer class="w-full bg-surface-container-lowest mt-space-xl">
+        <div class="max-w-7xl mx-auto px-margin lg:px-margin-desktop py-space-xl">
+          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter">
+            <div class="space-y-space-xs">
+              <div class="flex items-center gap-space-sm">
+                <span class="font-headline-sm text-headline-sm uppercase text-on-surface"
+                  data-brand-name>张晓斌</span>
+                <span class="font-label-code text-label-code text-on-surface-variant">© <span id="footer-year">2026</span>
+                  <span data-i18n="footer.rights">版权所有</span></span>
+              </div>
+              <p id="footer-note" class="font-body-sm text-body-sm text-on-surface-variant max-w-2xl"></p>
+            </div>
+            <div class="flex items-center gap-space-md">
+              <a class="inline-flex items-center gap-space-xs font-label-code text-label-code text-outline hover:text-primary transition-colors"
+                href="admin.html" rel="nofollow">
+                <span data-i18n="footer.admin">管理入口</span>
+              </a>
+              <a class="inline-flex items-center gap-space-xs font-label-code text-label-code text-on-surface-variant hover:text-primary transition-colors"
+                href="#top">
+                <span class="material-symbols-outlined text-[16px]">north</span>
+                <span data-i18n="footer.backToTop">返回顶部</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+</body>
+
+</html>

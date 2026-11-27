@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title data-i18n="doc.title">张晓斌 / ZXB 2026 - 电商数据分析师作品集</title>
+  <meta name="description"
+    content="张晓斌 · 电商数据分析师。把电商指标拆到能直接下判断的程度：GMV 是怎么涨的、亏在谁身上、要多少复购才补得回来。项目案例、技能矩阵与工作履历。" />
+  <meta name="theme-color" content="#fcf8f8" />
+  <meta property="og:title" content="张晓斌 / 电商数据分析师作品集" />
+  <meta property="og:description" content="BI 看板口径治理 · 归因拆解 · RFM 分层与流失预测" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+
+  <link href="assets/fonts/fonts.css" rel="stylesheet" />
+  <link href="assets/css/site.css" rel="stylesheet" />
+
+  <script src="assets/vendor/tailwind.js"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+
+  <script defer src="assets/vendor/supabase.js"></script>
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/supabase-client.js"></script>
+  <script defer src="data/content.js"></script>
+  <script defer src="assets/js/content-store.js"></script>
+  <script defer src="assets/js/i18n.js"></script>
+  <script defer src="assets/js/site-shell.js"></script>
+  <script defer src="assets/js/avatar-uploader.js"></script>
+  <script defer src="assets/js/home.js"></script>
+</head>
+
+<body id="top"
+  class="bg-surface font-body-default text-body-default text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <div class="h-16 max-w-7xl mx-auto px-margin lg:px-margin-desktop flex items-center justify-between gap-gutter">
+      <div class="flex items-center gap-space-md">
+        <a class="flex items-center gap-space-sm group" href="#top">
+          <span id="brand-name"
+            class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-tight group-hover:text-primary transition-colors">张
+            晓 斌</span>
+          <span id="brand-en"
+            class="font-label-code text-label-code text-on-surface-variant font-medium"
+            data-i18n="brand.tag">/ 2026 作品集</span>
+        </a>
+        <span id="brand-badge"
+          class="hidden xl:inline-block font-label-caps text-label-caps uppercase px-space-xs py-0.5 bg-surface-container text-on-surface-variant rounded-DEFAULT"
+          data-i18n="brand.badge">电商数据分析</span>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-space-sm" aria-label="页面章节">
+        <a class="px-space-sm py-1 font-label-code text-label-code uppercase tracking-wider text-on-surface-variant hover:text-on-surface rounded-DEFAULT transition-colors"
+          data-section-link href="#projects" data-i18n="nav.projects">项目</a>
+        <a class="px-space-sm py-1 font-label-code text-label-code uppercase tracking-wider text-on-surface-variant hover:text-on-surface rounded-DEFAULT transition-colors"
+          data-section-link href="#skills" data-i18n="nav.skills">技能</a>
+        <a class="px-space-sm py-1 font-label-code text-label-code uppercase tracking-wider text-on-surface-variant hover:text-on-surface rounded-DEFAULT transition-colors"
+          data-section-link href="#experience" data-i18n="nav.experience">经历</a>
+        <a class="px-space-sm py-1 font-label-code text-label-code uppercase tracking-wider text-on-surface-variant hover:text-on-surface rounded-DEFAULT transition-colors"
+          data-section-link href="#contact" data-i18n="nav.contact">联系</a>
+      </nav>
+
+      <div class="flex items-center gap-space-sm">
+        <button type="button" data-lang-toggle
+          class="px-space-sm py-1 font-label-code text-label-code text-on-surface-variant hover:text-primary border border-outline-variant rounded-DEFAULT transition-colors"
+          aria-label="Switch to English">EN</button>
+        <a id="resume-link"
+          class="inline-flex items-center gap-space-xs px-space-sm py-1.5 font-label-code text-label-code text-on-surface hover:text-primary transition-colors"
+          href="#" title="下载简历" data-i18n-title="nav.resumeTitle">
+          <span class="font-medium" data-i18n="nav.resume">简历</span>
+          <span class="material-symbols-outlined text-[16px] text-primary">arrow_outward</span>
+        </a>
+        <a data-admin-link
+          class="editable-only inline-flex items-center justify-center p-2 rounded-DEFAULT bg-surface-container-high hover:bg-primary-container hover:text-on-primary transition-colors text-on-surface-variant"
+          href="admin.html" title="管理后台（仅本人可见）">
+          <span class="material-symbols-outlined text-[18px]">edit_document</span>
+          <span class="sr-only" data-i18n="nav.adminAria">管理后台</span>
+        </a>
+        <a class="avatar-trigger block" href="#top" data-avatar-host aria-label="查看头像大图">
+          <img id="nav-avatar" src="assets/img/avatar-placeholder.svg" class="w-8 h-8 rounded-full object-cover border border-outline-variant ml-space-xs bg-surface-container"
+            alt="张晓斌头像" width="32" height="32" />
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="w-full pt-16 bg-surface">
+    <div class="flex flex-col w-full">
+      <div class="max-w-7xl mx-auto w-full px-margin lg:px-margin-desktop py-space-xl space-y-16">
+
+        <!-- ============ HERO ============ -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter lg:gap-gutter-desktop items-start">
+          <div class="lg:col-span-8 flex flex-col space-y-space-lg">
+            <div class="relative inline-block">
+              <h1 id="hero-name"
+                class="font-display-hero text-display-hero-mobile md:text-display-hero text-on-surface uppercase tracking-tight select-none">
+                张晓斌
+              </h1>
+              <div id="hero-availability"
+                class="hero-availability absolute -top-3 left-44 items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary/10 text-primary font-label-code text-label-code border border-primary/20 backdrop-blur-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                <span id="hero-availability-text">2026 可到岗</span>
+              </div>
+            </div>
+
+            <div class="relative pl-space-md border-l-4 border-primary">
+              <p id="hero-slogan"
+                class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface leading-tight font-bold tracking-tight">
+              </p>
+            </div>
+
+            <div id="hero-points"
+              class="flex flex-wrap items-center gap-space-md pt-space-xs font-label-code text-label-code text-on-surface-variant">
+            </div>
+          </div>
+
+          <!-- 微博风格头像身份卡 -->
+          <div
+            class="lg:col-span-4 flex flex-col gap-space-md bg-surface-container-low p-space-md lg:p-space-lg rounded-lg border border-outline-variant/40 shadow-sm relative avatar-card hover:border-primary/40 transition-all duration-300">
+            <div class="flex items-center gap-4">
+              <div class="relative w-16 h-16 shrink-0">
+                <div class="avatar-halo"></div>
+                <div
+                  class="avatar-trigger relative w-16 h-16 rounded-full bg-surface-container-lowest p-0.5 overflow-hidden border border-outline-variant"
+                  data-avatar-host>
+                  <img id="hero-avatar" class="w-full h-full object-cover rounded-full bg-surface-container"
+                    alt="张晓斌头像" width="64" height="64" />
+                  <div
+                    class="avatar-overlay absolute inset-0 bg-inverse-surface/60 flex flex-col items-center justify-center gap-0.5 rounded-full">
+                    <span class="material-symbols-outlined text-surface text-[20px]">photo_camera</span>
+                    <span class="avatar-overlay-label" data-i18n="avatar.change">更换头像</span>
+                  </div>
+                </div>
+                <span id="status-dot"
+                  class="avatar-status-dot absolute bottom-0 right-0 w-4 h-4 bg-emerald-500 border-2 border-surface-container-lowest rounded-full"></span>
+              </div>
+
+              <div class="flex flex-col">
+                <div class="flex items-center gap-1.5">
+                  <span id="identity-role"
+                    class="font-headline-sm text-headline-sm font-bold text-on-surface">电商数据分析师</span>
+                  <span class="material-symbols-outlined text-[18px] text-primary"
+                    title="已实名认证与脱敏认证" data-i18n-title="section.verified">verified</span>
+                </div>
+                <div class="font-label-code text-label-code text-on-surface-variant flex items-center gap-2 mt-0.5">
+                  <span id="identity-meta">泉州 · 2002.04</span>
+                  <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  <span id="status-label" class="text-emerald-700 font-semibold">随时可到岗</span>
+                </div>
+              </div>
+            </div>
+
+            <input id="avatar-input" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+            <div class="h-px w-full bg-outline-variant/50"></div>
+
+            <div class="space-y-2.5 font-label-code text-label-code">
+              <a id="contact-email"
+                class="flex items-center justify-between p-2 rounded-DEFAULT bg-surface-container hover:bg-primary-container hover:text-on-primary transition-colors group/link text-primary font-semibold"
+                href="#">
+                <span class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[18px]">mail</span>
+                  <span data-email-text>168334324@qq.com</span>
+                </span>
+                <span
+                  class="material-symbols-outlined text-[16px] group-hover/link:translate-x-0.5 transition-transform">arrow_forward</span>
+              </a>
+              <a id="contact-phone"
+                class="flex items-center justify-between p-2 rounded-DEFAULT bg-surface-container hover:bg-surface-container-high transition-colors text-on-surface"
+                href="#">
+                <span class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-primary">call</span>
+                  <span data-phone-text>181 6093 1321</span>
+                </span>
+                <span class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                  data-i18n="contact.tel">电话</span>
+              </a>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <a data-admin-link data-edit-entry
+                class="editable-only text-left font-label-caps text-label-caps text-primary hover:underline items-center gap-1"
+                href="admin.html">
+                <span class="material-symbols-outlined text-[14px]">tune</span>
+                <span data-i18n="cms.manage">管理与更新档案</span>
+              </a>
+              <span class="font-label-code text-[10px] text-outline" id="footer-version">v3.0-PROD</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ KPI ============ -->
+        <section id="kpi-row"
+          class="grid grid-cols-2 lg:grid-cols-4 gap-0 border-y border-outline-variant bg-surface-container-lowest"
+          aria-label="关键量化指标">
+        </section>
+
+        <!-- ============ 01 项目 ============ -->
+        <section class="space-y-6 pt-4 reveal" id="projects">
+          <div class="flex items-end justify-between border-b border-on-surface pb-3">
+            <div class="flex items-baseline gap-3">
+              <span class="font-label-code text-headline-sm font-bold text-primary">01</span>
+              <h2
+                class="font-headline-md text-headline-md font-bold text-on-surface uppercase tracking-tight"
+                data-i18n="section.projects">项目案例</h2>
+            </div>
+            <div class="flex items-center gap-4">
+              <span class="hidden sm:inline-block font-label-code text-label-code text-on-surface-variant"
+                data-i18n="section.projectsHint">点击项目进入完整推导过程与执行方案</span>
+              <a data-admin-link
+                class="editable-only items-center gap-1 font-label-code text-label-code px-3 py-1 bg-surface-container-high hover:bg-primary-container hover:text-on-primary rounded transition-all text-on-surface"
+                href="admin.html#projects">
+                <span class="material-symbols-outlined text-[16px]">add_circle</span>
+                <span data-i18n="section.addProject">添加新案例</span>
+              </a>
+            </div>
+          </div>
+
+          <div id="projects-list" class="divide-y divide-outline-variant"></div>
+
+          <a data-admin-link
+            class="editable-only is-flex border border-dashed border-outline-variant hover:border-primary p-6 rounded-lg items-center justify-between cursor-pointer group bg-surface-container-lowest hover:bg-surface-container-low transition-all"
+            href="admin.html#projects">
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded bg-primary/10 text-primary flex items-center justify-center group-hover:scale-105 transition-transform">
+                <span class="material-symbols-outlined text-[22px]">note_add</span>
+              </div>
+              <div>
+                <div
+                  class="font-headline-sm text-headline-sm font-bold text-on-surface group-hover:text-primary transition-colors"
+                  data-i18n="card.addTitle">
+                  + 添加新的商业数据分析项目</div>
+                <div class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="card.addDesc">
+                  支持一键新增 SQL 指标项目、Python 算法模型或 Power BI 看板成果</div>
+              </div>
+            </div>
+            <span
+              class="font-label-code text-label-code px-3 py-1.5 rounded bg-surface-container group-hover:bg-primary group-hover:text-on-primary transition-colors"
+              data-i18n="card.addAction">
+              新增案例
+            </span>
+          </a>
+        </section>
+
+        <!-- ============ 02 技能 ============ -->
+        <section class="space-y-6 pt-4 reveal" id="skills">
+          <div class="flex items-end justify-between border-b border-on-surface pb-3">
+            <div class="flex items-baseline gap-3">
+              <span class="font-label-code text-headline-sm font-bold text-primary">02</span>
+              <h2
+                class="font-headline-md text-headline-md font-bold text-on-surface uppercase tracking-tight"
+                data-i18n="section.skills">技能矩阵</h2>
+            </div>
+            <div class="flex items-center gap-4">
+              <span id="skills-caption" class="font-label-code text-label-code text-on-surface-variant">四大核心能力象限</span>
+              <a data-admin-link
+                class="editable-only items-center gap-1 font-label-code text-label-code text-primary hover:underline"
+                href="admin.html#skills">
+                <span class="material-symbols-outlined text-[15px]">edit</span>
+                <span data-i18n="cms.skills">管理技能点</span>
+              </a>
+            </div>
+          </div>
+          <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </section>
+
+        <!-- ============ 03 履历 ============ -->
+        <section class="space-y-6 pt-4 reveal" id="experience">
+          <div class="flex items-end justify-between border-b border-on-surface pb-3">
+            <div class="flex items-baseline gap-3">
+              <span class="font-label-code text-headline-sm font-bold text-primary">03</span>
+              <h2
+                class="font-headline-md text-headline-md font-bold text-on-surface uppercase tracking-tight"
+                data-i18n="section.experience">工作经历</h2>
+            </div>
+            <div class="flex items-center gap-4">
+              <span id="experience-caption"
+                class="font-label-code text-label-code text-on-surface-variant">2024.03 — 2026.08 履历历程</span>
+              <a data-admin-link
+                class="editable-only items-center gap-1 font-label-code text-label-code px-3 py-1 bg-surface-container-high hover:bg-primary-container hover:text-on-primary rounded transition-all text-on-surface"
+                href="admin.html#experience">
+                <span class="material-symbols-outlined text-[16px]">post_add</span>
+                <span data-i18n="cms.experience">添加工作履历</span>
+              </a>
+            </div>
+          </div>
+          <div id="experience-list" class="divide-y divide-outline-variant border-y border-outline-variant"></div>
+        </section>
+
+        <!-- ============ 04 教育 / 联系 ============ -->
+        <section class="space-y-6 pt-4 reveal" id="contact">
+          <div class="flex items-end justify-between border-b border-on-surface pb-3">
+            <div class="flex items-baseline gap-3">
+              <span class="font-label-code text-headline-sm font-bold text-primary">04</span>
+              <h2
+                class="font-headline-md text-headline-md font-bold text-on-surface uppercase tracking-tight"
+                data-i18n="section.education">教育背景</h2>
+            </div>
+            <span class="font-label-code text-label-code text-on-surface-variant"
+              data-i18n="section.contactHint">随 时 可 聊</span>
+          </div>
+          <div
+            class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center p-6 bg-surface-container-low rounded-lg border border-outline-variant/50">
+            <div class="md:col-span-6 space-y-1">
+              <h3 id="edu-school" class="font-headline-md text-headline-md font-bold text-on-surface">泉州职业技术大学</h3>
+              <p id="edu-major" class="font-body-default text-body-default text-on-surface-variant">软件工程（本科） · 2020.09 —
+                2024.06</p>
+            </div>
+            <div class="md:col-span-6 flex flex-col md:items-end justify-center">
+              <a id="edu-email" class="font-headline-md text-headline-md font-bold text-primary hover:underline"
+                href="mailto:168334324@qq.com">168334324@qq.com</a>
+              <span id="edu-meta" class="font-label-code text-label-code text-on-surface-variant mt-1">181 6093 1321 ·
+                泉州市 · 可远程 / 可到岗</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============ CTA ============ -->
+      <section class="w-full bg-primary text-on-primary py-16 px-margin lg:px-margin-desktop mt-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-end justify-between gap-8">
+          <div class="space-y-4 max-w-3xl">
+            <div id="cta-kicker"
+              class="font-label-code text-label-code uppercase tracking-widest text-on-primary-container">
+              BUSINESS CONVERSATION / 2026 INQUIRY
+            </div>
+            <h2 id="cta-title"
+              class="font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold leading-tight">
+              你手上也有一组「说不清为什么」的数字？
+            </h2>
+            <p id="cta-desc" class="font-body-lead text-body-lead text-on-primary-container max-w-2xl">
+              无论是投放 ROI 倒挂、AOV 虚假上升，还是高流失率的漏斗归因，欢迎直接发邮件或电话交流，我们用数据与逻辑解决它。
+            </p>
+          </div>
+          <div class="flex flex-col items-start md:items-end gap-3 shrink-0">
+            <a id="cta-email"
+              class="font-headline-md text-headline-md font-bold underline decoration-2 underline-offset-8 hover:text-on-primary-container transition-colors"
+              href="mailto:168334324@qq.com">168334324@qq.com</a>
+            <div id="cta-meta"
+              class="font-label-code text-label-code text-on-primary-container flex items-center gap-2">
+              <span>泉州</span><span>·</span><span>2002.04</span><span>·</span><span>电商数据分析师</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="w-full bg-surface-container-lowest mt-space-xl">
+        <div class="max-w-7xl mx-auto px-margin lg:px-margin-desktop py-space-xl">
+          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter">
+            <div class="space-y-space-xs">
+              <div class="flex items-center gap-space-sm">
+                <span id="footer-name" class="font-headline-sm text-headline-sm uppercase text-on-surface">张 晓 斌</span>
+                <span class="font-label-code text-label-code text-on-surface-variant">© <span id="footer-year">2026</span>
+                  <span data-i18n="footer.rights">版权所有</span></span>
+              </div>
+              <p id="footer-note" class="font-body-sm text-body-sm text-on-surface-variant max-w-2xl"></p>
+            </div>
+            <div class="flex items-center gap-space-md">
+              <a class="inline-flex items-center gap-space-xs font-label-code text-label-code text-outline hover:text-primary transition-colors"
+                href="admin.html" rel="nofollow">
+                <span data-i18n="footer.admin">管理入口</span>
+              </a>
+              <a class="inline-flex items-center gap-space-xs font-label-code text-label-code text-on-surface-variant hover:text-primary transition-colors"
+                href="#top">
+                <span class="material-symbols-outlined text-[16px]">north</span>
+                <span data-i18n="footer.backToTop">返回顶部</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <noscript>
+    <div class="p-6 text-center font-body-default">本站需要启用 JavaScript 才能展示最新内容。</div>
+  </noscript>
+</body>
+
+</html>

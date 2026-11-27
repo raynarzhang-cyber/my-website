@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><title>ZXB Core CMS - 电商数据作品集管理控制台</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&family=Space+Grotesk:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"surface-tint":"#2151da","primary":"#0037b0","on-secondary-fixed":"#00174b","tertiary-fixed-dim":"#bec6e0","on-tertiary-fixed-variant":"#3f465c","error-container":"#ffdad6","tertiary-fixed":"#dae2fd","inverse-primary":"#b7c4ff","inverse-surface":"#313030","surface-dim":"#dcd9d9","primary-container":"#1d4ed8","on-secondary":"#ffffff","tertiary-container":"#545c72","secondary":"#0051d5","outline":"#747686","secondary-fixed":"#dbe1ff","on-primary-container":"#cad3ff","secondary-fixed-dim":"#b4c5ff","surface-container-high":"#ebe7e7","on-secondary-fixed-variant":"#003ea8","outline-variant":"#c4c5d7","on-tertiary-fixed":"#131b2e","surface-variant":"#e5e2e1","on-primary-fixed":"#001551","on-tertiary-container":"#cdd5ef","primary-fixed-dim":"#b7c4ff","on-primary":"#ffffff","surface-container-low":"#f6f3f2","secondary-container":"#316bf3","on-surface-variant":"#434655","error":"#ba1a1a","surface-container-lowest":"#ffffff","surface-bright":"#fcf8f8","on-secondary-container":"#fefcff","inverse-on-surface":"#f3f0ef","on-tertiary":"#ffffff","surface-container-highest":"#e5e2e1","on-primary-fixed-variant":"#0039b5","on-background":"#1c1b1b","background":"#fcf8f8","primary-fixed":"#dce1ff","tertiary":"#3d445a","surface-container":"#f0edec","on-error":"#ffffff","surface":"#fcf8f8","on-error-container":"#93000a","on-surface":"#1c1b1b"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xs":"0.25rem","space-md":"1rem","gutter":"1.5rem","space-lg":"1.75rem","margin":"1.25rem","margin-desktop":"4rem","space-sm":"0.5rem","gutter-desktop":"2.5rem","space-xl":"3rem"},"fontFamily":{"metric-stat":["Space Grotesk"],"headline-md":["Space Grotesk"],"body-default":["Inter"],"headline-lg-mobile":["Space Grotesk"],"headline-lg":["Space Grotesk"],"body-sm":["Inter"],"label-code":["JetBrains Mono"],"display-hero":["Space Grotesk"],"label-caps":["JetBrains Mono"],"display-hero-mobile":["Space Grotesk"],"body-lead":["Inter"],"metric-stat-mobile":["Space Grotesk"],"headline-sm":["Space Grotesk"]},"fontSize":{"metric-stat":["56px",{"lineHeight":"60px","letterSpacing":"-0.025em","fontWeight":"700"}],"headline-md":["22px",{"lineHeight":"30px","letterSpacing":"-0.01em","fontWeight":"700"}],"body-default":["15px",{"lineHeight":"26px","fontWeight":"400"}],"headline-lg-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.015em","fontWeight":"700"}],"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"label-code":["12px",{"lineHeight":"16px","letterSpacing":"0.05em","fontWeight":"500"}],"display-hero":["72px",{"lineHeight":"80px","letterSpacing":"-0.03em","fontWeight":"800"}],"label-caps":["11px",{"lineHeight":"14px","letterSpacing":"0.08em","fontWeight":"600"}],"display-hero-mobile":["44px",{"lineHeight":"50px","letterSpacing":"-0.02em","fontWeight":"800"}],"body-lead":["18px",{"lineHeight":"30px","fontWeight":"400"}],"metric-stat-mobile":["40px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-sm":["18px",{"lineHeight":"26px","fontWeight":"700"}]}}}};</script></head><body class="bg-surface font-body-default text-body-default text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col justify-between p-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="space-y-space-lg"><div class="flex items-center gap-space-sm px-space-xs"><span class="font-headline-sm text-headline-sm uppercase text-on-surface">ZXB CORE</span><span class="font-label-code text-label-code text-primary bg-primary-fixed px-space-xs py-0.5 rounded-DEFAULT font-semibold">CMS</span></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-bold"><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-2 rounded-DEFAULT transition-colors bg-primary-container text-on-primary font-bold" data-path="data-management" href="#"><span class="material-symbols-outlined text-[20px]">dataset</span><span>项目与指标管理</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-code text-label-code transition-colors" data-path="project-editor" href="#"><span class="material-symbols-outlined text-[20px]">add_circle</span><span>快捷新增案例</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-code text-label-code transition-colors" data-path="profile-editor" href="#"><span class="material-symbols-outlined text-[20px]">badge</span><span>履历与技能设置</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-code text-label-code transition-colors" data-path="portfolio-overview" href="#"><span class="material-symbols-outlined text-[20px]">arrow_back</span><span>返回公开主页</span></a></nav></div><div class="p-space-sm bg-surface-container rounded-DEFAULT space-y-space-xs"><span class="font-label-caps text-label-caps text-on-surface-variant uppercase block">System Status</span><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-primary"></span><span class="font-label-code text-label-code text-on-surface font-medium">Online / V2.6 Production</span></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-sm"><span class="font-label-code text-label-code text-on-surface-variant">CONSOLE /</span><span class="font-label-code text-label-code text-on-surface font-medium">ELECTRICAL MANAGEMENT</span></div><div class="flex items-center gap-space-md"><a class="inline-flex items-center gap-space-xs px-space-sm py-1.5 rounded-DEFAULT bg-primary text-on-primary font-label-code text-label-code hover:bg-primary-container transition-colors" data-path="project-editor" href="#"><span class="material-symbols-outlined text-[16px]">add</span><span>新增项目</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- Top Command Action Bar -->
+<div class="px-margin md:px-margin-desktop py-space-md bg-surface-container-lowest shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-space-xs mb-1">
+<span class="font-label-caps text-label-caps text-primary uppercase bg-primary-fixed px-space-xs py-0.5 rounded-DEFAULT">Career Data Core</span>
+<span class="font-label-code text-label-code text-on-surface-variant">/ PROD-INSTANCE #049</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">履历与作品集管理中心</h1>
+<p class="font-body-default text-body-default text-on-surface-variant mt-0.5">随着职业发展，随时追加新项目、新增工作履历与技能认证，永久伴随职业生涯</p>
+</div>
+<!-- Global Operations -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="inline-flex items-center gap-space-xs px-space-sm py-2 rounded-DEFAULT bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-code text-label-code shadow-sm" id="importBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">file_upload</span>
+<span>导入备份 JSON</span>
+</button>
+<input accept=".json" class="hidden" id="importInput" type="file"/>
+<button class="inline-flex items-center gap-space-xs px-space-sm py-2 rounded-DEFAULT bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-code text-label-code shadow-sm" id="exportBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>导出备份 JSON</span>
+</button>
+<a class="inline-flex items-center gap-space-xs px-space-sm py-2 rounded-DEFAULT bg-surface-container-high text-on-surface hover:bg-surface-dim transition-colors font-label-code text-label-code shadow-sm" data-path="portfolio-overview" href="#">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+<span>前台实时预览</span>
+</a>
+<button class="inline-flex items-center gap-space-xs px-space-md py-2 rounded-DEFAULT bg-primary text-on-primary hover:bg-primary-container transition-colors font-label-code text-label-code shadow-md" id="globalSaveBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">cloud_done</span>
+<span>保存所有更改 (Publish)</span>
+</button>
+</div>
+</div>
+<!-- Notification Banner -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-space-sm px-space-md py-space-sm rounded-DEFAULT bg-inverse-surface text-inverse-on-surface shadow-xl" id="saveToast">
+<span class="material-symbols-outlined text-inverse-primary text-[20px]">check_circle</span>
+<span class="font-label-code text-label-code font-medium" id="toastMessage">更改已成功保存至本地持久化数据库</span>
+</div>
+<!-- Quick Health & Analytics Banner -->
+<div class="px-margin md:px-margin-desktop py-space-sm bg-surface-container-low">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-md">
+<div class="p-space-sm bg-surface-container-lowest rounded-DEFAULT shadow-sm flex items-center justify-between">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block uppercase">项目案例总数</span>
+<span class="font-headline-md text-headline-md text-primary" id="metricProjectCount">3 个精选项目</span>
+</div>
+<span class="material-symbols-outlined text-primary/40 text-[28px]">folder_special</span>
+</div>
+<div class="p-space-sm bg-surface-container-lowest rounded-DEFAULT shadow-sm flex items-center justify-between">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block uppercase">累计职场履历</span>
+<span class="font-headline-md text-headline-md text-on-surface" id="metricExpCount">2 段商业经历</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/40 text-[28px]">timeline</span>
+</div>
+<div class="p-space-sm bg-surface-container-lowest rounded-DEFAULT shadow-sm flex items-center justify-between">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block uppercase">沉淀硬核技能</span>
+<span class="font-headline-md text-headline-md text-secondary" id="metricSkillCount">12 项核心栈</span>
+</div>
+<span class="material-symbols-outlined text-secondary/40 text-[28px]">psychology</span>
+</div>
+<div class="p-space-sm bg-surface-container-lowest rounded-DEFAULT shadow-sm flex items-center justify-between">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block uppercase">存储与备份完整度</span>
+<span class="font-headline-md text-headline-md text-on-surface">100% 同步</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[28px]">verified</span>
+</div>
+</div>
+</div>
+<!-- Tabbed Controller -->
+<div class="px-margin md:px-margin-desktop pt-space-lg">
+<div class="flex items-center gap-space-xs bg-surface-container-low p-1 rounded-DEFAULT max-w-fit shadow-sm">
+<button class="cms-tab-btn active px-space-md py-2 rounded-DEFAULT font-label-code text-label-code font-semibold transition-all bg-surface-container-lowest text-primary shadow-sm" data-tab="tab-profile">
+        01 / 基本信息维护
+      </button>
+<button class="cms-tab-btn px-space-md py-2 rounded-DEFAULT font-label-code text-label-code text-on-surface-variant hover:text-on-surface transition-all" data-tab="tab-projects">
+        02 / 项目经历管理 (Projects)
+      </button>
+<button class="cms-tab-btn px-space-md py-2 rounded-DEFAULT font-label-code text-label-code text-on-surface-variant hover:text-on-surface transition-all" data-tab="tab-experience">
+        03 / 工作经历时间轴 (Experience)
+      </button>
+<button class="cms-tab-btn px-space-md py-2 rounded-DEFAULT font-label-code text-label-code text-on-surface-variant hover:text-on-surface transition-all" data-tab="tab-skills">
+        04 / 技能与证书库 (Skills)
+      </button>
+</div>
+</div>
+<!-- Tab Contents Area -->
+<div class="px-margin md:px-margin-desktop py-space-lg">
+<!-- ==================== TAB 1: PROFILE ==================== -->
+<section class="cms-tab-panel flex flex-col gap-space-lg" id="tab-profile">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Left: Basic Inputs (8 Cols) -->
+<div class="lg:col-span-8 bg-surface-container-lowest p-space-lg rounded-DEFAULT shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<div>
+<span class="font-label-caps text-label-caps text-primary uppercase">Core Identity</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">分析师基本信息 & 职业宣言</h2>
+</div>
+<span class="font-label-code text-label-code text-on-surface-variant">最后保存: 刚刚</span>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-space-md" id="profileForm">
+<div>
+<label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">候选人全名 (Full Name)</label>
+<input class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low text-on-surface font-body-default text-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="profName" type="text" value="张晓斌"/>
+</div>
+<div>
+<label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">当前求职意向 (Target Role)</label>
+<input class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low text-on-surface font-body-default text-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="profRole" type="text" value="资深电商数据分析师 / 业务策略分析专家"/>
+</div>
+<div>
+<label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">联络电话 (Mobile / WeChat)</label>
+<input class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low text-on-surface font-body-default text-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="profPhone" type="text" value="+86 138-0000-8888"/>
+</div>
+<div>
+<label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">电子邮箱 (Work Email)</label>
+<input class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low text-on-surface font-body-default text-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="profEmail" type="email" value="zhangxiaobin.analytics@domain.com"/>
+</div>
+<div>
+<label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">期望工作地 / 现居地 (Location)</label>
+<input class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low text-on-surface font-body-default text-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="profLocation" type="text" value="中国 · 杭州 / 上海 (接受远程或混合办公)"/>
+</div>
+<div>
+<label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">求职状态 (Availability)</label>
+<select class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low text-on-surface font-body-default text-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="profStatus">
+<option value="ready">随时可到岗 (Immediate)</option>
+<option value="month">1个月内到岗 (1 Month Notice)</option>
+<option value="observing">在职看机会 (Open to Opportunities)</option>
+</select>
+</div>
+<div class="md:col-span-2">
+<label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">首页核心价值宣言 (Manifesto / Value Proposition)</label>
+<textarea class="w-full p-space-sm rounded-DEFAULT bg-surface-container-low text-on-surface font-body-default text-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="profMotto" rows="3">用严格的经验主义与统计模型，穿透电商GMV表层波动，锁定高LTV人群与供应链履约拐点，驱动确定性商业增长。</textarea>
+<p class="font-label-code text-label-code text-on-surface-variant mt-1">此内容将作为个人品牌大字 Slogan 呈现于前台首屏 Hero 区域。</p>
+</div>
+</form>
+</div>
+<!-- Right: Avatar & Media Management (4 Cols) -->
+<div class="lg:col-span-4 flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest p-space-lg rounded-DEFAULT shadow-sm flex flex-col gap-space-md">
+<div>
+<span class="font-label-caps text-label-caps text-secondary uppercase">Visual Identity</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">头像风格与动态预览</h3>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="relative w-24 h-24 rounded-full overflow-hidden bg-surface-container shadow-md group">
+<img class="w-full h-full object-cover" data-alt="Portrait photo of a confident male Chinese e-commerce data analyst in high-end minimalist business-casual attire, illuminated by crisp neutral studio lighting with cool cobalt shadows, clean architectural background, conveying analytical precision." id="avatarPreview" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1iV0gFJnkJMIb7FxxwsXR2zsNPV1wIgCR67AKNsTUyLqxVoGKXkOeXgATkXlSS7LiIbuInvT7QWqFY-Kf3dCezZdnnqUymwrIbSiCsJx3NgFVVY5jdj0EVN81d0U_Pk2oVgb341a_7ecCjLsEDU9TsTXt3SbJ66arFWqAMOaFt8hxXAWcLdMx_K-2kFV0dfUgAtY3odXgzjFfKYV4rq0qezMJwNpk_xJa_0CMMEI"/>
+<div class="absolute inset-0 bg-inverse-surface/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity cursor-pointer" onclick="document.getElementById('avatarFileInput').click()">
+<span class="material-symbols-outlined text-surface text-[24px]">photo_camera</span>
+</div>
+</div>
+<div class="flex-1 space-y-1">
+<span class="font-label-code text-label-code text-on-surface font-semibold block">张晓斌 (Senior Analyst)</span>
+<span class="font-label-code text-label-code text-primary block">2400 x 2400 · WebP / PNG</span>
+<button class="text-primary hover:text-primary-container font-label-code text-label-code underline" onclick="document.getElementById('avatarFileInput').click()" type="button">上传新肖像照</button>
+<input accept="image/*" class="hidden" id="avatarFileInput" type="file"/>
+</div>
+</div>
+<div class="space-y-space-xs pt-space-xs">
+<label class="block font-label-code text-label-code text-on-surface-variant uppercase">头像边框动效预设</label>
+<div class="grid grid-cols-3 gap-space-xs">
+<button class="p-2 rounded-DEFAULT bg-primary-fixed text-primary font-label-code text-label-code text-center font-medium shadow-sm" type="button">极简无框</button>
+<button class="p-2 rounded-DEFAULT bg-surface-container text-on-surface-variant font-label-code text-label-code text-center hover:bg-surface-container-high transition-colors" type="button">钴蓝光晕</button>
+<button class="p-2 rounded-DEFAULT bg-surface-container text-on-surface-variant font-label-code text-label-code text-center hover:bg-surface-container-high transition-colors" type="button">瑞士刻度标</button>
+</div>
+</div>
+<!-- Insight Callout Box -->
+<div class="p-space-sm bg-surface-container-low rounded-DEFAULT border-l-4 border-l-primary flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">verified_user</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">所有更新即刻存入本地数据驱动层，即使跨年升级浏览器，只需导入一份备份即可恢复全盘档案。</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== TAB 2: PROJECTS ==================== -->
+<section class="cms-tab-panel hidden flex flex-col gap-space-lg" id="tab-projects">
+<!-- Existing Cases List -->
+<div class="bg-surface-container-lowest p-space-lg rounded-DEFAULT shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div>
+<span class="font-label-caps text-label-caps text-primary uppercase">Current Portfolio Roster</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">已有商业实战项目案例 (拖拽与状态管理)</h2>
+</div>
+<a class="inline-flex items-center gap-space-xs px-space-sm py-2 rounded-DEFAULT bg-primary text-on-primary font-label-code text-label-code hover:bg-primary-container transition-colors shadow-sm" href="#newProjectAnchor">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>定位到新增案例表单</span>
+</a>
+</div>
+<!-- Cases Container -->
+<div class="flex flex-col gap-space-sm" id="projectsListContainer">
+<!-- Item 01 -->
+<div class="project-card p-space-md bg-surface-container-low rounded-DEFAULT shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-space-md transition-all hover:bg-surface-container">
+<div class="flex items-start gap-space-md">
+<span class="cursor-move material-symbols-outlined text-outline-variant hover:text-on-surface py-1">drag_indicator</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">01</span>
+<div>
+<div class="flex items-center gap-space-xs flex-wrap">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">全链路 GMV 波动与类目归因看板</h3>
+<span class="font-label-code text-label-code px-2 py-0.5 rounded-DEFAULT bg-primary-fixed text-primary font-medium">线上已发布</span>
+<span class="font-label-code text-label-code text-on-surface-variant">2023.03 - 2023.08</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">通过加权 Shapley 指数将 3000万 GMV 波动精准拆解至流量、转化率及件单价三大因子。</p>
+<div class="flex items-center gap-space-xs mt-2 flex-wrap">
+<span class="font-label-code text-label-code bg-surface-container-highest px-2 py-0.5 rounded-DEFAULT text-on-surface">PowerBI</span>
+<span class="font-label-code text-label-code bg-surface-container-highest px-2 py-0.5 rounded-DEFAULT text-on-surface">ClickHouse</span>
+<span class="font-label-code text-label-code bg-surface-container-highest px-2 py-0.5 rounded-DEFAULT text-on-surface">因果推断</span>
+<span class="font-label-code text-label-code text-primary font-bold ml-2">+14.2% 决策响应时效提升</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs self-end md:self-center">
+<button class="p-2 rounded-DEFAULT bg-surface-container-highest text-on-surface hover:text-primary transition-colors" title="编辑项目" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-2 rounded-DEFAULT bg-surface-container-highest text-on-surface hover:text-secondary transition-colors" title="在前台隐藏此项目" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility_off</span>
+</button>
+<button class="p-2 rounded-DEFAULT bg-surface-container-highest text-error hover:bg-error-container transition-colors" title="删除项目" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Item 02 -->
+<div class="project-card p-space-md bg-surface-container-low rounded-DEFAULT shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-space-md transition-all hover:bg-surface-container">
+<div class="flex items-start gap-space-md">
+<span class="cursor-move material-symbols-outlined text-outline-variant hover:text-on-surface py-1">drag_indicator</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">02</span>
+<div>
+<div class="flex items-center gap-space-xs flex-wrap">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">免邮补贴门槛精细化测算与断点回归分析 (RDD)</h3>
+<span class="font-label-code text-label-code px-2 py-0.5 rounded-DEFAULT bg-primary-fixed text-primary font-medium">线上已发布</span>
+<span class="font-label-code text-label-code text-on-surface-variant">2023.09 - 2024.01</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">评估客单价 79元 与 99元 免邮门槛对客单件数与边际履约毛利的弹性拐点。</p>
+<div class="flex items-center gap-space-xs mt-2 flex-wrap">
+<span class="font-label-code text-label-code bg-surface-container-highest px-2 py-0.5 rounded-DEFAULT text-on-surface">Python (Statsmodels)</span>
+<span class="font-label-code text-label-code bg-surface-container-highest px-2 py-0.5 rounded-DEFAULT text-on-surface">RDD</span>
+<span class="font-label-code text-label-code bg-surface-container-highest px-2 py-0.5 rounded-DEFAULT text-on-surface">SQL</span>
+<span class="font-label-code text-label-code text-primary font-bold ml-2">减少 280万 无效补贴损耗</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs self-end md:self-center">
+<button class="p-2 rounded-DEFAULT bg-surface-container-highest text-on-surface hover:text-primary transition-colors" title="编辑项目" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-2 rounded-DEFAULT bg-surface-container-highest text-on-surface hover:text-secondary transition-colors" title="在前台隐藏此项目" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility_off</span>
+</button>
+<button class="p-2 rounded-DEFAULT bg-surface-container-highest text-error hover:bg-error-container transition-colors" title="删除项目" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Item 03 -->
+<div class="project-card p-space-md bg-surface-container-low rounded-DEFAULT shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-space-md transition-all hover:bg-surface-container">
+<div class="flex items-start gap-space-md">
+<span class="cursor-move material-symbols-outlined text-outline-variant hover:text-on-surface py-1">drag_indicator</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">03</span>
+<div>
+<div class="flex items-center gap-space-xs flex-wrap">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">高复购高价值 RFM 分群与生命周期召回策略</h3>
+<span class="font-label-code text-label-code px-2 py-0.5 rounded-DEFAULT bg-primary-fixed text-primary font-medium">线上已发布</span>
+<span class="font-label-code text-label-code text-on-surface-variant">2024.02 - 至今</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">重构活跃沉睡分层算法，对 120万 会员实施分层触达与自动化私域优惠券注入。</p>
+<div class="flex items-center gap-space-xs mt-2 flex-wrap">
+<span class="font-label-code text-label-code bg-surface-container-highest px-2 py-0.5 rounded-DEFAULT text-on-surface">RFM 聚类</span>
+<span class="font-label-code text-label-code bg-surface-container-highest px-2 py-0.5 rounded-DEFAULT text-on-surface">Hive SQL</span>
+<span class="font-label-code text-label-code bg-surface-container-highest px-2 py-0.5 rounded-DEFAULT text-on-surface">Tableau</span>
+<span class="font-label-code text-label-code text-primary font-bold ml-2">90日复购率环比提升 +21.4%</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs self-end md:self-center">
+<button class="p-2 rounded-DEFAULT bg-surface-container-highest text-on-surface hover:text-primary transition-colors" title="编辑项目" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-2 rounded-DEFAULT bg-surface-container-highest text-on-surface hover:text-secondary transition-colors" title="在前台隐藏此项目" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility_off</span>
+</button>
+<button class="p-2 rounded-DEFAULT bg-surface-container-highest text-error hover:bg-error-container transition-colors" title="删除项目" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Add New Project Form Section -->
+<div class="bg-surface-container-lowest p-space-lg rounded-DEFAULT shadow-sm flex flex-col gap-space-md" id="newProjectAnchor">
+<div class="flex items-center gap-space-xs pb-space-xs">
+<span class="p-2 rounded-DEFAULT bg-primary-fixed text-primary">
+<span class="material-symbols-outlined text-[22px]">add_task</span>
+</span>
+<div>
+<span class="font-label-caps text-label-caps text-primary uppercase">New Portfolio Milestone</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">+ 追加新项目案例 (Add New Case)</h2>
+</div>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md" id="newProjectForm">
+<div class="md:col-span-2">
+<label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">项目标题 (Project Title) *</label>
+<input class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low text-on-surface font-body-default text-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="caseTitle" placeholder="例如：大促品类价格弹性测算与秒杀定价优化模型" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">执行周期 (Timeframe)</label>
+<input class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low text-on-surface font-body-default text-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="caseTimeframe" placeholder="2024.03 - 2024.06" type="text"/>
+</div>
+<div>
+<label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">担任角色 (Your Role)</label>
+<input class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low text-on-surface font-body-default text-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="caseRole" placeholder="独立分析负责人 / 资深数据分析师" type="text"/>
+</div>
+<div>
+<label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">使用工具栈 (逗号分隔)</label>
+<input class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low text-on-surface font-body-default text-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="caseTools" placeholder="SQL, Python, PowerBI, 逻辑回归" type="text"/>
+</div>
+<div>
+<label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">核心量化收益 (Key Metric Gain) *</label>
+<input class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low text-on-surface font-body-default text-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="caseGain" placeholder="例：提升毛利额 +120万 或 缩减退款率 -3.2%" required="" type="text"/>
+</div>
+<div class="md:col-span-2 lg:col-span-3">
+<label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">商业背景与业务痛点 (Business Context)</label>
+<textarea class="w-full p-space-sm rounded-DEFAULT bg-surface-container-low text-on-surface font-body-default text-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="caseContext" placeholder="阐述当时面临的业务卡点，如：GMV 虽上涨但毛利大幅萎缩，优惠券滥发导致利润被严重蚕食..." rows="2"></textarea>
+</div>
+<div class="md:col-span-2 lg:col-span-3">
+<label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">详细复盘要点与推导逻辑 (Methodology & Actions)</label>
+<textarea class="w-full p-space-sm rounded-DEFAULT bg-surface-container-low text-on-surface font-body-default text-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="caseMethod" placeholder="1. 搭建特征衍生表提取品类弹性系数；
+2. 建立断点回归检验促销门槛；
+3. 推动运营团队上线分级限额发券策略。" rows="4"></textarea>
+</div>
+<div class="md:col-span-2">
+<label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">线上可访问演示 / 看板链接 (Live Demo URL)</label>
+<input class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low text-on-surface font-body-default text-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="caseUrl" placeholder="https://bi.example.com/report/1082" type="url"/>
+</div>
+<div class="flex items-end">
+<button class="w-full inline-flex items-center justify-center gap-space-xs px-space-md py-2 rounded-DEFAULT bg-primary text-on-primary font-label-code text-label-code font-bold hover:bg-primary-container transition-colors shadow-md" type="submit">
+<span class="material-symbols-outlined text-[18px]">post_add</span>
+<span>确定并追加至项目库</span>
+</button>
+</div>
+</form>
+</div>
+</section>
+<!-- ==================== TAB 3: EXPERIENCE ==================== -->
+<section class="cms-tab-panel hidden flex flex-col gap-space-lg" id="tab-experience">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Existing Timeline (7 Cols) -->
+<div class="lg:col-span-7 bg-surface-container-lowest p-space-lg rounded-DEFAULT shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-caps text-label-caps text-primary uppercase">Career Trajectory</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">已有工作经历时间轴</h2>
+</div>
+<span class="font-label-code text-label-code text-on-surface-variant">共 2 段就职记录</span>
+</div>
+<div class="space-y-space-md relative pl-6 border-l-2 border-l-surface-container-highest" id="experienceTimeline">
+<!-- Exp 01 -->
+<div class="relative group">
+<div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-primary ring-4 ring-surface-container-lowest"></div>
+<div class="p-space-md bg-surface-container-low rounded-DEFAULT shadow-sm flex flex-col gap-space-xs transition-colors hover:bg-surface-container">
+<div class="flex items-start justify-between flex-wrap gap-2">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">杭州某头部跨境电商集团</h3>
+<p class="font-label-code text-label-code text-primary font-semibold">资深商业与运营数据分析师 (Senior Business Analyst)</p>
+</div>
+<span class="font-label-code text-label-code bg-surface-container-highest px-2 py-0.5 rounded-DEFAULT text-on-surface-variant">2022.06 - 至今 (在职)</span>
+</div>
+<ul class="list-disc list-inside font-body-sm text-body-sm text-on-surface-variant space-y-1 mt-2">
+<li>主导千万级美金类目日常运营监控体系搭建，整合 Amazon / TikTok Shop 多源 API 数据流。</li>
+<li>重塑全店促销打法，沉淀动态清仓调价策略，使长尾呆滞库存周转天数减少 19 天。</li>
+<li>主导数仓大促指标宽表规范制定，实现业务端提数时效从 48 小时降至 10 分钟。</li>
+</ul>
+<div class="flex items-center gap-space-xs justify-end mt-2">
+<button class="text-on-surface-variant hover:text-primary font-label-code text-label-code p-1" type="button">编辑</button>
+<button class="text-error hover:opacity-80 font-label-code text-label-code p-1" type="button">删除</button>
+</div>
+</div>
+</div>
+<!-- Exp 02 -->
+<div class="relative group">
+<div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-outline-variant ring-4 ring-surface-container-lowest"></div>
+<div class="p-space-md bg-surface-container-low rounded-DEFAULT shadow-sm flex flex-col gap-space-xs transition-colors hover:bg-surface-container">
+<div class="flex items-start justify-between flex-wrap gap-2">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">上海知名新零售品牌电商部</h3>
+<p class="font-label-code text-label-code text-on-surface-variant font-semibold">电商数据分析师 (E-commerce Data Analyst)</p>
+</div>
+<span class="font-label-code text-label-code bg-surface-container-highest px-2 py-0.5 rounded-DEFAULT text-on-surface-variant">2020.08 - 2022.05</span>
+</div>
+<ul class="list-disc list-inside font-body-sm text-body-sm text-on-surface-variant space-y-1 mt-2">
+<li>负责天猫旗舰店与京东自营店铺流量漏斗模型与竞品价格雷达追踪。</li>
+<li>构建新客首购到次购的 30 天流失预警模型，助推会员私域首单留存率提升 8.6%。</li>
+</ul>
+<div class="flex items-center gap-space-xs justify-end mt-2">
+<button class="text-on-surface-variant hover:text-primary font-label-code text-label-code p-1" type="button">编辑</button>
+<button class="text-error hover:opacity-80 font-label-code text-label-code p-1" type="button">删除</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Add Experience Form (5 Cols) -->
+<div class="lg:col-span-5 bg-surface-container-lowest p-space-lg rounded-DEFAULT shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="p-2 rounded-DEFAULT bg-primary-fixed text-primary">
+<span class="material-symbols-outlined text-[20px]">work_history</span>
+</span>
+<div>
+<span class="font-label-caps text-label-caps text-primary uppercase">Career Progression</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">+ 追加新一段工作履历</h2>
+</div>
+</div>
+<form class="flex flex-col gap-space-sm" id="newExperienceForm">
+<div>
+<label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">企业 / 机构名称 *</label>
+<input class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low text-on-surface font-body-default text-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="expCompany" placeholder="例如：字节跳动 / 拼多多商业化平台" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">职位名称 *</label>
+<input class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low text-on-surface font-body-default text-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="expTitle" placeholder="例如：数据分析主管 / 商业分析高级专家" required="" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div>
+<label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">起始年月</label>
+<input class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low text-on-surface font-body-default text-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="expStart" placeholder="2024.07" type="text"/>
+</div>
+<div>
+<label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">截止年月 (或填至今)</label>
+<input class="w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-low text-on-surface font-body-default text-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="expEnd" placeholder="至今" type="text"/>
+</div>
+</div>
+<div>
+<label class="block font-label-code text-label-code text-on-surface-variant uppercase mb-1">工作亮点与量化业绩说明 (每行一条)</label>
+<textarea class="w-full p-space-sm rounded-DEFAULT bg-surface-container-low text-on-surface font-body-default text-body-default focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="expBulletPoints" placeholder="• 搭建商家分层雷达，使高价值商户流失率减少 12%
+• 牵头自动化日报看板，节省部门 80% 手工制表工时
+• 主导 618 营销漏斗指标拆解与实时复盘" rows="5"></textarea>
+</div>
+<button class="mt-2 w-full inline-flex items-center justify-center gap-space-xs px-space-md py-2.5 rounded-DEFAULT bg-primary text-on-primary font-label-code text-label-code font-bold hover:bg-primary-container transition-colors shadow-md" type="submit">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>保存并追加至履历时间轴</span>
+</button>
+</form>
+</div>
+</div>
+</section>
+<!-- ==================== TAB 4: SKILLS & CERTIFICATIONS ==================== -->
+<section class="cms-tab-panel hidden flex flex-col gap-space-lg" id="tab-skills">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Left: Skills Management (8 Cols) -->
+<div class="lg:col-span-8 bg-surface-container-lowest p-space-lg rounded-DEFAULT shadow-sm flex flex-col gap-space-lg">
+<div>
+<span class="font-label-caps text-label-caps text-primary uppercase">Analytical Arsenal</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">技能与商业分析方法论库</h2>
+<p class="font-body-default text-body-default text-on-surface-variant mt-0.5">随时追加新的分析工具、算法模型、行业证书与数据库专长，保持前台技术雷达同步常新。</p>
+</div>
+<!-- Category 1: Technical Stack -->
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-code text-label-code text-on-surface font-semibold uppercase">1. 硬核数据技术栈 (Technical Stack)</span>
+<span class="font-label-code text-label-code text-primary">6 项已收录</span>
+</div>
+<div class="flex flex-wrap gap-2" id="techSkillChips">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-surface-container-high text-on-surface font-label-code text-label-code shadow-sm">
+<span>SQL (高级窗口函数 / 复杂多表关联)</span>
+<button class="text-on-surface-variant hover:text-error material-symbols-outlined text-[14px]" type="button">close</button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-surface-container-high text-on-surface font-label-code text-label-code shadow-sm">
+<span>Python (Pandas / NumPy / Scikit-learn)</span>
+<button class="text-on-surface-variant hover:text-error material-symbols-outlined text-[14px]" type="button">close</button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-surface-container-high text-on-surface font-label-code text-label-code shadow-sm">
+<span>Power BI & DAX 数据建模</span>
+<button class="text-on-surface-variant hover:text-error material-symbols-outlined text-[14px]" type="button">close</button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-surface-container-high text-on-surface font-label-code text-label-code shadow-sm">
+<span>ClickHouse / StarRocks OLAP引擎</span>
+<button class="text-on-surface-variant hover:text-error material-symbols-outlined text-[14px]" type="button">close</button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-surface-container-high text-on-surface font-label-code text-label-code shadow-sm">
+<span>Git / 定时调度工作流</span>
+<button class="text-on-surface-variant hover:text-error material-symbols-outlined text-[14px]" type="button">close</button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-surface-container-high text-on-surface font-label-code text-label-code shadow-sm">
+<span>Tableau 交互式驾驶舱</span>
+<button class="text-on-surface-variant hover:text-error material-symbols-outlined text-[14px]" type="button">close</button>
+</span>
+</div>
+</div>
+<!-- Category 2: Business & Analytics Methodology -->
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-code text-label-code text-on-surface font-semibold uppercase">2. 商业分析与统计方法论 (Business & Methodology)</span>
+<span class="font-label-code text-label-code text-primary">5 项已收录</span>
+</div>
+<div class="flex flex-wrap gap-2" id="methodSkillChips">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-surface-container text-on-surface font-label-code text-label-code shadow-sm">
+<span>A/B 测试与样本量功效检定</span>
+<button class="text-on-surface-variant hover:text-error material-symbols-outlined text-[14px]" type="button">close</button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-surface-container text-on-surface font-label-code text-label-code shadow-sm">
+<span>RFM 客户价值生命周期聚类</span>
+<button class="text-on-surface-variant hover:text-error material-symbols-outlined text-[14px]" type="button">close</button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-surface-container text-on-surface font-label-code text-label-code shadow-sm">
+<span>断点回归 (RDD) 补贴阈值评估</span>
+<button class="text-on-surface-variant hover:text-error material-symbols-outlined text-[14px]" type="button">close</button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-surface-container text-on-surface font-label-code text-label-code shadow-sm">
+<span>Shapley 值与因果推断波动归因</span>
+<button class="text-on-surface-variant hover:text-error material-symbols-outlined text-[14px]" type="button">close</button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-surface-container text-on-surface font-label-code text-label-code shadow-sm">
+<span>商品关联度 (Apriori 购物篮分析)</span>
+<button class="text-on-surface-variant hover:text-error material-symbols-outlined text-[14px]" type="button">close</button>
+</span>
+</div>
+</div>
+<!-- Add Quick Tag Bar -->
+<div class="p-space-md bg-surface-container-low rounded-DEFAULT flex flex-col md:flex-row items-center gap-space-sm">
+<select class="w-full md:w-48 px-space-sm py-2 rounded-DEFAULT bg-surface-container-lowest text-on-surface font-label-code text-label-code shadow-sm" id="skillCategorySelect">
+<option value="tech">硬核技术栈</option>
+<option value="method">商业分析方法论</option>
+</select>
+<input class="flex-1 w-full px-space-sm py-2 rounded-DEFAULT bg-surface-container-lowest text-on-surface font-body-default text-body-default focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="newSkillInput" placeholder="输入新技能或工具（如：dbt 数据转换层、因果森林）..." type="text"/>
+<button class="w-full md:w-auto inline-flex items-center justify-center gap-1 px-space-md py-2 rounded-DEFAULT bg-primary text-on-primary font-label-code text-label-code font-bold hover:bg-primary-container transition-colors shadow-sm" id="addNewSkillBtn" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>添加技能标签</span>
+</button>
+</div>
+</div>
+<!-- Right: Certifications & Lifelong Archive (4 Cols) -->
+<div class="lg:col-span-4 flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest p-space-lg rounded-DEFAULT shadow-sm flex flex-col gap-space-md">
+<div>
+<span class="font-label-caps text-label-caps text-primary uppercase">Accreditation</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">权威认证与资质证书</h3>
+</div>
+<div class="space-y-space-sm" id="certList">
+<div class="p-space-sm bg-surface-container-low rounded-DEFAULT shadow-sm flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[24px] mt-0.5">workspace_premium</span>
+<div class="flex-1">
+<h4 class="font-headline-sm text-headline-sm text-on-surface text-[15px]">CDA Level II 认证数据分析师</h4>
+<span class="font-label-code text-label-code text-on-surface-variant block">CDA 协会 · 2022 颁发</span>
+</div>
+<button class="text-error hover:opacity-80 material-symbols-outlined text-[16px]" type="button">delete</button>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded-DEFAULT shadow-sm flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[24px] mt-0.5">workspace_premium</span>
+<div class="flex-1">
+<h4 class="font-headline-sm text-headline-sm text-on-surface text-[15px]">Microsoft Power BI Data Analyst Associate (PL-300)</h4>
+<span class="font-label-code text-label-code text-on-surface-variant block">Microsoft · 2023 颁发</span>
+</div>
+<button class="text-error hover:opacity-80 material-symbols-outlined text-[16px]" type="button">delete</button>
+</div>
+</div>
+<div class="pt-space-xs">
+<button class="w-full inline-flex items-center justify-center gap-space-xs py-2 rounded-DEFAULT bg-surface-container text-on-surface font-label-code text-label-code hover:bg-surface-container-high transition-colors shadow-sm" id="addCertBtn" type="button">
+<span class="material-symbols-outlined text-[16px]">add_circle</span>
+<span>追加一项专业认证</span>
+</button>
+</div>
+</div>
+<!-- Visual Career Radar SVG Illustration -->
+<div class="bg-surface-container-lowest p-space-lg rounded-DEFAULT shadow-sm flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Capability Footprint</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">分析能力维度分布</h4>
+<div class="py-2 flex items-center justify-center">
+<svg class="w-48 h-48 text-primary overflow-visible" viewbox="0 0 200 200">
+<!-- Outer Polygonal Grid -->
+<polygon fill="none" points="100,20 176,64 176,152 100,196 24,152 24,64" stroke="currentColor" stroke-opacity="0.12" stroke-width="1.5"></polygon>
+<polygon fill="none" points="100,50 145,76 145,128 100,154 55,128 55,76" stroke="currentColor" stroke-opacity="0.2" stroke-width="1"></polygon>
+<!-- Center Axes -->
+<line stroke="currentColor" stroke-opacity="0.12" x1="100" x2="100" y1="20" y2="196"></line>
+<line stroke="currentColor" stroke-opacity="0.12" x1="24" x2="176" y1="64" y2="152"></line>
+<line stroke="currentColor" stroke-opacity="0.12" x1="24" x2="176" y1="152" y2="64"></line>
+<!-- Dynamic Data Area -->
+<polygon fill="currentColor" fill-opacity="0.2" points="100,32 165,72 150,140 100,175 42,130 38,70" stroke="currentColor" stroke-width="2"></polygon>
+<!-- Data Nodes -->
+<circle cx="100" cy="32" fill="currentColor" r="3.5"></circle>
+<circle cx="165" cy="72" fill="currentColor" r="3.5"></circle>
+<circle cx="150" cy="140" fill="currentColor" r="3.5"></circle>
+<circle cx="100" cy="175" fill="currentColor" r="3.5"></circle>
+<circle cx="42" cy="130" fill="currentColor" r="3.5"></circle>
+<circle cx="38" cy="70" fill="currentColor" r="3.5"></circle>
+</svg>
+</div>
+<div class="grid grid-cols-2 gap-2 text-center pt-2">
+<div class="p-1 rounded-DEFAULT bg-surface-container-low font-label-code text-label-code text-on-surface-variant">SQL/算法 95%</div>
+<div class="p-1 rounded-DEFAULT bg-surface-container-low font-label-code text-label-code text-on-surface-variant">业务洞察 92%</div>
+<div class="p-1 rounded-DEFAULT bg-surface-container-low font-label-code text-label-code text-on-surface-variant">看板表达 90%</div>
+<div class="p-1 rounded-DEFAULT bg-surface-container-low font-label-code text-label-code text-on-surface-variant">实验归因 88%</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Bottom Lifelong Assurance Footer -->
+<div class="mt-space-xl px-margin md:px-margin-desktop py-space-lg bg-surface-container-low flex flex-col md:flex-row items-center justify-between gap-space-md shadow-inner">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[28px]">all_inclusive</span>
+<div>
+<p class="font-headline-sm text-headline-sm text-on-surface">张晓斌终身职业数字资产库 (Lifelong Career Repository)</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">数据采用标准 JSON 开放规格持久化，未来可无缝迁移至独立域名或任意云存储环境。</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="inline-flex items-center gap-space-xs px-space-md py-2 rounded-DEFAULT bg-surface-container-lowest text-on-surface font-label-code text-label-code shadow-sm hover:bg-surface-container-high transition-colors" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" type="button">
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+<span>返回顶部操作栏</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  // Tab Switching Logic
+  const tabBtns = document.querySelectorAll('.cms-tab-btn');
+  const tabPanels = document.querySelectorAll('.cms-tab-panel');
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetTab = btn.getAttribute('data-tab');
+
+      tabBtns.forEach(b => {
+        b.classList.remove('active', 'bg-surface-container-lowest', 'text-primary', 'shadow-sm', 'font-semibold');
+        b.classList.add('text-on-surface-variant');
+      });
+
+      btn.classList.add('active', 'bg-surface-container-lowest', 'text-primary', 'shadow-sm', 'font-semibold');
+      btn.classList.remove('text-on-surface-variant');
+
+      tabPanels.forEach(panel => {
+        if (panel.id === targetTab) {
+          panel.classList.remove('hidden');
+        } else {
+          panel.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // Global State Store
+  const CMS_STORAGE_KEY = 'ZXB_PORTFOLIO_CAREER_DATA_V2';
+  
+  const defaultState = {
+    profile: {
+      name: '张晓斌',
+      role: '资深电商数据分析师 / 业务策略分析专家',
+      phone: '+86 138-0000-8888',
+      email: 'zhangxiaobin.analytics@domain.com',
+      location: '中国 · 杭州 / 上海 (接受远程或混合办公)',
+      status: 'ready',
+      motto: '用严格的经验主义与统计模型，穿透电商GMV表层波动，锁定高LTV人群与供应链履约拐点，驱动确定性商业增长。'
+    },
+    projectsCount: 3,
+    experienceCount: 2,
+    skillsCount: 12
+  };
+
+  // Toast Trigger Helper
+  function showToast(msg) {
+    const toast = document.getElementById('saveToast');
+    const msgEl = document.getElementById('toastMessage');
+    if (msg) msgEl.innerText = msg;
+    toast.classList.remove('translate-y-24', 'opacity-0');
+    toast.classList.add('translate-y-0', 'opacity-100');
+    setTimeout(() => {
+      toast.classList.remove('translate-y-0', 'opacity-100');
+      toast.classList.add('translate-y-24', 'opacity-0');
+    }, 2800);
+  }
+
+  // Save All Changes (Publish)
+  document.getElementById('globalSaveBtn').addEventListener('click', () => {
+    const currentData = {
+      profile: {
+        name: document.getElementById('profName').value,
+        role: document.getElementById('profRole').value,
+        phone: document.getElementById('profPhone').value,
+        email: document.getElementById('profEmail').value,
+        location: document.getElementById('profLocation').value,
+        status: document.getElementById('profStatus').value,
+        motto: document.getElementById('profMotto').value
+      },
+      updatedAt: new Date().toISOString()
+    };
+    localStorage.setItem(CMS_STORAGE_KEY, JSON.stringify(currentData));
+    showToast('所有配置已实时发布并保存至终身档案库！');
+  });
+
+  // Export JSON Backup
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    const stored = localStorage.getItem(CMS_STORAGE_KEY) || JSON.stringify(defaultState, null, 2);
+    const blob = new Blob([stored], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `zxb-portfolio-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('备份文件已成功导出到本地！');
+  });
+
+  // Import JSON Backup
+  const importBtn = document.getElementById('importBtn');
+  const importInput = document.getElementById('importInput');
+
+  importBtn.addEventListener('click', () => importInput.click());
+  importInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      try {
+        const parsed = JSON.parse(event.target.result);
+        if (parsed.profile) {
+          document.getElementById('profName').value = parsed.profile.name || '';
+          document.getElementById('profRole').value = parsed.profile.role || '';
+          document.getElementById('profPhone').value = parsed.profile.phone || '';
+          document.getElementById('profEmail').value = parsed.profile.email || '';
+          document.getElementById('profLocation').value = parsed.profile.location || '';
+          document.getElementById('profMotto').value = parsed.profile.motto || '';
+        }
+        localStorage.setItem(CMS_STORAGE_KEY, JSON.stringify(parsed));
+        showToast('备份数据已成功载入并覆盖当前控制台！');
+      } catch (err) {
+        alert('文件格式解析失败，请确保导入合规的标准 JSON 备份');
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  // Add New Project Form Action
+  const newProjectForm = document.getElementById('newProjectForm');
+  newProjectForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const title = document.getElementById('caseTitle').value;
+    const timeframe = document.getElementById('caseTimeframe').value || '2024';
+    const tools = document.getElementById('caseTools').value || 'SQL, BI';
+    const gain = document.getElementById('caseGain').value;
+    const context = document.getElementById('caseContext').value;
+
+    const list = document.getElementById('projectsListContainer');
+    const newIdx = String(list.children.length + 1).padStart(2, '0');
+
+    const card = document.createElement('div');
+    card.className = "project-card p-space-md bg-surface-container-low rounded-DEFAULT shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-space-md transition-all hover:bg-surface-container";
+    card.innerHTML = `
+      <div class="flex items-start gap-space-md">
+        <span class="cursor-move material-symbols-outlined text-outline-variant hover:text-on-surface py-1">drag_indicator</span>
+        <span class="font-headline-sm text-headline-sm text-primary font-bold">${newIdx}</span>
+        <div>
+          <div class="flex items-center gap-space-xs flex-wrap">
+            <h3 class="font-headline-sm text-headline-sm text-on-surface">${title}</h3>
+            <span class="font-label-code text-label-code px-2 py-0.5 rounded-DEFAULT bg-primary-fixed text-primary font-medium">线上已发布</span>
+            <span class="font-label-code text-label-code text-on-surface-variant">${timeframe}</span>
+          </div>
+          <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">${context || '新近增加的商业分析实战项目'}</p>
+          <div class="flex items-center gap-space-xs mt-2 flex-wrap">
+            <span class="font-label-code text-label-code bg-surface-container-highest px-2 py-0.5 rounded-DEFAULT text-on-surface">${tools}</span>
+            <span class="font-label-code text-label-code text-primary font-bold ml-2">${gain}</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-space-xs self-end md:self-center">
+        <button type="button" class="p-2 rounded-DEFAULT bg-surface-container-highest text-on-surface hover:text-primary transition-colors" title="编辑项目">
+          <span class="material-symbols-outlined text-[18px]">edit</span>
+        </button>
+        <button type="button" class="p-2 rounded-DEFAULT bg-surface-container-highest text-on-surface hover:text-secondary transition-colors" title="在前台隐藏此项目">
+          <span class="material-symbols-outlined text-[18px]">visibility_off</span>
+        </button>
+        <button type="button" onclick="this.closest('.project-card').remove(); updateProjectCount();" class="p-2 rounded-DEFAULT bg-surface-container-highest text-error hover:bg-error-container transition-colors" title="删除项目">
+          <span class="material-symbols-outlined text-[18px]">delete</span>
+        </button>
+      </div>
+    `;
+    list.appendChild(card);
+    newProjectForm.reset();
+    updateProjectCount();
+    showToast(`新项目「${title}」已成功收录至作品集！`);
+  });
+
+  function updateProjectCount() {
+    const count = document.getElementById('projectsListContainer').children.length;
+    document.getElementById('metricProjectCount').innerText = `${count} 个精选项目`;
+  }
+
+  // Add New Experience Form Action
+  const newExperienceForm = document.getElementById('newExperienceForm');
+  newExperienceForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const company = document.getElementById('expCompany').value;
+    const title = document.getElementById('expTitle').value;
+    const start = document.getElementById('expStart').value || '近期';
+    const end = document.getElementById('expEnd').value || '至今';
+    const bullets = document.getElementById('expBulletPoints').value;
+
+    const timeline = document.getElementById('experienceTimeline');
+    const item = document.createElement('div');
+    item.className = "relative group";
+    
+    const lines = bullets.split('\n').filter(l => l.trim().length > 0);
+    const listHtml = lines.map(l => `<li>${l.replace(/^[•\-\*]\s*/, '')}</li>`).join('');
+
+    item.innerHTML = `
+      <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-primary ring-4 ring-surface-container-lowest"></div>
+      <div class="p-space-md bg-surface-container-low rounded-DEFAULT shadow-sm flex flex-col gap-space-xs transition-colors hover:bg-surface-container">
+        <div class="flex items-start justify-between flex-wrap gap-2">
+          <div>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface">${company}</h3>
+            <p class="font-label-code text-label-code text-primary font-semibold">${title}</p>
+          </div>
+          <span class="font-label-code text-label-code bg-surface-container-highest px-2 py-0.5 rounded-DEFAULT text-on-surface-variant">${start} - ${end}</span>
+        </div>
+        <ul class="list-disc list-inside font-body-sm text-body-sm text-on-surface-variant space-y-1 mt-2">
+          ${listHtml || '<li>负责核心数据链路构建与日常商业策略产出。</li>'}
+        </ul>
+        <div class="flex items-center gap-space-xs justify-end mt-2">
+          <button type="button" class="text-on-surface-variant hover:text-primary font-label-code text-label-code p-1">编辑</button>
+          <button type="button" onclick="this.closest('.relative.group').remove(); updateExpCount();" class="text-error hover:opacity-80 font-label-code text-label-code p-1">删除</button>
+        </div>
+      </div>
+    `;
+    timeline.prepend(item);
+    newExperienceForm.reset();
+    updateExpCount();
+    showToast(`已追加「${company}」工作经历！`);
+  });
+
+  function updateExpCount() {
+    const count = document.getElementById('experienceTimeline').children.length;
+    document.getElementById('metricExpCount').innerText = `${count} 段商业经历`;
+  }
+
+  // Add Skill Logic
+  const addNewSkillBtn = document.getElementById('addNewSkillBtn');
+  const newSkillInput = document.getElementById('newSkillInput');
+  const skillCategorySelect = document.getElementById('skillCategorySelect');
+
+  addNewSkillBtn.addEventListener('click', () => {
+    const val = newSkillInput.value.trim();
+    if (!val) return;
+    const cat = skillCategorySelect.value;
+    const container = cat === 'tech' ? document.getElementById('techSkillChips') : document.getElementById('methodSkillChips');
+
+    const chip = document.createElement('span');
+    chip.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-surface-container-high text-on-surface font-label-code text-label-code shadow-sm";
+    chip.innerHTML = `
+      <span>${val}</span>
+      <button type="button" onclick="this.parentElement.remove();" class="text-on-surface-variant hover:text-error material-symbols-outlined text-[14px]">close</button>
+    `;
+    container.appendChild(chip);
+    newSkillInput.value = '';
+    showToast(`已将新技能「${val}」纳入技能库！`);
+  });
+
+  // Avatar Mock Upload
+  const avatarFileInput = document.getElementById('avatarFileInput');
+  avatarFileInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        document.getElementById('avatarPreview').src = evt.target.result;
+        showToast('头像照片已更新！');
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  // Add Cert Mock Prompt
+  document.getElementById('addCertBtn').addEventListener('click', () => {
+    const certTitle = prompt('请输入新获得的资格证书名称（如：阿里云大数据工程师 ACA/ACP）:');
+    if (certTitle && certTitle.trim()) {
+      const issuer = prompt('请输入发证机构与年份（如：Alibaba Cloud · 2024）:') || '官方权威认证 · 2024';
+      const certList = document.getElementById('certList');
+      const item = document.createElement('div');
+      item.className = "p-space-sm bg-surface-container-low rounded-DEFAULT shadow-sm flex items-start gap-space-sm";
+      item.innerHTML = `
+        <span class="material-symbols-outlined text-primary text-[24px] mt-0.5">workspace_premium</span>
+        <div class="flex-1">
+          <h4 class="font-headline-sm text-headline-sm text-on-surface text-[15px]">${certTitle}</h4>
+          <span class="font-label-code text-label-code text-on-surface-variant block">${issuer}</span>
+        </div>
+        <button type="button" onclick="this.parentElement.remove();" class="text-error hover:opacity-80 material-symbols-outlined text-[16px]">delete</button>
+      `;
+      certList.appendChild(item);
+      showToast(`已追加新证书「${certTitle}」！`);
+    }
+  });
+</script></main></div></body></html>

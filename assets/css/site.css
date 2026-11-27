@@ -1,0 +1,324 @@
+/* ============================================================
+   Swiss Metric Editorial — 共享基础样式
+   仅承载 Tailwind 之外的补充：重置、动效、灯箱、访客隔离等。
+   页面骨架排版一律走 tailwind-config.js 中的设计令牌。
+   ============================================================ */
+
+:root {
+  --site-primary: #1d4ed8;
+  --site-ink: #0a0a0a;
+  --site-hairline: #e2e8f0;
+  --site-muted: #64748b;
+  --site-surface-alt: #f8fafc;
+  --site-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+main > :first-child {
+  margin-top: 0 !important;
+}
+
+main > :last-child {
+  margin-bottom: 0 !important;
+}
+
+/* 设计稿刻意隐藏滚动条 */
+::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  scrollbar-width: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--site-primary);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: #cad3ff;
+  color: #001551;
+}
+
+/* ---------- Material Symbols 图标（原由 Google Fonts CSS 提供，现本地化） ----------
+   @font-face 在 assets/fonts/fonts.css，这里补上类名绑定与连字设置。 */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* 图标字体加载失败时隐藏图标，避免显示成 verified / mail 这类文字 */
+html.icon-font-missing .material-symbols-outlined {
+  visibility: hidden !important;
+}
+
+/* ---------- 访客 / 本人 权限样式隔离 ----------
+   编辑入口一律带 .editable-only，默认不渲染；
+   仅在 body.is-owner（登录后由 JS 打标）时才出现。
+   视觉层兜底：即便 JS 失效，访客也不会看到编辑控件。 */
+.editable-only {
+  display: none !important;
+}
+
+body.is-owner .editable-only {
+  display: inline-flex !important;
+}
+
+body.is-owner .editable-only.is-block {
+  display: block !important;
+}
+
+body.is-owner .editable-only.is-flex {
+  display: flex !important;
+}
+
+/* ---------- Hero 招聘状态徽标（≥768px 才显示） ---------- */
+.hero-availability {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .hero-availability {
+    display: inline-flex;
+  }
+}
+
+.hero-availability.is-empty {
+  display: none !important;
+}
+
+/* ---------- 微博风格头像 ---------- */
+.avatar-halo {
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  background: conic-gradient(from 0deg, #1d4ed8, #316bf3, #b7c4ff, #1d4ed8);
+  opacity: 0.45;
+  filter: blur(6px);
+  animation: avatar-spin 12s linear infinite;
+  pointer-events: none;
+}
+
+.avatar-card:hover .avatar-halo {
+  opacity: 0.85;
+}
+
+@keyframes avatar-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.avatar-status-dot {
+  animation: avatar-pulse 2.4s var(--site-ease) infinite;
+}
+
+@keyframes avatar-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(16, 185, 129, 0);
+  }
+}
+
+.avatar-trigger {
+  cursor: zoom-in;
+}
+
+body.is-owner .avatar-trigger {
+  cursor: pointer;
+}
+
+/* 悬停遮罩：仅本人可见 */
+.avatar-overlay {
+  opacity: 0;
+  transition: opacity 0.24s var(--site-ease);
+}
+
+.avatar-overlay-label {
+  font-family: var(--font-label, inherit);
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: #fff;
+  text-align: center;
+}
+
+body.is-owner .avatar-card:hover .avatar-overlay {
+  opacity: 1;
+}
+
+/* ---------- 头像灯箱 ---------- */
+.site-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(28, 27, 27, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+.site-lightbox.is-open {
+  display: flex;
+}
+
+.site-lightbox img {
+  max-width: min(86vw, 560px);
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 0;
+  background: #fff;
+}
+
+/* ---------- 滚动显现 ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s var(--site-ease), transform 0.6s var(--site-ease);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- 全局提示条 ---------- */
+.site-toast {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  background: #313030;
+  color: #f3f0ef;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition: opacity 0.25s var(--site-ease), transform 0.25s var(--site-ease);
+  pointer-events: none;
+}
+
+.site-toast.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.site-toast[data-tone='error'] {
+  background: #93000a;
+  color: #ffdad6;
+}
+
+/* ---------- 内容占位骨架 ---------- */
+.skeleton-line {
+  background: linear-gradient(90deg, #f0edec 25%, #e5e2e1 37%, #f0edec 63%);
+  background-size: 400% 100%;
+  animation: skeleton-shift 1.4s ease infinite;
+}
+
+@keyframes skeleton-shift {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+/* ---------- 富文本（后台可写入的详情正文） ---------- */
+.module-rich p {
+  margin: 0 0 0.75rem;
+}
+
+.module-rich p:last-child {
+  margin-bottom: 0;
+}
+
+.module-rich strong {
+  color: #1c1b1b;
+  font-weight: 700;
+}
+
+.module-rich a {
+  color: var(--site-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.module-rich ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+.module-rich li {
+  margin-bottom: 0.35rem;
+}
+
+/* ---------- 无障碍与降级 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media print {
+  .site-lightbox,
+  .site-toast,
+  .editable-only {
+    display: none !important;
+  }
+}

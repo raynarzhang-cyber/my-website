@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>免邮政策归因分析：订单 -20% 与 GMV +6.3% / 张晓斌</title>
+<meta name="description" content="用购物篮集合关系证明订单降幅 100% 来自订单合并，而非需求下滑。"/>
+<meta name="theme-color" content="#fcf8f8"/>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"/>
+  <link href="assets/fonts/fonts.css" rel="stylesheet" />
+  <link href="assets/css/site.css" rel="stylesheet"/>
+<script src="assets/vendor/tailwind.js"></script>
+<script src="assets/js/tailwind-config.js"></script>
+<script defer src="assets/vendor/supabase.js"></script>
+<script defer src="assets/js/config.js"></script>
+<script defer src="assets/js/supabase-client.js"></script>
+<script defer src="data/content.js"></script>
+  <script defer src="assets/js/content-store.js"></script>
+<script defer src="assets/js/i18n.js"></script>
+<script defer src="assets/js/site-shell.js"></script>
+</head><body id="top" data-case-slug="free-shipping-attribution" class="bg-surface font-body-default text-body-default text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-7xl mx-auto px-margin lg:px-margin-desktop flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-md"><a class="flex items-center gap-space-sm group" data-path="portfolio-overview" href="index.html"><span class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-tight group-hover:text-primary transition-colors">张 晓 斌</span><span class="font-label-code text-label-code text-on-surface-variant font-medium" data-i18n="brand.tag">/ 2026 作品集</span></a><span class="hidden xl:inline-block font-label-caps text-label-caps uppercase px-space-xs py-0.5 bg-surface-container text-on-surface-variant rounded-DEFAULT" data-i18n="brand.badge">电商数据分析</span></div><nav class="hidden lg:flex items-center gap-space-sm" data-active-classes="bg-primary-container text-on-primary font-bold"><a class="px-space-sm py-1 font-label-code text-label-code uppercase tracking-wider text-on-surface-variant hover:text-on-surface rounded-DEFAULT transition-colors" data-path="projects" href="index.html#projects" data-i18n="nav.projects">项目</a><a class="px-space-sm py-1 font-label-code text-label-code uppercase tracking-wider text-on-surface-variant hover:text-on-surface rounded-DEFAULT transition-colors" data-path="skills" href="index.html#skills" data-i18n="nav.skills">技能</a><a class="px-space-sm py-1 font-label-code text-label-code uppercase tracking-wider text-on-surface-variant hover:text-on-surface rounded-DEFAULT transition-colors" data-path="experience" href="index.html#experience" data-i18n="nav.experience">经历</a><a class="px-space-sm py-1 font-label-code text-label-code uppercase tracking-wider text-on-surface-variant hover:text-on-surface rounded-DEFAULT transition-colors" data-path="contact" href="index.html#contact" data-i18n="nav.contact">联系</a></nav><div class="flex items-center gap-space-sm"><button type="button" data-lang-toggle class="px-space-sm py-1 font-label-code text-label-code text-on-surface-variant hover:text-primary border border-outline-variant rounded-DEFAULT transition-colors" aria-label="Switch to English">EN</button><a id="resume-link" class="inline-flex items-center gap-space-xs px-space-sm py-1.5 font-label-code text-label-code text-on-surface hover:text-primary transition-colors" data-path="resume-download" href="#" title="下载简历" data-i18n-title="nav.resumeTitle"><span class="font-medium" data-i18n="nav.resume">简历</span><span class="material-symbols-outlined text-[16px] text-primary">arrow_outward</span></a><a class="editable-only inline-flex items-center justify-center p-2 rounded-DEFAULT bg-surface-container-high hover:bg-primary-container hover:text-on-primary transition-colors text-on-surface-variant" data-path="data-management" href="admin.html" title="管理后台 / Edit Mode"><span class="material-symbols-outlined text-[18px]">edit_document</span></a><a class="avatar-trigger block ml-space-xs" href="#top" aria-label="查看头像大图"><img id="nav-avatar" src="assets/img/avatar-placeholder.svg" class="w-8 h-8 rounded-full object-cover border border-outline-variant bg-surface-container" alt="张晓斌头像" width="32" height="32"/></a></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- Top Progress & Breadcrumb Rail -->
+<div class="w-full bg-surface-container-low/70">
+<div class="max-w-7xl mx-auto px-margin lg:px-margin-desktop py-space-sm flex flex-wrap items-center justify-between gap-gutter">
+<div class="flex items-center gap-space-sm">
+<a class="inline-flex items-center gap-space-xs font-label-code text-label-code text-on-surface-variant hover:text-primary transition-colors group" href="#projects">
+<span class="material-symbols-outlined text-[16px] group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
+<span data-i18n="project.backToList">返回项目列表</span>
+<span class="text-outline">/</span>
+<span class="text-primary font-semibold">CASE_02</span>
+</a>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="inline-flex items-center gap-space-xs font-label-code text-label-code text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+          METHODOLOGY DEPLOYED
+        </span>
+</div>
+</div>
+</div>
+<!-- Main Case Layout Container -->
+<div class="max-w-7xl mx-auto px-margin lg:px-margin-desktop py-space-lg w-full">
+<!-- Header Block: Asymmetrical Swiss Composition -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter pb-space-lg">
+<div class="lg:col-span-8 flex flex-col justify-start">
+<div class="flex items-center gap-space-xs font-label-code text-label-code text-primary uppercase font-bold tracking-wider mb-space-xs">
+<span>02</span>
+<span>/</span>
+<span>项目案例 · 归因分析与因果推断</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface uppercase tracking-tight text-balance mb-space-sm">
+          免邮政策归因：订单 -20% 与 GMV +6.3% 的结构分解
+        </h1>
+<p class="font-body-lead text-body-lead text-on-surface-variant leading-relaxed max-w-3xl mb-space-md">
+          门槛从 $10 提到 $15 之后，订单掉了 20%，GMV 反而涨了 6.3%。这两个数字看起来矛盾，其实是同一种行为的两面。
+        </p>
+<!-- Analytical Tags Array -->
+<div class="flex flex-wrap gap-space-xs items-center">
+<span class="px-space-xs py-0.5 bg-surface-container font-label-code text-label-code text-on-surface rounded-DEFAULT">样本量: 800名核心用户</span>
+<span class="px-space-xs py-0.5 bg-surface-container font-label-code text-label-code text-on-surface rounded-DEFAULT">1,800 笔订单</span>
+<span class="px-space-xs py-0.5 bg-surface-container font-label-code text-label-code text-on-surface rounded-DEFAULT">2,600 条商品明细</span>
+<span class="px-space-xs py-0.5 bg-secondary-fixed font-label-code text-label-code text-on-secondary-fixed rounded-DEFAULT font-semibold">集合论建模 · 会计恒等拆解 · 混杂变量排除</span>
+</div>
+</div>
+<!-- Right Column: Sticky Project Metadata Box -->
+<div class="lg:col-span-4 flex flex-col justify-between">
+<div class="p-space-md bg-surface-container-low rounded-lg space-y-space-md shadow-sm">
+<div>
+<div class="font-label-code text-label-code uppercase tracking-wider text-outline mb-0.5">时间 / TIMELINE</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">2025 年 5—6 月样本复盘</div>
+</div>
+<div>
+<div class="font-label-code text-label-code uppercase tracking-wider text-outline mb-0.5">角色 / ROLE</div>
+<div class="font-body-default text-body-default text-on-surface font-medium">分析框架设计 / 口径拆解 / 结论校验</div>
+</div>
+<div>
+<div class="font-label-code text-label-code uppercase tracking-wider text-outline mb-0.5">工具栈 / STACK</div>
+<div class="font-label-code text-label-code text-on-surface flex flex-wrap gap-1 mt-0.5">
+<span class="px-1.5 py-0.5 bg-surface-container rounded-DEFAULT">Python</span>
+<span class="px-1.5 py-0.5 bg-surface-container rounded-DEFAULT">SQL</span>
+<span class="px-1.5 py-0.5 bg-surface-container rounded-DEFAULT">Excel</span>
+<span class="px-1.5 py-0.5 bg-surface-container rounded-DEFAULT">RDD 因果推断</span>
+</div>
+</div>
+<div class="pt-space-xs">
+<a class="inline-flex items-center justify-between w-full px-space-sm py-2 bg-surface-container-lowest hover:bg-surface-container-high rounded-DEFAULT text-on-surface transition-colors shadow-sm" href="#">
+<span class="font-label-code text-label-code text-primary font-medium truncate">免邮断点回归与分组归因.ipynb</span>
+<span class="material-symbols-outlined text-[16px] text-primary">download</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Editorial Narrative & Analytical Section Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop mt-space-lg">
+<!-- Left Column: Section Anchors & Rail -->
+<div class="hidden lg:block lg:col-span-3">
+<div class="sticky top-24 space-y-space-sm">
+<div class="font-label-caps text-label-caps text-outline uppercase tracking-wider mb-space-sm">Navigation Index</div>
+<a class="block font-label-code text-label-code text-on-surface hover:text-primary transition-colors py-1" href="#context">01 / 项目背景与核心矛盾</a>
+<a class="block font-label-code text-label-code text-on-surface-variant hover:text-primary transition-colors py-1" href="#pipeline">02 / 归因推导路径 (5步法)</a>
+<a class="block font-label-code text-label-code text-on-surface-variant hover:text-primary transition-colors py-1" href="#metrics">03 / 核心指标与量化分解</a>
+<a class="block font-label-code text-label-code text-on-surface-variant hover:text-primary transition-colors py-1" href="#actions">04 / 落地行动与运营建议</a>
+<a class="block font-label-code text-label-code text-on-surface-variant hover:text-primary transition-colors py-1" href="#framework">05 / 沉淀的方法论模板</a>
+<!-- Mini Status Card -->
+<div class="mt-space-lg p-space-sm bg-surface-container rounded-DEFAULT space-y-1">
+<span class="font-label-caps text-label-caps uppercase text-outline">Verification State</span>
+<div class="font-headline-sm text-headline-sm text-primary">A 级实测闭环</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">全部 800 名样本经购物篮全量对齐，会计误差保持为 $0.00。</p>
+</div>
+</div>
+</div>
+<!-- Right Column: Case Deep Dive Content -->
+<div class="lg:col-span-9 space-y-space-xl">
+<!-- 01 / CONTEXT -->
+<section class="space-y-space-md" id="context">
+<div class="flex items-center gap-space-xs font-label-code text-label-code text-outline uppercase tracking-widest">
+<span class="w-1.5 h-1.5 bg-primary rounded-full"></span>
+<span>01 / CONTEXT &amp; CORE PARADOX</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">项目背景：行为改变还是人群流失？</h2>
+<p class="font-body-default text-body-default text-on-surface-variant leading-relaxed">
+            样本为 800 名核心用户、1,800 笔订单、2,600 条商品明细。两个月用户集合完全相同——这一点从数据结构上排除了新客引入与流失造成的干扰，保证了业务指标的变化<strong class="text-on-surface font-semibold">只能来自于同一个群体的消费行为改变</strong>，而非人群结构的自然漂移。
+          </p>
+<p class="font-body-default text-body-default text-on-surface-variant leading-relaxed">
+            商业分析的最终目标不是停留在解释「为什么订单单量减少了」，而是要把整体大盘指标的跳动，精细拆解到具体人群的具体行为决策上，并基于因果框架精准判定这个变化对长期生态究竟是利好还是隐患。
+          </p>
+<!-- Core Questions Triad Bento -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm pt-space-xs">
+<div class="p-space-md bg-surface-container-low rounded-DEFAULT space-y-space-xs">
+<span class="font-label-code text-label-code text-primary font-bold">QUESTION 01</span>
+<div class="font-headline-sm text-headline-sm text-on-surface">频次合并还是流失？</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">订单量剧烈下跌 20%，业务方恐慌是否伤及用户活跃生命周期。</p>
+</div>
+<div class="p-space-md bg-surface-container-low rounded-DEFAULT space-y-space-xs">
+<span class="font-label-code text-label-code text-primary font-bold">QUESTION 02</span>
+<div class="font-headline-sm text-headline-sm text-on-surface">GMV +6.3% 谁在贡献？</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">逆势增长的净额，究竟是由哪些用户通过何种购物篮机制推动的。</p>
+</div>
+<div class="p-space-md bg-surface-container-low rounded-DEFAULT space-y-space-xs">
+<span class="font-label-code text-label-code text-primary font-bold">QUESTION 03</span>
+<div class="font-headline-sm text-headline-sm text-on-surface">AOV 提升是假象吗？</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">客单价跳涨 32.9%，本质是消费能力提升还是分母塌缩造成的数学假象。</p>
+</div>
+</div>
+</section>
+<!-- 02 / ANALYTICAL PIPELINE -->
+<section class="space-y-space-md" id="pipeline">
+<div class="flex items-center gap-space-xs font-label-code text-label-code text-outline uppercase tracking-widest">
+<span class="w-1.5 h-1.5 bg-primary rounded-full"></span>
+<span>02 / ANALYTICAL PIPELINE</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">分析路径：从数学恒等式到因果检验</h2>
+<div class="space-y-space-sm">
+<!-- Pipeline Step 1 -->
+<div class="p-space-md bg-surface-container-low rounded-DEFAULT flex flex-col md:flex-row gap-space-md">
+<div class="font-headline-md text-headline-md text-primary font-bold w-12 shrink-0">01</div>
+<div class="space-y-space-xs flex-1">
+<div class="font-headline-sm text-headline-sm text-on-surface">恒等拆解 (Identity Decomposition)</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+                  先把 GMV 拆解为标准恒等式：<span class="font-label-code text-label-code text-primary bg-surface-container px-1 py-0.5 rounded-DEFAULT">GMV = 订单数 × 客单价</span>。5月到6月，订单数从 1,000 单滑落至 800 单 (-20.0%)，客单价从 $11.88 涨至 $15.78 (+32.9%)。先确认指标背离的几何「形状」，为后续人群层面的深潜奠定数理坐标。
+                </p>
+</div>
+</div>
+<!-- Pipeline Step 2 -->
+<div class="p-space-md bg-surface-container-low rounded-DEFAULT flex flex-col md:flex-row gap-space-md">
+<div class="font-headline-md text-headline-md text-primary font-bold w-12 shrink-0">02</div>
+<div class="space-y-space-xs flex-1">
+<div class="font-headline-sm text-headline-sm text-on-surface">分类判握 (Set-Theoretic Behavior Grouping)</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+                  果断放弃按「GMV 变化率」分组的分群习惯（因其在归因逻辑中属于因果颠倒的循环论证），改用客观的<strong class="text-on-surface font-semibold">购物篮集合包含关系</strong>划分为三类核心客群：
+                </p>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-xs pt-space-xs">
+<div class="p-space-xs bg-surface-container rounded-DEFAULT">
+<span class="font-label-code text-label-code font-bold text-on-surface">合并组 (200人)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">商品集合与5月完全相同，仅合并下单</p>
+</div>
+<div class="p-space-xs bg-surface-container rounded-DEFAULT">
+<span class="font-label-code text-label-code font-bold text-on-surface">凑单组 (320人)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">为达 $15 门槛，购买了严格超集商品</p>
+</div>
+<div class="p-space-xs bg-surface-container rounded-DEFAULT">
+<span class="font-label-code text-label-code font-bold text-on-surface">弃购组 (280人)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">面对新门槛退缩，购买了严格子集商品</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Pipeline Step 3 -->
+<div class="p-space-md bg-surface-container-low rounded-DEFAULT flex flex-col md:flex-row gap-space-md">
+<div class="font-headline-md text-headline-md text-primary font-bold w-12 shrink-0">03</div>
+<div class="space-y-space-xs flex-1">
+<div class="font-headline-sm text-headline-sm text-on-surface">分组归因与会计恒等对齐 (Accounting Identity)</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+                  合并组 200 人金额差精准为 <span class="font-label-code text-label-code font-semibold text-on-surface">$0.00</span>，大盘订单减少的 100% 完全源于这一组的频次收缩；凑单组人均贡献 +$3.25，增量 GMV 为 <span class="font-label-code text-label-code text-primary font-semibold">+$1,039.54</span>；弃购组人均 -$1.05，导致流失 <span class="font-label-code text-label-code text-outline font-semibold">-$293.31</span>。两组净额差 <span class="font-label-code text-label-code font-semibold text-on-surface">+$746.23</span>，与整体大盘增长 800/800 分毫不差，会计恒等完全成立。
+                </p>
+</div>
+</div>
+<!-- Pipeline Step 4 -->
+<div class="p-space-md bg-surface-container-low rounded-DEFAULT flex flex-col md:flex-row gap-space-md">
+<div class="font-headline-md text-headline-md text-primary font-bold w-12 shrink-0">04</div>
+<div class="space-y-space-xs flex-1">
+<div class="font-headline-sm text-headline-sm text-on-surface">AOV 陷阱识别 (Denominator Bias Breakdown)</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+                  针对客单价 +32.9% 的惊人表现进行对数微积分敏感性分析：其中约 <strong class="text-on-surface font-semibold">81%</strong> 纯粹来自分母（订单数下降）塌缩的数学杠杆效应，仅有 <strong class="text-on-surface font-semibold">19.1%</strong> 真正由分子（净GMV扩张）带来。如果业务团队将 AOV 暴涨当作「客单价显著提升」并进行庆功，则是极其危险的决策误读。
+                </p>
+</div>
+</div>
+<!-- Pipeline Step 5 -->
+<div class="p-space-md bg-surface-container-low rounded-DEFAULT flex flex-col md:flex-row gap-space-md">
+<div class="font-headline-md text-headline-md text-primary font-bold w-12 shrink-0">05</div>
+<div class="space-y-space-xs flex-1">
+<div class="font-headline-sm text-headline-sm text-on-surface">归因强度分级与6大替代解释排查</div>
+<p class="font-body-default text-body-default text-on-surface-variant mb-space-xs">
+                  依据「A 级实测 / B 级机制一致 / C 级未证实」对所有假说进行严苛证伪。逐一检验了 6 个潜在干扰项：
+                </p>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-space-xs">
+<div class="p-space-xs bg-surface-container rounded-DEFAULT flex items-center justify-between">
+<span class="font-label-code text-label-code text-on-surface-variant">系统合并订单</span>
+<span class="font-label-caps text-label-caps text-primary font-bold">排 除</span>
+</div>
+<div class="p-space-xs bg-surface-container rounded-DEFAULT flex items-center justify-between">
+<span class="font-label-code text-label-code text-on-surface-variant">618 促销挤出</span>
+<span class="font-label-caps text-label-caps text-primary font-bold">排 除</span>
+</div>
+<div class="p-space-xs bg-surface-container rounded-DEFAULT flex items-center justify-between">
+<span class="font-label-code text-label-code text-on-surface-variant">商品品类迁移</span>
+<span class="font-label-caps text-label-caps text-primary font-bold">排 除</span>
+</div>
+<div class="p-space-xs bg-surface-container rounded-DEFAULT flex items-center justify-between">
+<span class="font-label-code text-label-code text-on-surface-variant">季节性自然波动</span>
+<span class="font-label-caps text-label-caps text-primary font-bold">排 除</span>
+</div>
+<div class="p-space-xs bg-surface-container rounded-DEFAULT flex items-center justify-between">
+<span class="font-label-code text-label-code text-on-surface-variant">口径运费计入</span>
+<span class="font-label-caps text-label-caps text-primary font-bold">排 除</span>
+</div>
+<div class="p-space-xs bg-secondary-fixed rounded-DEFAULT flex items-center justify-between">
+<span class="font-label-code text-label-code text-on-secondary-fixed font-bold">用户永久流失</span>
+<span class="font-label-caps text-label-caps text-primary font-bold">可证实排除</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 03 / KEY FINDINGS & METRICS -->
+<section class="space-y-space-md" id="metrics">
+<div class="flex items-center gap-space-xs font-label-code text-label-code text-outline uppercase tracking-widest">
+<span class="w-1.5 h-1.5 bg-primary rounded-full"></span>
+<span>03 / KEY FINDINGS &amp; METRIC BREAKDOWN</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">核心结论：两股力量对冲后的净结果</h2>
+<!-- Visual Inline Vector Chart / Metric Scorecards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="p-space-lg bg-surface-container-low rounded-lg space-y-space-xs shadow-sm">
+<div class="font-label-code text-label-code text-outline uppercase">总订单数变动</div>
+<div class="font-metric-stat text-metric-stat text-on-surface tracking-tight">-20%</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant pt-space-xs">
+                订单量由 1,000 单收拢至 800 单，100% 归因于合并组 200 人的跨周期合并采购。
+              </p>
+<!-- Sparkline Indicator -->
+<div class="pt-space-xs">
+<svg class="w-full h-8 text-outline" fill="none" viewbox="0 0 100 24">
+<path d="M0 6 L40 6 L70 20 L100 20" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<div class="p-space-lg bg-surface-container-low rounded-lg space-y-space-xs shadow-sm">
+<div class="font-label-code text-label-code text-outline uppercase">GMV 净增贡献</div>
+<div class="font-metric-stat text-metric-stat text-primary tracking-tight">+6.3%</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant pt-space-xs">
+                凑单组增量 (+$1,039.54) 与弃购组损耗 (-$293.31) 正负相抵，整体净增 $746.23。
+              </p>
+<!-- Sparkline Indicator -->
+<div class="pt-space-xs">
+<svg class="w-full h-8 text-primary" fill="none" viewbox="0 0 100 24">
+<path d="M0 20 L30 18 L60 8 L100 4" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+</div>
+</div>
+<div class="p-space-lg bg-surface-container-low rounded-lg space-y-space-xs shadow-sm">
+<div class="font-label-code text-label-code text-outline uppercase">AOV 涨幅分母效应</div>
+<div class="font-metric-stat text-metric-stat text-on-surface tracking-tight">81%</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant pt-space-xs">
+                AOV 的表面繁荣源于订单缩量，真实增量仅占 19.1%，避免了策略层面的虚假繁荣。
+              </p>
+<!-- Progress Donut representation -->
+<div class="pt-space-xs flex items-center gap-space-xs">
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[81%]"></div>
+</div>
+<span class="font-label-code text-label-code text-primary font-bold">81/19</span>
+</div>
+</div>
+</div>
+<!-- Editorial Findings Summary Strip -->
+<div class="p-space-md bg-surface-container rounded-DEFAULT space-y-space-xs">
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">check_circle</span>
+<p class="font-body-default text-body-default text-on-surface">
+<strong>订单降幅由「订单合并」这单一行为完全解释：</strong>不应误判为需求总量的断崖式下滑或客户离巢。
+              </p>
+</div>
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">check_circle</span>
+<p class="font-body-default text-body-default text-on-surface">
+<strong>增长与体验损伤同步发生：</strong>凑单增量与弃购减量同时并存，业务在享受 +$1,039 增量的同时，实质付出了 $293 的长尾客群流失代价。
+              </p>
+</div>
+</div>
+</section>
+<!-- 04 / ACTIONABLE INSIGHTS -->
+<section class="space-y-space-md" id="actions">
+<div class="flex items-center gap-space-xs font-label-code text-label-code text-outline uppercase tracking-widest">
+<span class="w-1.5 h-1.5 bg-primary rounded-full"></span>
+<span>04 / ACTIONABLE INSIGHTS</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">落到行动：针对三种行为模式的敏捷运营</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="p-space-md bg-surface-container-low rounded-DEFAULT space-y-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 bg-primary rounded-full"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface">合并组对策</span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+                做购物车合并识别与拼单提醒。通过周期性补货推送与预填充清单，降低用户分拆比价决策疲劳，稳固复购习惯。
+              </p>
+</div>
+<div class="p-space-md bg-surface-container-low rounded-DEFAULT space-y-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 bg-primary rounded-full"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface">凑单组对策</span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+                上线「再买 $X 即享免邮」的临门智能推荐挂件，优先展示履约成本低且毛利高的关联标品，提升结账完成率。
+              </p>
+</div>
+<div class="p-space-md bg-surface-container-low rounded-DEFAULT space-y-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 bg-primary rounded-full"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface">弃购组对策</span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+                利用低成本定向专属包邮券（如针对次高频品类）优先挽回价格敏感客群，防止其长期流失至竞品平台。
+              </p>
+</div>
+<div class="p-space-md bg-surface-container-low rounded-DEFAULT space-y-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 bg-primary rounded-full"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface">机制性防线</span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+                确立业务上线纪律：门槛后续任何调整，必须先做双轨 A/B 测试或基于地理区域的断点回归设计 (RDD)，严禁全量裸奔上线。
+              </p>
+</div>
+</div>
+</section>
+<!-- 05 / REUSABLE METHODOLOGY -->
+<section class="space-y-space-md" id="framework">
+<div class="flex items-center gap-space-xs font-label-code text-label-code text-outline uppercase tracking-widest">
+<span class="w-1.5 h-1.5 bg-primary rounded-full"></span>
+<span>05 / REUSABLE METHODOLOGY &amp; INTELLECTUAL CAPITAL</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">沉淀下来的通用归因模板</h2>
+<div class="p-space-md bg-surface-container-low rounded-DEFAULT">
+<div class="flex flex-wrap items-center gap-space-xs font-label-code text-label-code text-on-surface font-semibold py-1">
+<span class="px-2 py-1 bg-surface-container rounded-DEFAULT">1. 恒等拆解</span>
+<span class="text-outline">→</span>
+<span class="px-2 py-1 bg-surface-container rounded-DEFAULT">2. 行为判握分组</span>
+<span class="text-outline">→</span>
+<span class="px-2 py-1 bg-surface-container rounded-DEFAULT">3. 会计恒等校验</span>
+<span class="text-outline">→</span>
+<span class="px-2 py-1 bg-surface-container rounded-DEFAULT">4. 替代解释排除</span>
+<span class="text-outline">→</span>
+<span class="px-2 py-1 bg-secondary-fixed text-on-secondary-fixed rounded-DEFAULT">5. 归因强度分级</span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant mt-space-sm">
+              这套标准分析路径已封装为标准化 Python 模板，可直接复用于电商任意「总量指标异动但因果机制不明」的复杂业务归因复盘。
+            </p>
+</div>
+<!-- Electric Cobalt Analytical Maxim Callout -->
+<div class="p-space-lg bg-surface-container-low rounded-lg relative overflow-hidden shadow-sm">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary"></div>
+<div class="space-y-space-xs pl-space-xs">
+<div class="font-label-caps text-label-caps text-primary uppercase tracking-widest font-bold">ANALYST MAXIM / 业务洞见法则</div>
+<p class="font-body-lead text-body-lead text-on-surface italic font-medium">
+                “AOV 上涨不等于客单价提升。一个分母变小，也能让比率看起来变好——这是最容易骗过人的一个指标。”
+              </p>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Case Navigation Footer Strip -->
+<div class="mt-space-xl pt-space-lg bg-surface-container-low/40 rounded-lg p-space-md flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div class="space-y-0.5">
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">下一个案例 / NEXT CASE</span>
+<div class="font-headline-md text-headline-md text-on-surface">电商业务数据分析与增长策略 CASE 03</div>
+</div>
+<a class="inline-flex items-center gap-space-sm px-space-md py- space-sm bg-on-surface text-surface hover:bg-primary transition-colors rounded-DEFAULT group shadow-sm" href="project-03.html">
+<span class="font-label-code text-label-code font-bold uppercase tracking-wider text-surface">探索案例 03</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform text-surface">arrow_forward</span>
+</a>
+</div>
+</div>
+</div></main><footer class="w-full bg-surface-container-lowest mt-space-xl"><div class="max-w-7xl mx-auto px-margin lg:px-margin-desktop py-space-xl"><div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter"><div class="space-y-space-xs"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm uppercase text-on-surface">张 晓 斌</span><span class="font-label-code text-label-code text-on-surface-variant">© 2026 <span data-i18n="footer.rights">版权所有</span></span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-2xl">数据规范与保密说明：本作品集所呈现项目指标均经过脱敏与指数化标准化转换处理（Desensitized &amp; Scaled Data），用以客观展示分析框架、归因模型及业务推导逻辑。</p></div><div class="flex items-center gap-space-md"><a class="inline-flex items-center gap-space-xs font-label-code text-label-code text-outline hover:text-primary transition-colors" href="admin.html" rel="nofollow"><span data-i18n="footer.admin">管理入口</span></a><a class="inline-flex items-center gap-space-xs font-label-code text-label-code text-on-surface-variant hover:text-primary transition-colors" href="#top"><span class="material-symbols-outlined text-[16px]">north</span><span data-i18n="footer.backToTop">返回顶部</span></a></div></div></div></footer>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.Shell) return;
+    Shell.initOwnerState();
+    Shell.initReveal();
+
+    var resume = document.getElementById('resume-link');
+    if (resume) {
+      resume.addEventListener('click', function (e) {
+        if (resume.getAttribute('href') === '#') {
+          e.preventDefault();
+          Shell.toast('简历文件尚未上传，可在后台「基本信息」中填写链接');
+        }
+      });
+    }
+
+    if (window.ContentStore) {
+      ContentStore.onChange(function (data) {
+        if (!data || !data.profile) return;
+        Shell.bindAvatar(document.getElementById('nav-avatar'), data.profile);
+      });
+      ContentStore.bootstrap();
+    }
+  });
+</script>
+</body></html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>电商投放经营 BI 看板与指标口径治理 / 张晓斌</title>
+<meta name="description" content="把「这个渠道是不是在亏」拆成 8 个可监控指标与 7 个可下钻模块的完整推导演示。"/>
+<meta name="theme-color" content="#fcf8f8"/>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"/>
+  <link href="assets/fonts/fonts.css" rel="stylesheet" />
+  <link href="assets/css/site.css" rel="stylesheet"/>
+<script src="assets/vendor/tailwind.js"></script>
+<script src="assets/js/tailwind-config.js"></script>
+<script defer src="assets/vendor/supabase.js"></script>
+<script defer src="assets/js/config.js"></script>
+<script defer src="assets/js/supabase-client.js"></script>
+<script defer src="data/content.js"></script>
+  <script defer src="assets/js/content-store.js"></script>
+<script defer src="assets/js/i18n.js"></script>
+<script defer src="assets/js/site-shell.js"></script>
+</head><body id="top" data-case-slug="bi-dashboard" class="bg-surface font-body-default text-body-default text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-7xl mx-auto px-margin lg:px-margin-desktop flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-md"><a class="flex items-center gap-space-sm group" data-path="portfolio-overview" href="index.html"><span class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-tight group-hover:text-primary transition-colors">张 晓 斌</span><span class="font-label-code text-label-code text-on-surface-variant font-medium" data-i18n="brand.tag">/ 2026 作品集</span></a><span class="hidden xl:inline-block font-label-caps text-label-caps uppercase px-space-xs py-0.5 bg-surface-container text-on-surface-variant rounded-DEFAULT" data-i18n="brand.badge">电商数据分析</span></div><nav class="hidden lg:flex items-center gap-space-sm" data-active-classes="bg-primary-container text-on-primary font-bold"><a aria-current="page" class="px-space-sm py-1 uppercase tracking-wider rounded-DEFAULT transition-colors bg-primary-container text-on-primary font-bold" data-path="projects" href="index.html#projects" data-i18n="nav.projects">项目</a><a class="px-space-sm py-1 font-label-code text-label-code uppercase tracking-wider text-on-surface-variant hover:text-on-surface rounded-DEFAULT transition-colors" data-path="skills" href="index.html#skills" data-i18n="nav.skills">技能</a><a class="px-space-sm py-1 font-label-code text-label-code uppercase tracking-wider text-on-surface-variant hover:text-on-surface rounded-DEFAULT transition-colors" data-path="experience" href="index.html#experience" data-i18n="nav.experience">经历</a><a class="px-space-sm py-1 font-label-code text-label-code uppercase tracking-wider text-on-surface-variant hover:text-on-surface rounded-DEFAULT transition-colors" data-path="contact" href="index.html#contact" data-i18n="nav.contact">联系</a></nav><div class="flex items-center gap-space-sm"><button type="button" data-lang-toggle class="px-space-sm py-1 font-label-code text-label-code text-on-surface-variant hover:text-primary border border-outline-variant rounded-DEFAULT transition-colors" aria-label="Switch to English">EN</button><a id="resume-link" class="inline-flex items-center gap-space-xs px-space-sm py-1.5 font-label-code text-label-code text-on-surface hover:text-primary transition-colors" data-path="resume-download" href="#" title="下载简历" data-i18n-title="nav.resumeTitle"><span class="font-medium" data-i18n="nav.resume">简历</span><span class="material-symbols-outlined text-[16px] text-primary">arrow_outward</span></a><a class="editable-only inline-flex items-center justify-center p-2 rounded-DEFAULT bg-surface-container-high hover:bg-primary-container hover:text-on-primary transition-colors text-on-surface-variant" data-path="data-management" href="admin.html" title="管理后台 / Edit Mode"><span class="material-symbols-outlined text-[18px]">edit_document</span></a><a class="avatar-trigger block ml-space-xs" href="#top" aria-label="查看头像大图"><img id="nav-avatar" src="assets/img/avatar-placeholder.svg" class="w-8 h-8 rounded-full object-cover border border-outline-variant bg-surface-container" alt="张晓斌头像" width="32" height="32"/></a></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- Page Layout Wrapper -->
+<div class="max-w-7xl mx-auto px-margin lg:px-margin-desktop py-space-md lg:py-space-lg w-full">
+<!-- Top Action Bar & Breadcrumb -->
+<div class="flex items-center justify-between gap-gutter pb-space-lg">
+<a class="group inline-flex items-center gap-space-xs font-label-code text-label-code uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors" data-path="projects" href="index.html#projects">
+<span class="material-symbols-outlined text-[18px] transition-transform group-hover:-translate-x-1">cloud_upload</span>
+<span data-i18n="project.backToList">返回项目列表</span>
+<span class="text-outline-variant">/</span>
+<span class="text-on-surface">CASE_01</span>
+</a>
+</div>
+<!-- Editorial Header: Asymmetrical 12-Column Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter lg:gap-gutter-desktop items-start pb-space-xl">
+<!-- Title & Hook (8 cols) -->
+<div class="lg:col-span-8 space-y-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">01</span>
+<span class="text-outline-variant font-label-code text-label-code">/</span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant">项目案例 · 归因看板</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight leading-tight">
+          电商投放经营 BI 看板与指标口径治理
+        </h1>
+<p class="font-body-lead text-body-lead text-on-surface-variant max-w-3xl leading-relaxed">
+          把一句「这个渠道是不是在亏」拆成 8 个可监控的指标、7 个可下钻的模块，让投放、运营、财务第一次用同一套口径说话。
+        </p>
+<!-- Metric Snapshot Preview Badges -->
+<div class="flex flex-wrap items-center gap-space-xs pt-space-xs">
+<span class="px-space-xs py-0.5 rounded-DEFAULT bg-surface-container-high text-on-surface font-label-code text-label-code">DAU: 450+ 业务线</span>
+<span class="px-space-xs py-0.5 rounded-DEFAULT bg-surface-container-high text-on-surface font-label-code text-label-code">指标收敛: 28 → 8</span>
+<span class="px-space-xs py-0.5 rounded-DEFAULT bg-surface-container-high text-on-surface font-label-code text-label-code">SQL更新频率: T+1</span>
+</div>
+</div>
+<!-- Metadata Box (4 cols) -->
+<div class="lg:col-span-4 bg-surface-container-lowest p-space-md lg:p-space-lg rounded-DEFAULT shadow-sm space-y-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">项目元数据</span>
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+</div>
+<div class="space-y-space-sm">
+<div>
+<div class="font-label-code text-label-code text-on-surface-variant uppercase">周期 / Timeline</div>
+<div class="font-body-default text-body-default text-on-surface font-medium mt-0.5">2025.12 — 2026.08</div>
+</div>
+<div>
+<div class="font-label-code text-label-code text-on-surface-variant uppercase">角色 / Role</div>
+<div class="font-body-default text-body-default text-on-surface font-medium mt-0.5">看板负责人：指标定义 / 模块搭建 / 日常维护</div>
+</div>
+<div>
+<div class="font-label-code text-label-code text-on-surface-variant uppercase">工具栈 / Stack</div>
+<div class="font-body-default text-body-default text-on-surface font-medium mt-0.5">Power BI · SQL · DAX · Excel Model</div>
+</div>
+<div class="pt-space-xs">
+<div class="font-label-code text-label-code text-on-surface-variant uppercase">线上看板 / Production View</div>
+<a class="inline-flex items-center gap-space-xs text-primary hover:text-surface-tint font-label-code text-label-code font-medium mt-1 group" href="https://bi-kanban.netlify.app" rel="noopener noreferrer" target="_blank">
+<span>bi-kanban.netlify.app</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Editorial Content Body: 12-Column Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter lg:gap-gutter-desktop items-start pt-space-md pb-space-xl">
+<!-- Left Column: Sticky Section Tracker / Context Labels -->
+<aside class="hidden lg:block lg:col-span-3 sticky top-24 space-y-space-md">
+<div class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant">案例深度解析</div>
+<nav class="space-y-space-xs font-label-code text-label-code">
+<a class="block py-1 text-on-surface-variant hover:text-primary transition-colors" href="#section-bg">01. 项目背景</a>
+<a class="block py-1 text-on-surface-variant hover:text-primary transition-colors" href="#section-duty">02. 我的职责</a>
+<a class="block py-1 text-on-surface-variant hover:text-primary transition-colors" href="#section-arch">03. 看板怎么搭的</a>
+<a class="block py-1 text-on-surface-variant hover:text-primary transition-colors" href="#section-governance">04. 口径治理难点</a>
+<a class="block py-1 text-on-surface-variant hover:text-primary transition-colors" href="#section-decision">05. 判定与决策体系</a>
+<a class="block py-1 text-on-surface-variant hover:text-primary transition-colors" href="#section-metrics">06. 核心治理指标</a>
+</nav>
+<!-- Dynamic Live Interactive Mini Widget -->
+<div class="p-space-md bg-surface-container rounded-DEFAULT space-y-space-xs mt-space-lg">
+<div class="font-label-caps text-label-caps text-on-surface-variant uppercase">口径模拟校验器</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">拖动体验：真实毛利率对回本周期的推导敏感性。</p>
+<div class="space-y-1 pt-1">
+<div class="flex justify-between font-label-code text-label-code">
+<span>毛利率假设</span>
+<span class="font-bold text-primary" id="margin-val">50%</span>
+</div>
+<input class="w-full h-1.5 bg-surface-container-high rounded-full appearance-none cursor-pointer accent-primary" id="margin-slider" max="75" min="30" type="range" value="50"/>
+</div>
+<div class="flex justify-between items-center pt-2 font-label-code text-label-code text-on-surface">
+<span>需复购笔数:</span>
+<span class="font-bold text-secondary text-headline-sm" id="repurchase-count">1.8 笔</span>
+</div>
+</div>
+</aside>
+<!-- Right Column: Case Deep Dive Articles -->
+<div class="lg:col-span-9 space-y-space-xl">
+<!-- Section: 项目背景 -->
+<section class="space-y-space-sm scroll-mt-24" id="section-bg">
+<div class="flex items-center gap-space-xs text-primary font-label-code text-label-code font-bold uppercase tracking-wider">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>01 / CONTEXT</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">项目背景</h2>
+<div class="space-y-space-sm font-body-default text-body-default text-on-surface-variant leading-relaxed">
+<p>
+              药品类目的投放以「前期投放亏损换取订单、后端依靠复购回本」为经营逻辑。但在很长一段时间内，原有报表只能回答「是否亏损」，却无法准确回答：
+            </p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm pt-space-xs">
+<div class="p-space-sm bg-surface-container-lowest rounded-DEFAULT shadow-sm">
+<span class="font-label-code text-label-code text-primary block">QUESTION 01</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">亏了多少？绝对值与边际敞口</span>
+</div>
+<div class="p-space-sm bg-surface-container-lowest rounded-DEFAULT shadow-sm">
+<span class="font-label-code text-label-code text-primary block">QUESTION 02</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">亏在谁身上？SKU 还是渠道补贴</span>
+</div>
+<div class="p-space-sm bg-surface-container-lowest rounded-DEFAULT shadow-sm">
+<span class="font-label-code text-label-code text-primary block">QUESTION 03</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">需要多少复购才能彻底补回来？</span>
+</div>
+</div>
+<p class="pt-space-xs">
+              本项目核心即在于把模糊的「战略性亏损」拆解成可监控、可归因的门槛指标，让投放、运营、财务三个部门共同用一套可以互相质证的口径对话。
+            </p>
+</div>
+</section>
+<!-- Section: 我的职责 -->
+<section class="space-y-space-sm scroll-mt-24" id="section-duty">
+<div class="flex items-center gap-space-xs text-primary font-label-code text-label-code font-bold uppercase tracking-wider">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>02 / RESPONSIBILITY</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">我的职责</h2>
+<ul class="space-y-space-sm font-body-default text-body-default text-on-surface-variant">
+<li class="flex items-start gap-space-sm">
+<span class="text-primary font-bold select-none">—</span>
+<div><strong class="text-on-surface">端到端看板生命周期管理：</strong>承担看板从指标定义、数据提取清洗、模块逻辑搭建到日常维护的全流程。</div>
+</li>
+<li class="flex items-start gap-space-sm">
+<span class="text-primary font-bold select-none">—</span>
+<div><strong class="text-on-surface">数据口径标准化与异常治理：</strong>解决全域电商多账期退款率颠簸、跨渠道统计口径冲突及脏数据清洗问题。</div>
+</li>
+<li class="flex items-start gap-space-sm">
+<span class="text-primary font-bold select-none">—</span>
+<div><strong class="text-on-surface">策略交互迭代与业务结论输出：</strong>主导产研协同，输出按周度下发的一线调价、止损、退款治理决策清单。</div>
+</li>
+</ul>
+</section>
+<!-- Section: 看板怎么搭的 -->
+<section class="space-y-space-md scroll-mt-24" id="section-arch">
+<div class="flex items-center gap-space-xs text-primary font-label-code text-label-code font-bold uppercase tracking-wider">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>03 / SYSTEM ARCHITECTURE</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">看板怎么搭的</h2>
+<!-- 4-Layer Architecture Visual Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Layer 1 -->
+<div class="p-space-md bg-surface-container-lowest rounded-DEFAULT shadow-sm space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-code text-label-code font-bold text-primary">LAYER 01 / 指标层</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">8 KEY METRICS</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                包含广告消耗、实际 GMV 扣退款、实际 ROI、首单缺口、CAC、实际客单价、每单缺口、退款率。统一计算逻辑、计算单位与实时更新节奏。
+              </p>
+</div>
+<!-- Layer 2 -->
+<div class="p-space-md bg-surface-container-lowest rounded-DEFAULT shadow-sm space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-code text-label-code font-bold text-secondary">LAYER 02 / 分析层</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">7 MODULES</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                亏损态势、回本门槛、回本门槛敏感性（毛利率到需复购单数）、商品投放象限（消耗 × ROI × 订单量）、渠道 ROI 与缺口、退款侵蚀 Top 10、决策清单。
+              </p>
+</div>
+<!-- Layer 3 -->
+<div class="p-space-md bg-surface-container-lowest rounded-DEFAULT shadow-sm space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-code text-label-code font-bold text-on-surface">LAYER 03 / 交互层</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">DYNAMIC SLICERS</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                时间区间、商品、渠道三类多级联动筛选，叠加毛利率假设滑块（默认 50%），保证同一份原始底表在不同经营假设下实时动态联动。
+              </p>
+</div>
+<!-- Layer 4 -->
+<div class="p-space-md bg-surface-container-lowest rounded-DEFAULT shadow-sm space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-code text-label-code font-bold text-tertiary">LAYER 04 / 口径层</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">CLEANED FORMULA</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                彻底废弃拍脑袋的标价口径，统一客单价为「实际 GMV ÷ 订单数」，彻底替换掉原始列约 25% 不符的虚高旧口径。
+              </p>
+</div>
+</div>
+</section>
+<!-- Section: 口径治理是这件事情的真正难点 -->
+<section class="space-y-space-sm scroll-mt-24" id="section-governance">
+<div class="flex items-center gap-space-xs text-primary font-label-code text-label-code font-bold uppercase tracking-wider">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>04 / DATA GOVERNANCE</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">口径治理是这件事情的真正难点</h2>
+<p class="font-body-default text-body-default text-on-surface-variant leading-relaxed">
+            指标口径不统一时，任何深度推论都可以被另一份报表轻易推翻。所以看板在底层数据治理上做了三件极其坚决的事：
+          </p>
+<div class="space-y-space-xs pt-space-xs">
+<div class="p-space-md bg-surface-container rounded-DEFAULT flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">filter_alt</span>
+<div class="space-y-0.5">
+<div class="font-body-default text-body-default text-on-surface font-semibold">对极端异常样本建立标注与排除规则</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">退款率超过 100% 的滞后对账单、零渠道曝光但挂靠消耗的异常点位、广告消耗为 0 的纯自然流量，均进行显式标示并在下钻细分子集时予以剔除，保证推论不失真。</div>
+</div>
+</div>
+<div class="p-space-md bg-surface-container rounded-DEFAULT flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">warning</span>
+<div class="space-y-0.5">
+<div class="font-body-default text-body-default text-on-surface font-semibold">显式标注数据缺口与不可比口径</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">缺用户 ID 无法计算 LTV；缺商品成本只能给出回本门槛的敏感性区间；未满月不可与整月直接对比，从界面根本上阻绝错误的分析偏见。</div>
+</div>
+</div>
+<div class="p-space-md bg-surface-container rounded-DEFAULT flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">contract</span>
+<div class="space-y-0.5">
+<div class="font-body-default text-body-default text-on-surface font-semibold">把使用边界直接写入看板本身，而不是写进说明文档</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">业务方在看数的那一刻就清楚知道哪些能用、哪些口径不能作为决策依据，把沟通摩擦降至最低。</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: 输出的是判断，不是报表 -->
+<section class="space-y-space-sm scroll-mt-24" id="section-decision">
+<div class="flex items-center gap-space-xs text-primary font-label-code text-label-code font-bold uppercase tracking-wider">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>05 / STRATEGIC OUTPUT</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">输出的是判断，不是报表</h2>
+<p class="font-body-default text-body-default text-on-surface-variant leading-relaxed">
+            量化了「战略性亏损」的判定逻辑：实际 ROI 盈亏线 1.00、首单缺口、每单缺口，以及回本所需复购单数。按商品与渠道给出加量、止损、退款治理的优先排序，形成一份可以直接执行的决策清单。
+          </p>
+<!-- Core Metric Grid Summary -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md pt-space-md">
+<div class="p-space-md bg-surface-container-lowest rounded-DEFAULT shadow-sm">
+<div class="font-metric-stat text-metric-stat text-on-surface">8</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">核心 KPI 指标统一口径</div>
+</div>
+<div class="p-space-md bg-surface-container-lowest rounded-DEFAULT shadow-sm">
+<div class="font-metric-stat text-metric-stat text-on-surface">7</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">分析模块（含决策清单）</div>
+</div>
+<div class="p-space-md bg-surface-container-lowest rounded-DEFAULT shadow-sm">
+<div class="font-metric-stat text-metric-stat text-primary">25%</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">旧客单价口径的偏差被替换</div>
+</div>
+</div>
+<!-- Highlight / Deduction Callout Box (Swiss accent bar) -->
+<div class="mt-space-lg p-space-md lg:p-space-lg bg-surface-container-low rounded-DEFAULT border-l-4 border-primary space-y-space-xs">
+<div class="font-label-caps text-label-caps uppercase text-primary font-bold">CORE PHILOSOPHY / 核心认知</div>
+<p class="font-headline-sm text-headline-sm text-on-surface italic leading-snug">
+              “看板的价值不在把数字画出来，而在让「亏损」这个词有了可以被拆解、被追责、被决策的定义。”
+            </p>
+</div>
+</section>
+</div>
+</div>
+<!-- Editorial Bottom Switcher: Next Project Link -->
+<div class="pt-space-xl pb-space-lg">
+<a class="group flex items-center justify-between p-space-lg bg-surface-container-lowest hover:bg-surface-container transition-all rounded-DEFAULT shadow-sm" data-path="case-02" href="project-02.html">
+<div class="space-y-1">
+<div class="font-label-code text-label-code text-on-surface-variant uppercase tracking-wider">下一个案例 / Next Case</div>
+<div class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors flex items-center gap-space-sm">
+<span>免邮政策归因分析</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase px-2 py-0.5 bg-surface-container rounded-DEFAULT">CASE 02</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-high group-hover:bg-primary group-hover:text-on-primary flex items-center justify-center transition-all group-hover:translate-x-1">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</div>
+</a>
+</div>
+</div>
+</div>
+<!-- Inline Interaction Behavior -->
+<script>
+  (function () {
+    var slider = document.getElementById('margin-slider');
+    var marginVal = document.getElementById('margin-val');
+    var count = document.getElementById('repurchase-count');
+    if (slider && marginVal && count) {
+      slider.addEventListener('input', function (e) {
+        var val = parseInt(e.target.value, 10) || 0;
+        marginVal.textContent = val + '%';
+        count.textContent = val > 0 ? (90 / val).toFixed(1) + ' 笔' : '—';
+      });
+    }
+  })();
+</script></main><footer class="w-full bg-surface-container-lowest mt-space-xl"><div class="max-w-7xl mx-auto px-margin lg:px-margin-desktop py-space-xl"><div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter"><div class="space-y-space-xs"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm uppercase text-on-surface">张 晓 斌</span><span class="font-label-code text-label-code text-on-surface-variant">© 2026 <span data-i18n="footer.rights">版权所有</span></span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-2xl">数据规范与保密说明：本作品集所呈现项目指标均经过脱敏与指数化标准化转换处理（Desensitized & Scaled Data），用以客观展示分析框架、归因模型及业务推导逻辑。</p></div><div class="flex items-center gap-space-md"><a class="inline-flex items-center gap-space-xs font-label-code text-label-code text-outline hover:text-primary transition-colors" href="admin.html" rel="nofollow"><span data-i18n="footer.admin">管理入口</span></a><a class="inline-flex items-center gap-space-xs font-label-code text-label-code text-on-surface-variant hover:text-primary transition-colors" href="#top"><span class="material-symbols-outlined text-[16px]">north</span><span data-i18n="footer.backToTop">返回顶部</span></a></div></div></div></footer>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.Shell) return;
+    Shell.initOwnerState();
+    Shell.initReveal();
+
+    var resume = document.getElementById('resume-link');
+    if (resume) {
+      resume.addEventListener('click', function (e) {
+        if (resume.getAttribute('href') === '#') {
+          e.preventDefault();
+          Shell.toast('简历文件尚未上传，可在后台「基本信息」中填写链接');
+        }
+      });
+    }
+
+    if (window.ContentStore) {
+      ContentStore.onChange(function (data) {
+        if (!data || !data.profile) return;
+        Shell.bindAvatar(document.getElementById('nav-avatar'), data.profile);
+      });
+      ContentStore.bootstrap();
+    }
+  });
+</script>
+</body></html>

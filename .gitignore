@@ -1,0 +1,16 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.netlify/
+
+# IDE / 系统
+.codebuddy/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 本地临时文件与备份
+*.log
+_tmp*
+*.bak

@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin
+Disallow: /data/
+Disallow: /_1/
+Disallow: /_2/
+Disallow: /01_bi/
+Disallow: /02_20_gmv_6.3/
+Disallow: /03/
+Disallow: /.png_1/
+Disallow: /.png_2/
+Disallow: /swiss_metric_editorial/
+Disallow: /supabase/
