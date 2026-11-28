@@ -100,9 +100,16 @@
 
 ```bash
 # 任选其一，务必用 HTTP 服务而不是 file://（否则跨域请求会失败）
-python -m http.server 5180
+# 推荐：用 --directory 显式指定站点目录，不依赖当前所在目录
+python -m http.server 5180 --directory "e:/WorkBuddy工作空间/个人简历/个人网站"
+
+# 或者先进入站点根目录再启动
+cd "e:/WorkBuddy工作空间/个人简历/个人网站" && python -m http.server 5180
+
 npx serve .
 ```
+
+> 服务的文档根目录必须是站点根目录（`index.html` 所在层级）。若在别的目录启动，访问 `/project-03.html` 会返回 **404**，虽然服务本身是「启动成功」的。用浏览器打开 `http://127.0.0.1:5180/` 看到的若不是站点目录列表，就说明启动目录不对。
 
 - 首页：<http://127.0.0.1:5180/index.html>
 - 后台：<http://127.0.0.1:5180/admin.html>
