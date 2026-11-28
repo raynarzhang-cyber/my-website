@@ -354,7 +354,7 @@ select 1, '张晓斌', 'ZXB', '电商数据分析师', '泉州', '2002.04',
   'GMV 是怎么涨的', 'AVAILABLE FOR HIRE (2026)', '随时可到岗', 'emerald',
   '168334324@qq.com', '181 6093 1321',
   '[{"icon":"terminal","text":"SQL & Python 核心建模"},{"icon":"monitoring","text":"全链路 BI 看板治理"},{"icon":"troubleshoot","text":"深度归因与决策输出"}]'::jsonb,
-  '[{"label":"KPI-01 / 指标收敛","icon":"dashboard_customize","value":"8","caption":"核心指标口径统一在一块看板，消除跨部门 25% 统计歧义","tone":"ink"},{"label":"KPI-02 / 分析阵列","icon":"view_kanban","value":"7","caption":"分析模块下钻结构：从亏损态势、回本门槛到决策落地清单","tone":"ink"},{"label":"KPI-03 / 帕累托倾斜","icon":"pie_chart","value":"60%","caption":"累计 GMV 来自 15% 的高价值复购用户，完成精准客群分层","tone":"primary"},{"label":"KPI-04 / 样本吞吐量","icon":"dataset","value":"10万+","caption":"单次分析覆盖的细粒度明细交易数据，支持多端归因交叉验证","tone":"ink"}]'::jsonb,
+  '[{"label":"KPI-01 / 指标收敛","icon":"dashboard_customize","value":"8","caption":"核心指标口径统一在一块看板，消除跨部门 25% 统计歧义","tone":"ink"},{"label":"KPI-02 / 分析阵列","icon":"view_kanban","value":"7","caption":"分析模块下钻结构：从亏损态势、回本门槛到决策落地清单","tone":"ink"},{"label":"KPI-03 / 转化断崖","icon":"filter_alt","value":"13.3%","caption":"产品页→支付页的转化断崖，四段漏斗中最低的一段","tone":"primary"},{"label":"KPI-04 / 样本与链路","icon":"dataset","value":"90,400","caption":"用户样本 + 5 张页面级行为表，覆盖首页到支付完成页","tone":"ink"}]'::jsonb,
   '{"school":"泉州职业技术大学","major":"软件工程（本科）","period":"2020.09 — 2024.06","note":"可远程 / 可到岗"}'::jsonb,
   '{"kicker":"BUSINESS CONVERSATION / 2026 INQUIRY","title":"你手上也有一组「说不清为什么」的数字？","desc":"无论是投放 ROI 倒挂、AOV 虚假上升，还是高流失率的漏斗归因，欢迎直接发邮件或电话交流，我们用数据与逻辑解决它。"}'::jsonb,
   '数据规范与保密说明：本作品集所呈现项目指标均经过脱敏与指数化标准化转换处理（Desensitized & Scaled Data），用以客观展示分析框架、归因模型及业务推导逻辑。'
@@ -368,9 +368,9 @@ select * from (values
   ('free-shipping-attribution', 2, '免邮政策归因分析：订单 -20% 与 GMV +6.3% 的结构分解',
    '门槛从 $10 提到 $15，订单 -20%、GMV +6.3%。用购物篮集合关系分组，证明订单降幅 100% 来自「订单合并」，而非需求下滑。',
    array['归因分析','恒等拆解','AOV 陷阱','集合论建模'], '2025', '', 'static', 'project-02.html', '', 2),
-  ('rfm-churn-prediction', 3, '电商业务数据分析与增长策略及流失预测',
-   '10 万+ 条交易数据，从原始明细走到三项可执行建议：用户召回、商品组合优化、广告投放聚焦。',
-   array['RFM 分层','漏斗分析','关联规则','随机森林预测'], '2025', '', 'static', 'project-03.html', '', 3)
+  ('rfm-churn-prediction', 3, '电商下单转化率分析与预测建模',
+   '90,400 名用户与 5 张页面级行为表，把下单转化拆成四段漏斗，锁定产品页→支付页 13.3% 的断崖，再用可解释的分类模型排出优化优先级。',
+   array['漏斗分析','维度下钻','特征工程','分类模型'], '2026', '2025.12 - 2026.08', 'static', 'project-03.html', '', 3)
 ) as seed(slug, idx, title, summary, tags, year, timeframe, detail_type, static_file, external_url, sort_order)
 where not exists (select 1 from public.projects);
 

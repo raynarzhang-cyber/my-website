@@ -69,17 +69,17 @@ window.__SITE_CONTENT__ = {
         "tone": "ink"
       },
       {
-        "label": "KPI-03 / 帕累托倾斜",
-        "icon": "pie_chart",
-        "value": "60%",
-        "caption": "累计 GMV 来自 15% 的高价值复购用户，完成精准客群分层",
+        "label": "KPI-03 / 转化断崖",
+        "icon": "filter_alt",
+        "value": "13.3%",
+        "caption": "产品页→支付页的转化断崖，四段漏斗中最低的一段",
         "tone": "primary"
       },
       {
-        "label": "KPI-04 / 样本吞吐量",
+        "label": "KPI-04 / 样本与链路",
         "icon": "dataset",
-        "value": "10万+",
-        "caption": "单次分析覆盖的细粒度明细交易数据，支持多端归因交叉验证",
+        "value": "90,400",
+        "caption": "用户样本 + 5 张页面级行为表，覆盖首页到支付完成页",
         "tone": "ink"
       }
     ],
@@ -431,26 +431,26 @@ window.__SITE_CONTENT__ = {
       "id": "seed-project-03",
       "slug": "rfm-churn-prediction",
       "idx": 3,
-      "title": "电商业务数据分析与增长策略及流失预测",
-      "title_en": "E-commerce Growth Strategy & Churn Prediction",
-      "summary": "10 万+ 条交易数据，从原始明细走到三项可执行建议：用户召回、商品组合优化、广告投放聚焦。",
-      "summary_en": "From 100K+ raw transactions to three executable moves: win-back targeting, product bundling, and focused ad spend.",
+      "title": "电商下单转化率分析与预测建模",
+      "title_en": "E-commerce Checkout Conversion Analysis & Prediction Modeling",
+      "summary": "90,400 名用户与 5 张页面级行为表，把下单转化拆成四段漏斗，锁定产品页→支付页 13.3% 的断崖，再用可解释的分类模型排出优化优先级。",
+      "summary_en": "90,400 users and five page-level behavior tables: a four-step checkout funnel pinned the 13.3% product-to-payment cliff, then an interpretable classifier ranked the fixes.",
       "tags": [
-        "RFM 分层",
         "漏斗分析",
-        "关联规则",
-        "随机森林预测"
+        "维度下钻",
+        "特征工程",
+        "分类模型"
       ],
       "tags_en": [
-        "RFM segmentation",
         "Funnel analysis",
-        "Association rules",
-        "Random forest"
+        "Segment drill-down",
+        "Feature engineering",
+        "Classification model"
       ],
-      "year": "2025",
-      "timeframe": "",
-      "outcome": "Apriori 关联组合带动客单提升 8.4%",
-      "outcome_en": "Apriori bundles lifted AOV by 8.4%",
+      "year": "2026",
+      "timeframe": "2025.12 - 2026.08",
+      "outcome": "随机森林调参后 F1 0.622，三模型最佳",
+      "outcome_en": "Tuned random forest reached the best F1 of 0.622 across three models",
       "detail_type": "static",
       "static_file": "project-03.html",
       "external_url": "",
@@ -459,19 +459,19 @@ window.__SITE_CONTENT__ = {
           "cards": [
             {
               "icon": "filter_alt",
-              "label": "全链路漏斗瓶颈锁定",
-              "text": "产品页→支付页转化仅 13.3%，识别为最核心流失断崖；桌面端支付完成率比移动端高 4 个百分点，指引优先重构移动端收银台表单。"
+              "label": "四段漏斗定位断崖",
+              "text": "主页→列表页 73.4%、列表页→产品页 68.1%、产品页→支付页 13.3%、支付页→完成页 33.1%，最大流失锁定在产品页→支付页。"
+            },
+            {
+              "icon": "tune",
+              "label": "缺失字段与异常值治理",
+              "text": "按字段关联规律推断填补 source / operative_system / device 等缺失项；age 与 total_pages_visited 的异常值结合业务判断保留，不机械剔除。"
             },
             {
               "icon": "model_training",
-              "label": "机器学习分类与特征权重",
-              "text": "对比逻辑回归与随机森林，解决正负样本 2% 严重不平衡。特征分析证实「浏览深度 (total_pages_visited)」以 0.78 贡献度绝对主导购买预测。"
-            },
-            {
-              "icon": "trending_up",
-              "label": "场景化落地动作",
+              "label": "2% 正样本下的建模取舍",
               "tone": "accent",
-              "text": "落地策略：深浏览未下单用户自动化推送限时满减；根据 Apriori 强关联规则组合高低频连带销售，客单提升 8.4%。"
+              "text": "逻辑回归、决策树、随机森林横向对比并调参，随机森林 precision 0.760 / recall 0.526 / F1 0.622；total_pages_visited 重要性约 0.78。"
             }
           ]
         }
@@ -481,88 +481,89 @@ window.__SITE_CONTENT__ = {
           "cards": [
             {
               "icon": "filter_alt",
-              "label": "Funnel bottleneck",
-              "text": "Product page to payment converts at only 13.3%, the steepest drop in the funnel. Desktop checkout completes 4 percentage points more often than mobile, pointing to a mobile checkout redesign first."
+              "label": "Four-step funnel",
+              "text": "Home → list 73.4%, list → product 68.1%, product → payment 13.3%, payment → completion 33.1%. The cliff sits squarely between product and payment."
+            },
+            {
+              "icon": "tune",
+              "label": "Missing values & outliers",
+              "text": "Missing source, operative_system and device fields were inferred from field-to-field regularities; age and total_pages_visited outliers were kept on business judgement rather than boxplot deletion."
             },
             {
               "icon": "model_training",
-              "label": "Modeling & feature weights",
-              "text": "Logistic regression was compared with random forest to handle a 2% positive-class imbalance. Feature importance showed browsing depth (total_pages_visited) dominates purchase prediction at 0.78 contribution."
-            },
-            {
-              "icon": "trending_up",
-              "label": "Actionable plays",
+              "label": "Modeling at a 2% positive rate",
               "tone": "accent",
-              "text": "Deep-browse non-buyers receive automated limited-time discounts; Apriori association rules combine high- and low-frequency items, lifting AOV by 8.4%."
+              "text": "Logistic regression, decision tree and random forest were compared and tuned. The random forest reached precision 0.760 / recall 0.526 / F1 0.622, with total_pages_visited at roughly 0.78 importance."
             }
           ]
         },
         "meta": {
-          "timeline": "2025",
-          "role": "Analysis owner: funnel / segmentation / modeling",
-          "stack": "Python · Pandas · Scikit-learn · Matplotlib",
+          "timeline": "2025.12 — 2026.08",
+          "role": "Data cleaning & feature engineering, funnel drill-down, model tuning and explanation",
+          "stack": "Python · Pandas · NumPy · Scikit-learn · Matplotlib",
           "link": ""
         },
         "badges": [
-          "100K+ transactions",
-          "13.3% funnel conversion",
-          "AOV +8.4%"
+          "90,400 users",
+          "5 page-level tables",
+          "13.3% product → payment",
+          "RF P 0.760 · R 0.526 · F1 0.622"
         ],
-        "summary_lead": "Three levers, one dataset: stop the funnel leak, bundle the right items, and spend only where intent is proven.",
+        "summary_lead": "A four-step funnel replaced “conversion is low” with “this exact step is the cliff, for this exact segment”.",
         "sections": [
           {
             "id": "context",
             "kicker": "01 / CONTEXT",
-            "title": "Where growth was leaking",
-            "html": "<p>With more than <strong>100K transactions</strong>, the question was not “how are we doing” but “which specific leak is worth fixing first”. The funnel showed a 13.3% product-to-payment conversion.</p>",
+            "title": "Where the conversion was actually lost",
+            "html": "<p>An international e-commerce business (app + web) knew its checkout conversion was low, but not which page to fix first. The data covered <strong>90,400 users</strong> and five page-level behavior tables: home, list, product, payment and payment completion.</p>",
             "points": [
               {
                 "label": "LEAK 01",
-                "text": "Product page → payment converts at 13.3%"
+                "text": "Product → payment converts at 13.3%, the steepest drop"
               },
               {
                 "label": "LEAK 02",
-                "text": "Mobile checkout completes 4pp less often than desktop"
+                "text": "Payment → completion is 35.6% on desktop but 31.2% on mobile"
               },
               {
                 "label": "LEAK 03",
-                "text": "High-intent browsers leave without an order"
+                "text": "China converts 27.4% on the same step, well below the average"
               }
             ]
           },
           {
             "id": "method",
             "kicker": "02 / METHOD",
-            "title": "Segment, model, then explain",
-            "html": "<p>RFM segmentation separated high-value repeat buyers from at-risk cohorts. A purchase classifier compared logistic regression with random forest under a 2% positive rate, and feature importance translated the model back into business language.</p><ul><li>Browsing depth (total_pages_visited) is the strongest signal</li><li>Apriori rules identify high/low-frequency item pairs</li><li>Funnel steps compared by device</li></ul>",
+            "title": "Clean, drill down, then model",
+            "html": "<p>Missing fields were filled by inference from related fields, and outliers kept on business judgement — deleting heavy browsers from boxplots would have removed the very signal we needed. A four-step funnel then isolated the cliff, and a classifier compared logistic regression, decision tree and random forest under a 2% positive rate.</p><ul><li>Continuous features standardized, categorical features One-Hot / Label encoded</li><li>Grid search and random search for tuning</li><li>Feature importance and partial dependence to explain the model</li></ul>",
             "metrics": [
               {
-                "label": "Transactions",
-                "value": "100K+",
-                "caption": "Raw order-line detail"
+                "label": "Users",
+                "value": "90,400",
+                "caption": "Five page-level behavior tables"
               },
               {
-                "label": "Funnel conversion",
+                "label": "Product → payment",
                 "value": "13.3%",
-                "caption": "Product page → payment"
+                "caption": "Steepest funnel drop"
               },
               {
-                "label": "Top feature weight",
+                "label": "Random forest F1",
+                "value": "0.622",
+                "caption": "Precision 0.760 / recall 0.526"
+              },
+              {
+                "label": "Top feature",
                 "value": "0.78",
-                "caption": "Browsing depth"
-              },
-              {
-                "label": "AOV lift",
-                "value": "+8.4%",
-                "caption": "After Apriori bundling"
+                "caption": "total_pages_visited importance"
               }
             ]
           },
           {
             "id": "result",
             "kicker": "03 / RESULT",
-            "title": "Three executable moves",
-            "html": "<p><strong>1. Win-back:</strong> high-intent, deep-browse non-buyers receive automated limited-time offers.<br/><strong>2. Bundling:</strong> Apriori association rules pair high- and low-frequency items, lifting AOV by <strong>8.4%</strong>.<br/><strong>3. Checkout:</strong> mobile payment form is the first redesign target, given the 4pp completion gap.</p>"
+            "title": "Three actions with a way to verify each",
+            "html": "<p><strong>1. Product page:</strong> information completeness, shipping and payment options come first — 13.3% says the decision breaks before checkout.<br/><strong>2. Mobile checkout:</strong> completion trails desktop by about 4pp, so payment flow and page performance are the first lever.<br/><strong>3. Win-back &amp; China:</strong> re-target deep-browse non-buyers, and investigate China's payment step separately (27.4%) instead of copying other markets' conclusions.</p>"
           }
         ]
       },
