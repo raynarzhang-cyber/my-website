@@ -12,6 +12,12 @@
   to = "/admin.html"
   status = 200
 
+# 项目 3 旧 slug 301（slug 已改为 conversion-funnel）
+[[redirects]]
+  from = "/rfm-churn-prediction"
+  to = "/project-03.html"
+  status = 301
+
 # 设计稿源文件与数据库脚本不对外暴露
 [[redirects]]
   from = "/_1/*"

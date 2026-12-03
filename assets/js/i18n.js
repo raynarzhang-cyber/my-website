@@ -35,7 +35,7 @@
       'section.verified': '已实名认证与脱敏认证',
 
       'card.addTitle': '+ 添加新的商业数据分析项目',
-      'card.addDesc': '支持一键新增 SQL 指标项目、Python 算法模型或 Power BI 看板成果',
+      'card.addDesc': '支持一键新增 SQL 指标项目、Python 算法模型或经营看板成果',
       'card.addAction': '新增案例',
 
       'contact.tel': '电话',
@@ -113,7 +113,7 @@
       'section.verified': 'Identity and data verified',
 
       'card.addTitle': '+ Add a new data analytics project',
-      'card.addDesc': 'Add SQL metric projects, Python models or Power BI dashboards in one form',
+      'card.addDesc': 'Add SQL metric projects, Python models or analysis dashboards in one form',
       'card.addAction': 'NEW CASE',
 
       'contact.tel': 'TEL',

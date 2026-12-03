@@ -3,8 +3,8 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>电商投放经营 BI 看板与指标口径治理 / 张晓斌</title>
-<meta name="description" content="把「这个渠道是不是在亏」拆成 8 个可监控指标与 7 个可下钻模块的完整推导演示。"/>
+<title>电商投放经营分析与回本门槛判定 / 张晓斌</title>
+<meta name="description" content="13 个月、8,223 万元投放消耗，把「这个渠道是不是在亏」拆成 8 个指标、7 个模块，并给出加量 / 止损的优先排序。"/>
 <meta name="theme-color" content="#fcf8f8"/>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"/>
   <link href="assets/fonts/fonts.css" rel="stylesheet" />
@@ -37,19 +37,19 @@
 <div class="flex items-center gap-space-sm">
 <span class="font-headline-sm text-headline-sm text-primary font-bold">01</span>
 <span class="text-outline-variant font-label-code text-label-code">/</span>
-<span class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant">项目案例 · 归因看板</span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant">项目案例 · 经营分析与回本判定</span>
 </div>
 <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight leading-tight">
-          电商投放经营 BI 看板与指标口径治理
+          电商投放经营分析与回本门槛判定
         </h1>
 <p class="font-body-lead text-body-lead text-on-surface-variant max-w-3xl leading-relaxed">
-          把一句「这个渠道是不是在亏」拆成 8 个可监控的指标、7 个可下钻的模块，让投放、运营、财务第一次用同一套口径说话。
+          13 个月、8,223 万元投放消耗、21 个商品、12 个渠道：把「这个渠道是不是在亏」拆成 8 个可监控的指标、7 个可下钻的模块，并把结论落成加量 / 止损的优先排序。
         </p>
 <!-- Metric Snapshot Preview Badges -->
 <div class="flex flex-wrap items-center gap-space-xs pt-space-xs">
-<span class="px-space-xs py-0.5 rounded-DEFAULT bg-surface-container-high text-on-surface font-label-code text-label-code">DAU: 450+ 业务线</span>
+<span class="px-space-xs py-0.5 rounded-DEFAULT bg-surface-container-high text-on-surface font-label-code text-label-code">13 个月 / 8,223 万消耗</span>
 <span class="px-space-xs py-0.5 rounded-DEFAULT bg-surface-container-high text-on-surface font-label-code text-label-code">指标收敛: 28 → 8</span>
-<span class="px-space-xs py-0.5 rounded-DEFAULT bg-surface-container-high text-on-surface font-label-code text-label-code">SQL更新频率: T+1</span>
+<span class="px-space-xs py-0.5 rounded-DEFAULT bg-surface-container-high text-on-surface font-label-code text-label-code">更新频率: T+1</span>
 </div>
 </div>
 <!-- Metadata Box (4 cols) -->
@@ -65,11 +65,11 @@
 </div>
 <div>
 <div class="font-label-code text-label-code text-on-surface-variant uppercase">角色 / Role</div>
-<div class="font-body-default text-body-default text-on-surface font-medium mt-0.5">看板负责人：指标定义 / 模块搭建 / 日常维护</div>
+<div class="font-body-default text-body-default text-on-surface font-medium mt-0.5">从零搭建 / 指标定义与口径治理 / 前端交互实现 / 上线部署</div>
 </div>
 <div>
 <div class="font-label-code text-label-code text-on-surface-variant uppercase">工具栈 / Stack</div>
-<div class="font-body-default text-body-default text-on-surface font-medium mt-0.5">Power BI · SQL · DAX · Excel Model</div>
+<div class="font-body-default text-body-default text-on-surface font-medium mt-0.5">SQL · Supabase (PostgreSQL) · 自建前端 · Netlify</div>
 </div>
 <div class="pt-space-xs">
 <div class="font-label-code text-label-code text-on-surface-variant uppercase">线上看板 / Production View</div>
@@ -97,7 +97,7 @@
 <!-- Dynamic Live Interactive Mini Widget -->
 <div class="p-space-md bg-surface-container rounded-DEFAULT space-y-space-xs mt-space-lg">
 <div class="font-label-caps text-label-caps text-on-surface-variant uppercase">口径模拟校验器</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">拖动体验：真实毛利率对回本周期的推导敏感性。</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">拖动体验：每单缺口需要几单复购才能补平（全盘口径 = 每单缺口 38.8 元 ÷ 客单价 136.5 元 ÷ 毛利率）。</p>
 <div class="space-y-1 pt-1">
 <div class="flex justify-between font-label-code text-label-code">
 <span>毛利率假设</span>
@@ -106,8 +106,25 @@
 <input class="w-full h-1.5 bg-surface-container-high rounded-full appearance-none cursor-pointer accent-primary" id="margin-slider" max="75" min="30" type="range" value="50"/>
 </div>
 <div class="flex justify-between items-center pt-2 font-label-code text-label-code text-on-surface">
-<span>需复购笔数:</span>
-<span class="font-bold text-secondary text-headline-sm" id="repurchase-count">1.8 笔</span>
+<span>每单缺口需几单复购补平</span>
+<span class="font-bold text-secondary text-headline-sm" id="repurchase-count">0.57 笔</span>
+</div>
+<div class="pt-2 border-t border-outline-variant/60 space-y-1">
+<div class="font-label-caps text-label-caps text-on-surface-variant uppercase">三档对照 / 全盘口径</div>
+<div class="grid grid-cols-3 gap-1 font-label-code text-[11px] text-center">
+<div class="bg-surface-container-high rounded-DEFAULT py-1">
+<div class="text-on-surface-variant">40%</div>
+<div class="font-bold text-on-surface">0.71 单</div>
+</div>
+<div class="bg-primary-container rounded-DEFAULT py-1">
+<div class="text-on-primary/70">50%</div>
+<div class="font-bold text-on-primary">0.57 单</div>
+</div>
+<div class="bg-surface-container-high rounded-DEFAULT py-1">
+<div class="text-on-surface-variant">60%</div>
+<div class="font-bold text-on-surface">0.47 单</div>
+</div>
+</div>
 </div>
 </div>
 </aside>
@@ -153,7 +170,7 @@
 <ul class="space-y-space-sm font-body-default text-body-default text-on-surface-variant">
 <li class="flex items-start gap-space-sm">
 <span class="text-primary font-bold select-none">—</span>
-<div><strong class="text-on-surface">端到端看板生命周期管理：</strong>承担看板从指标定义、数据提取清洗、模块逻辑搭建到日常维护的全流程。</div>
+<div><strong class="text-on-surface">端到端交付：</strong>从指标定义、数据提取清洗、模块逻辑搭建到前端上线部署的全流程。</div>
 </li>
 <li class="flex items-start gap-space-sm">
 <span class="text-primary font-bold select-none">—</span>
@@ -244,8 +261,15 @@
 <div class="p-space-md bg-surface-container rounded-DEFAULT flex items-start gap-space-sm">
 <span class="material-symbols-outlined text-primary text-[20px] mt-0.5">contract</span>
 <div class="space-y-0.5">
-<div class="font-body-default text-body-default text-on-surface font-semibold">把使用边界直接写入看板本身，而不是写进说明文档</div>
-<div class="font-body-sm text-body-sm text-on-surface-variant">业务方在看数的那一刻就清楚知道哪些能用、哪些口径不能作为决策依据，把沟通摩擦降至最低。</div>
+<div class="font-body-default text-body-default text-on-surface font-semibold">使用边界同时落在两处：看板本身 + 固化为文档</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">业务方在看数那一刻就知道哪些口径不能作为决策依据；同时固化为《8 项 KPI 口径与不可比情形清单》，新人接手或口径争议时以文档为准。</div>
+</div>
+</div>
+<div class="p-space-md bg-surface-container rounded-DEFAULT flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">calculate</span>
+<div class="space-y-0.5">
+<div class="font-body-default text-body-default text-on-surface font-semibold">ROI 重算：按 SUM(实际 GMV) / SUM(消耗) 重新聚合</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">替代原报表「各行 ROI 求平均」的口径，消除 20 个百分点以上的大盘偏差；前端 GMV 与扣退款 GMV 的差额，被还原进每个渠道的盈亏判断。</div>
 </div>
 </div>
 </div>
@@ -258,7 +282,7 @@
 </div>
 <h2 class="font-headline-md text-headline-md text-on-surface">输出的是判断，不是报表</h2>
 <p class="font-body-default text-body-default text-on-surface-variant leading-relaxed">
-            量化了「战略性亏损」的判定逻辑：实际 ROI 盈亏线 1.00、首单缺口、每单缺口，以及回本所需复购单数。按商品与渠道给出加量、止损、退款治理的优先排序，形成一份可以直接执行的决策清单。
+            量化了「战略性亏损」的判定逻辑：实际 ROI 盈亏线 1.00、首单缺口、每单缺口，以及回本所需复购单数。按商品与渠道给出加量、止损、退款治理的优先排序，形成可以直接执行的决策清单——10 项建议中 8 项进入每周投放评审并被实际执行。
           </p>
 <!-- Core Metric Grid Summary -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md pt-space-md">
@@ -312,11 +336,11 @@
       slider.addEventListener('input', function (e) {
         var val = parseInt(e.target.value, 10) || 0;
         marginVal.textContent = val + '%';
-        count.textContent = val > 0 ? (90 / val).toFixed(1) + ' 笔' : '—';
+        count.textContent = val > 0 ? (28.425 / val).toFixed(2) + ' 笔' : '—';
       });
     }
   })();
-</script></main><footer class="w-full bg-surface-container-lowest mt-space-xl"><div class="max-w-7xl mx-auto px-margin lg:px-margin-desktop py-space-xl"><div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter"><div class="space-y-space-xs"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm uppercase text-on-surface">张 晓 斌</span><span class="font-label-code text-label-code text-on-surface-variant">© 2026 <span data-i18n="footer.rights">版权所有</span></span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-2xl">数据规范与保密说明：本作品集所呈现项目指标均经过脱敏与指数化标准化转换处理（Desensitized & Scaled Data），用以客观展示分析框架、归因模型及业务推导逻辑。</p></div><div class="flex items-center gap-space-md"><a class="inline-flex items-center gap-space-xs font-label-code text-label-code text-outline hover:text-primary transition-colors" href="admin.html" rel="nofollow"><span data-i18n="footer.admin">管理入口</span></a><a class="inline-flex items-center gap-space-xs font-label-code text-label-code text-on-surface-variant hover:text-primary transition-colors" href="#top"><span class="material-symbols-outlined text-[16px]">north</span><span data-i18n="footer.backToTop">返回顶部</span></a></div></div></div></footer>
+</script></main><footer class="w-full bg-surface-container-lowest mt-space-xl"><div class="max-w-7xl mx-auto px-margin lg:px-margin-desktop py-space-xl"><div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter"><div class="space-y-space-xs"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm uppercase text-on-surface">张 晓 斌</span><span class="font-label-code text-label-code text-on-surface-variant">© 2026 <span data-i18n="footer.rights">版权所有</span></span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-2xl">数据说明：涉及真实业务的数据已隐去品牌名、商品名与合作方名称；所有数值取自原始报表或原始数据集，未作缩放、指数化或人为调整。分析框架与结论均可按原始口径复盘。</p></div><div class="flex items-center gap-space-md"><a class="inline-flex items-center gap-space-xs font-label-code text-label-code text-outline hover:text-primary transition-colors" href="admin.html" rel="nofollow"><span data-i18n="footer.admin">管理入口</span></a><a class="inline-flex items-center gap-space-xs font-label-code text-label-code text-on-surface-variant hover:text-primary transition-colors" href="#top"><span class="material-symbols-outlined text-[16px]">north</span><span data-i18n="footer.backToTop">返回顶部</span></a></div></div></div></footer>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     if (!window.Shell) return;
