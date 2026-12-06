@@ -70,12 +70,6 @@
           <span class="font-medium" data-i18n="nav.resume">简历</span>
           <span class="material-symbols-outlined text-[16px] text-primary">arrow_outward</span>
         </a>
-        <a data-admin-link
-          class="editable-only inline-flex items-center justify-center p-2 rounded-DEFAULT bg-surface-container-high hover:bg-primary-container hover:text-on-primary transition-colors text-on-surface-variant"
-          href="admin.html" title="管理后台（仅本人可见）">
-          <span class="material-symbols-outlined text-[18px]">edit_document</span>
-          <span class="sr-only" data-i18n="nav.adminAria">管理后台</span>
-        </a>
         <a class="avatar-trigger block" href="#top" data-avatar-host aria-label="查看头像大图">
           <img id="nav-avatar" src="assets/img/avatar-placeholder.svg" class="w-8 h-8 rounded-full object-cover border border-outline-variant ml-space-xs bg-surface-container"
             alt="张晓斌头像" width="32" height="32" />
@@ -176,13 +170,7 @@
               </a>
             </div>
 
-            <div class="flex items-center justify-between pt-1">
-              <a data-admin-link data-edit-entry
-                class="editable-only text-left font-label-caps text-label-caps text-primary hover:underline items-center gap-1"
-                href="admin.html">
-                <span class="material-symbols-outlined text-[14px]">tune</span>
-                <span data-i18n="cms.manage">管理与更新档案</span>
-              </a>
+            <div class="flex items-center justify-end pt-1">
               <span class="font-label-code text-[10px] text-outline" id="footer-version">v3.0-PROD</span>
             </div>
           </div>
@@ -200,40 +188,10 @@
             <div class="flex items-center gap-4">
               <span class="hidden sm:inline-block font-label-code text-label-code text-on-surface-variant"
                 data-i18n="section.projectsHint">点击项目进入完整推导过程与执行方案</span>
-              <a data-admin-link
-                class="editable-only items-center gap-1 font-label-code text-label-code px-3 py-1 bg-surface-container-high hover:bg-primary-container hover:text-on-primary rounded transition-all text-on-surface"
-                href="admin.html#projects">
-                <span class="material-symbols-outlined text-[16px]">add_circle</span>
-                <span data-i18n="section.addProject">添加新案例</span>
-              </a>
             </div>
           </div>
 
           <div id="projects-list" class="divide-y divide-outline-variant"></div>
-
-          <a data-admin-link
-            class="editable-only is-flex border border-dashed border-outline-variant hover:border-primary p-6 rounded-lg items-center justify-between cursor-pointer group bg-surface-container-lowest hover:bg-surface-container-low transition-all"
-            href="admin.html#projects">
-            <div class="flex items-center gap-3">
-              <div
-                class="w-10 h-10 rounded bg-primary/10 text-primary flex items-center justify-center group-hover:scale-105 transition-transform">
-                <span class="material-symbols-outlined text-[22px]">note_add</span>
-              </div>
-              <div>
-                <div
-                  class="font-headline-sm text-headline-sm font-bold text-on-surface group-hover:text-primary transition-colors"
-                  data-i18n="card.addTitle">
-                  + 添加新的商业数据分析项目</div>
-                <div class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="card.addDesc">
-                  支持一键新增 SQL 指标项目、Python 算法模型或经营看板成果</div>
-              </div>
-            </div>
-            <span
-              class="font-label-code text-label-code px-3 py-1.5 rounded bg-surface-container group-hover:bg-primary group-hover:text-on-primary transition-colors"
-              data-i18n="card.addAction">
-              新增案例
-            </span>
-          </a>
         </section>
 
         <!-- ============ KPI（项目案例下方） ============ -->
@@ -253,12 +211,6 @@
             </div>
             <div class="flex items-center gap-4">
               <span id="skills-caption" class="font-label-code text-label-code text-on-surface-variant">四大核心能力象限</span>
-              <a data-admin-link
-                class="editable-only items-center gap-1 font-label-code text-label-code text-primary hover:underline"
-                href="admin.html#skills">
-                <span class="material-symbols-outlined text-[15px]">edit</span>
-                <span data-i18n="cms.skills">管理技能点</span>
-              </a>
             </div>
           </div>
           <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
@@ -276,12 +228,6 @@
             <div class="flex items-center gap-4">
               <span id="experience-caption"
                 class="font-label-code text-label-code text-on-surface-variant">2024.03 — 2026.08 履历历程</span>
-              <a data-admin-link
-                class="editable-only items-center gap-1 font-label-code text-label-code px-3 py-1 bg-surface-container-high hover:bg-primary-container hover:text-on-primary rounded transition-all text-on-surface"
-                href="admin.html#experience">
-                <span class="material-symbols-outlined text-[16px]">post_add</span>
-                <span data-i18n="cms.experience">添加工作履历</span>
-              </a>
             </div>
           </div>
           <div id="experience-list" class="divide-y divide-outline-variant border-y border-outline-variant"></div>
@@ -356,7 +302,8 @@
               <p id="footer-note" class="font-body-sm text-body-sm text-on-surface-variant max-w-2xl"></p>
             </div>
             <div class="flex items-center gap-space-md">
-              <a class="inline-flex items-center gap-space-xs font-label-code text-label-code text-outline hover:text-primary transition-colors"
+              <a data-admin-link
+                class="editable-only inline-flex items-center gap-space-xs font-label-code text-label-code text-outline hover:text-primary transition-colors"
                 href="admin.html" rel="nofollow">
                 <span data-i18n="footer.admin">管理入口</span>
               </a>

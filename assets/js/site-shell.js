@@ -1,6 +1,7 @@
 /* ============================================================
    公开页共享交互
    - 访客隔离：编辑入口一律 .editable-only，登录本人后才出现
+   - 访问计数：公开页静默上报一次（后台 / 本地预览不计）
    - 微博风格头像：点击放大、悬停更换（仅本人）、状态点
    - 其余：轻提示、滚动显现、导航高亮
    ============================================================ */
@@ -269,10 +270,50 @@
     });
   }
 
+  /* ---------------- 访问计数（静默上报，前台不展示） ----------------
+     只在公开页上报；本地预览与后台页不计入；同一会话内同一页面只计一次。
+     未执行 page_views SQL 时静默失败，不影响页面渲染。 */
+  function trackPageview() {
+    var SB = global.SB;
+    if (!SB || !SB.isConfigured || !SB.isConfigured() || !SB.getClient) return;
+
+    var loc = global.location || {};
+    if (/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/i.test(loc.hostname || '')) return;
+
+    var path = String(loc.pathname || '/');
+    if (/admin\.html$/i.test(path)) return;
+
+    var key = 'zxb:pv:' + path;
+    try {
+      if (global.sessionStorage.getItem(key)) return;
+    } catch (e) {
+      /* 隐私模式：照常上报，不做去重 */
+    }
+
+    var client = SB.getClient();
+    if (!client) return;
+
+    client
+      .rpc('track_view', { p_path: path })
+      .then(function (res) {
+        if (res && res.error) return;
+        try {
+          global.sessionStorage.setItem(key, '1');
+        } catch (e) {
+          /* ignore */
+        }
+      })
+      .catch(function () {
+        /* 静默失败 */
+      });
+  }
+
   if (doc.readyState === 'loading') {
     doc.addEventListener('DOMContentLoaded', guardIconFont);
+    doc.addEventListener('DOMContentLoaded', trackPageview);
   } else {
     guardIconFont();
+    trackPageview();
   }
 
   global.Shell = {
@@ -291,5 +332,6 @@
     qsa: qsa,
     escapeHtml: escapeHtml,
     safeUrl: safeUrl,
+    trackPageview: trackPageview,
   };
 })(window);

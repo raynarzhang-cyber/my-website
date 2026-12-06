@@ -41,6 +41,7 @@
 ├── supabase/schema.sql           建表 / RLS / RPC / Storage 策略
 ├── supabase/english.sql          中英双语字段迁移与英文种子（一次性执行）
 ├── supabase/site-revamp-2026-12-03.sql  按最终简历修订的线上内容（幂等，新装也需执行）
+├── supabase/site-update-2026-12-07.sql  访问统计表 + 项目时间 + 页脚文案（幂等，需执行一次）
 ├── netlify.toml                  Netlify 发布配置
 └── _1/ _2/ 01_bi/ 02_20_gmv_6.3/ 03/   ← 原始 UI 设计稿（仅本地参考，线上已屏蔽）
 ```
@@ -186,7 +187,8 @@ npx serve .
 - 英文缺失时按字段回退中文，保证不会出现空白；要「全英文」，把对应 `*_en` 填完整即可。
 - 后台的项目 / 履历 / 技能抽屉和基本信息页都有「中文 / English」页签，英文留空不会清空中文。
 - 3 个手写案例页在英文模式下会自动跳到通用模板 `project.html?id=<slug>`，正文读 `content_en`；中文模式仍访问原静态页。
-- 首次上线顺序：`schema.sql` → `english.sql` → `site-revamp-2026-12-03.sql`。`public_content()` 用 `to_jsonb` 整行返回，新增列无需改函数。
+- 首次上线顺序：`schema.sql` → `english.sql` → `site-revamp-2026-12-03.sql` → `site-update-2026-12-07.sql`。`public_content()` 用 `to_jsonb` 整行返回，新增列无需改函数。
+- 访问统计：公开页加载时调用 `track_view()` 计一次（同会话同页面不重复、本地预览与后台不计），后台概览的「今日访问」读 `view_stats()`（仅本人可调用）。表 `page_views` 无 RLS policy，匿名角色只能通过函数写入，不能直接查询。
 - 已有数据若 `*_en` 为空，重跑 `english.sql` 会补英文种子；已填过的英文不会被覆盖。
 
 ---

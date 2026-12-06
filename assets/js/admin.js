@@ -230,6 +230,25 @@
     if (dot) dot.className = 'w-2 h-2 rounded-full bg-primary';
   }
 
+  /* ---------------- 渲染：今日访问 ---------------- */
+  async function loadViewStats() {
+    var host = $('#stat-views');
+    var note = $('#stat-views-note');
+    if (!host) return;
+    host.textContent = '—';
+    if (note) note.textContent = '统计中…';
+    try {
+      var res = await client.rpc('view_stats');
+      if (res.error) throw res.error;
+      var stats = res.data || {};
+      host.textContent = (stats.today || 0) + ' 次';
+      if (note) note.textContent = '昨日 ' + (stats.yesterday || 0) + ' 次 · 近 7 日 ' + (stats.last7 || 0) + ' 次';
+    } catch (err) {
+      host.textContent = '未启用';
+      if (note) note.textContent = '需先执行 page-views 脚本';
+    }
+  }
+
   /* ---------------- 渲染：基本信息 ---------------- */
   function renderProfile() {
     var p = state.profile || {};
@@ -1563,6 +1582,7 @@
     showConsole();
     try {
       await refreshData();
+      loadViewStats();
       var hash = (global.location.hash || '').replace('#', '');
       var tab = hash ? 'tab-' + hash : 'tab-profile';
       switchTab(TAB_LABELS[tab] ? tab : 'tab-profile');
@@ -1613,6 +1633,10 @@
     client = demoClient();
     showConsole();
     renderStats();
+    var views = $('#stat-views');
+    if (views) views.textContent = '本地';
+    var viewsNote = $('#stat-views-note');
+    if (viewsNote) viewsNote.textContent = '未连接数据库';
     renderProfile();
     renderProjects();
     renderExperiences();

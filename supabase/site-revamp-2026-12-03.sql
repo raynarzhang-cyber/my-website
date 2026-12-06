@@ -16,8 +16,8 @@ update public.profile set
   status_text_en  = 'Available immediately',
   kpis            = $json$[{"label":"KPI-01 / 投放盘面","icon":"payments","value":"8,223 万","caption":"13 个月投放消耗（21 商品 × 12 渠道）","tone":"ink"},{"label":"KPI-02 / 缺口差额","icon":"compare_arrows","value":"17 元/单","caption":"天猫与京东每单缺口差，撤淘系的判断依据","tone":"ink"},{"label":"KPI-03 / 少亏金额","icon":"savings","value":"约 40 万","caption":"5-7 月 23,754 单折算少亏","tone":"primary"},{"label":"KPI-04 / 建议采纳","icon":"task_alt","value":"8 / 10","caption":"决策建议进入每周投放评审执行","tone":"ink"}]$json$::jsonb,
   kpis_en         = $json$[{"label":"KPI-01 / Ad spend under management","icon":"payments","value":"82.23M","caption":"CNY ad spend over 13 months (21 SKUs × 12 channels)","tone":"ink"},{"label":"KPI-02 / Gap per order","icon":"compare_arrows","value":"17 CNY","caption":"Per-order gap between Tmall and JD, the basis for pulling out of Taobao","tone":"ink"},{"label":"KPI-03 / Loss avoided","icon":"savings","value":"~400K","caption":"CNY, on 23,754 orders from May to July","tone":"primary"},{"label":"KPI-04 / Recommendations adopted","icon":"task_alt","value":"8 / 10","caption":"Entered the weekly ad review for execution","tone":"ink"}]$json$::jsonb,
-  footer_note     = '数据说明：涉及真实业务的数据已隐去品牌名、商品名与合作方名称；所有数值取自原始报表或原始数据集，未作缩放、指数化或人为调整。分析框架与结论均可按原始口径复盘。',
-  footer_note_en  = 'Data note: brand, product and partner names have been anonymized. All figures are taken from the original reports or raw datasets with no scaling, indexation or manual adjustment. Every framework and conclusion can be re-derived from the original definitions.',
+  footer_note     = '数据说明：品牌名、商品名与合作方名称以通用名称代替；各项数值未作缩放、指数化或人为调整，分析框架与结论均可按原始口径复盘。',
+  footer_note_en  = 'Data note: brand, product and partner names are replaced with generic labels; figures are not scaled, indexed or otherwise adjusted, and every framework and conclusion can be re-derived from the original definitions.',
   resume_url      = '/resume.pdf',
   updated_at      = now()
 where id = 1;

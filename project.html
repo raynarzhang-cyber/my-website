@@ -59,11 +59,6 @@
           <span class="font-medium" data-i18n="nav.resume">简历</span>
           <span class="material-symbols-outlined text-[16px] text-primary">arrow_outward</span>
         </a>
-        <a data-admin-link
-          class="editable-only inline-flex items-center justify-center p-2 rounded-DEFAULT bg-surface-container-high hover:bg-primary-container hover:text-on-primary transition-colors text-on-surface-variant"
-          href="admin.html" title="管理后台（仅本人可见）">
-          <span class="material-symbols-outlined text-[18px]">edit_document</span>
-        </a>
         <a class="avatar-trigger block ml-space-xs" href="#top" aria-label="查看头像大图">
           <img id="nav-avatar" src="assets/img/avatar-placeholder.svg" class="w-8 h-8 rounded-full object-cover border border-outline-variant bg-surface-container"
             alt="张晓斌头像" width="32" height="32" />
@@ -84,12 +79,6 @@
             <span data-i18n="project.backToList">返回项目列表</span>
             <span class="text-outline-variant">/</span>
             <span class="text-on-surface" id="crumb-case">CASE</span>
-          </a>
-          <a data-admin-link
-            class="editable-only items-center gap-space-xs px-space-sm py-1.5 rounded-DEFAULT bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary font-label-code text-label-code transition-colors"
-            href="admin.html#projects">
-            <span class="material-symbols-outlined text-[16px]">edit_note</span>
-            <span class="hidden sm:inline" data-i18n="project.edit">编辑此案例</span>
           </a>
         </div>
 
@@ -174,7 +163,8 @@
               <p id="footer-note" class="font-body-sm text-body-sm text-on-surface-variant max-w-2xl"></p>
             </div>
             <div class="flex items-center gap-space-md">
-              <a class="inline-flex items-center gap-space-xs font-label-code text-label-code text-outline hover:text-primary transition-colors"
+              <a data-admin-link
+                class="editable-only inline-flex items-center gap-space-xs font-label-code text-label-code text-outline hover:text-primary transition-colors"
                 href="admin.html" rel="nofollow">
                 <span data-i18n="footer.admin">管理入口</span>
               </a>

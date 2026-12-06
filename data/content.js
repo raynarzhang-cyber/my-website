@@ -135,8 +135,8 @@ window.__SITE_CONTENT__ = {
       "title": "Do you also have a set of numbers nobody can explain?",
       "desc": "Whether it is inverted ad ROI, a fake AOV increase, or funnel attribution for high churn, email or call me — we will solve it with data and logic."
     },
-    "footer_note": "数据说明：涉及真实业务的数据已隐去品牌名、商品名与合作方名称；所有数值取自原始报表或原始数据集，未作缩放、指数化或人为调整。分析框架与结论均可按原始口径复盘。",
-    "footer_note_en": "Data note: brand, product and partner names have been anonymized. All figures are taken from the original reports or raw datasets with no scaling, indexation or manual adjustment. Every framework and conclusion can be re-derived from the original definitions.",
+    "footer_note": "数据说明：品牌名、商品名与合作方名称以通用名称代替；各项数值未作缩放、指数化或人为调整，分析框架与结论均可按原始口径复盘。",
+    "footer_note_en": "Data note: brand, product and partner names are replaced with generic labels; figures are not scaled, indexed or otherwise adjusted, and every framework and conclusion can be re-derived from the original definitions.",
     "resume_url": "/resume.pdf"
   },
   "projects": [
@@ -159,7 +159,7 @@ window.__SITE_CONTENT__ = {
         "Dashboard build"
       ],
       "year": "2026",
-      "timeframe": "2025.12 - 2026.08",
+      "timeframe": "2026.06 - 2026.08",
       "outcome": "10 项决策建议 8 项进入每周投放评审执行",
       "outcome_en": "8 of 10 recommendations adopted into the weekly ad review",
       "detail_type": "static",
@@ -306,7 +306,7 @@ window.__SITE_CONTENT__ = {
         "Set-theory modeling"
       ],
       "year": "2025",
-      "timeframe": "2025.05 - 2025.06",
+      "timeframe": "2026.04 - 2026.06",
       "outcome": "证明订单降幅源于凑单合并而非买家流失",
       "outcome_en": "Proved the order drop came from basket consolidation, not buyer churn",
       "detail_type": "static",
@@ -448,7 +448,7 @@ window.__SITE_CONTENT__ = {
         "Classification model"
       ],
       "year": "2026",
-      "timeframe": "2025.12 - 2026.08",
+      "timeframe": "2026.01 - 2026.04",
       "outcome": "随机森林调参后 F1 0.622，三模型最佳",
       "outcome_en": "Tuned random forest reached the best F1 of 0.622 across three models",
       "detail_type": "static",
